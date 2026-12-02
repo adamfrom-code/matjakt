@@ -1143,6 +1143,17 @@ class BrowserJourney(unittest.TestCase):
         expect(lista.locator("[data-cooked]").first).to_be_visible()
 
     # ---- L2: Veckan som i design D ----
+    def test_middagsnamnen_gar_att_lasa_pa_en_smal_telefon(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 568})
+        page.goto(self.app())
+        self.complete_onboarding()
+        names = page.locator("#weekPlanList .vecka-dag-namn")
+        expect(names.first).to_be_visible()
+        widths = names.evaluate_all("els => els.map(el => el.getBoundingClientRect().width)")
+        self.assertGreaterEqual(min(widths), 120, widths)
+        self.assertTrue(names.evaluate_all("els => els.every(el => el.scrollHeight <= el.clientHeight + 1)"))
+
     def test_veckan_ryms_pa_en_skarm_med_rubrik_och_summering(self):
         """L2:s acceptanskriterium, mätt i en riktig webbläsare på 390x844.
 

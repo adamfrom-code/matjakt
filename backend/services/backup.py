@@ -33,6 +33,7 @@ därför med en publik nyckel innan den lämnar processen.
 
 from contextlib import closing
 import logging
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -55,9 +56,18 @@ def backup_dir(data_dir: Path) -> Path:
     return Path(data_dir) / "backups"
 
 
-def newest_set(data_dir: Path) -> Path | None:
+def backup_sets(data_dir: Path) -> list[Path]:
+    """Kataloger skapade av backupjobbet, inklusive äldre sekundstämplar."""
     root = backup_dir(data_dir)
-    sets = sorted(d for d in root.iterdir() if d.is_dir()) if root.exists() else []
+    if not root.exists():
+        return []
+    return sorted(entry for entry in root.iterdir()
+                  if re.fullmatch(r"[0-9]{8}T[0-9]{6}Z(?:-[0-9]{6})?", entry.name)
+                  and not entry.is_symlink() and entry.is_dir())
+
+
+def newest_set(data_dir: Path) -> Path | None:
+    sets = backup_sets(data_dir)
     return sets[-1] if sets else None
 
 
@@ -92,9 +102,8 @@ def health(data_dir: Path) -> dict:
     slutsats. Sökvägar och filstorlekar är spaningsdata och stannar bakom
     admin-token (jämför storage_info i api_server.py)."""
     data_dir = Path(data_dir)
-    root = backup_dir(data_dir)
     try:
-        sets = sorted(d.name for d in root.iterdir() if d.is_dir()) if root.exists() else []
+        sets = backup_sets(data_dir)
     except OSError:
         sets = []
     ålder = newest_age_seconds(data_dir)
@@ -117,15 +126,18 @@ def take_backup(data_dir: Path) -> dict:
     data_dir = Path(data_dir)
     guard_database_path(data_dir, purpose="datakatalogen (backup)")
     root = backup_dir(data_dir)
-    root.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-%f")
+    sources = sorted(data_dir.glob("*.db"))
+    if not sources:
+        return {"stamp": stamp, "copied": [], "failed": []}
+    root.mkdir(parents=True, exist_ok=True)
     copied, failed = [], []
     # Utanför backups/ tills varje fil är verifierad. Hälsa och nedladdning
     # kan då fortsätta läsa förra setet under hela kopieringen.
     with tempfile.TemporaryDirectory(dir=data_dir, prefix=".backup-") as tmp:
         stage = Path(tmp) / "set"
         stage.mkdir()
-        for db_path in sorted(data_dir.glob("*.db")):
+        for db_path in sources:
             try:
                 source_uri = db_path.resolve().as_uri() + "?mode=ro"
                 with closing(sqlite3.connect(source_uri, uri=True)) as source, closing(
@@ -142,7 +154,7 @@ def take_backup(data_dir: Path) -> dict:
             return {"stamp": stamp, "copied": [], "failed": failed}
         stage.rename(root / stamp)
 
-    sets = sorted(d for d in backup_dir(data_dir).iterdir() if d.is_dir())
+    sets = backup_sets(data_dir)
     for stale in sets[:-KEEP]:
         shutil.rmtree(stale, ignore_errors=True)
 

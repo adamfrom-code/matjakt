@@ -153,6 +153,32 @@ class BackupensHalsa(unittest.TestCase):
         self.assertIsNone(hälsa["newestAgeHours"])
         self.assertIn("ingen säkerhetskopia", hälsa["reason"])
 
+    def test_backupkommandot_skapar_inte_databaser_nar_kallan_saknas(self):
+        missing = self.data_dir / "saknad"
+        env = dict(os.environ, MATJAKT_TEST_MODE="1", MATJAKT_DATA_DIR=str(missing))
+        command = [sys.executable, str(BACKEND / "scripts" / "backup_data.py")]
+        for arguments, expected in [(["--list"], 0), (["--verify", "SENASTE"], 1), ([], 1)]:
+            with self.subTest(arguments=arguments):
+                result = subprocess.run(command + arguments, env=env, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertFalse(missing.exists())
+
+    def test_rotation_bevarar_manuella_exporter_och_ignorerar_lankar(self):
+        root = backup_service.backup_dir(self.data_dir)
+        manual = root / "000-manuell-export"
+        manual.mkdir(parents=True)
+        receipt = manual / "kvitto.txt"
+        receipt.write_text("export")
+        (root / "20990101T000000Z").symlink_to(manual, target_is_directory=True)
+        for day in range(1, backup_service.KEEP + 1):
+            (root / f"202001{day:02d}T000000Z").mkdir()
+        with sqlite3.connect(self.data_dir / "test.db") as db:
+            db.execute("CREATE TABLE t (x)")
+        report = backup_service.take_backup(self.data_dir)
+        self.assertTrue(receipt.is_file())
+        self.assertEqual(backup_service.newest_set(self.data_dir).name, report["stamp"])
+        self.assertEqual(backup_service.health(self.data_dir)["sets"], backup_service.KEEP)
+
     def test_en_fars_backup_ar_ok(self):
         (self.data_dir / "tom.db").write_bytes(b"")
         sqlite3.connect(self.data_dir / "tom.db").execute("CREATE TABLE x (a)")

@@ -21,6 +21,7 @@ hashed passwords and hashed session tokens only.
 """
 
 import argparse
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -28,15 +29,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from api_server import DATA_DIR  # noqa: E402
-
 from services import backup  # noqa: E402
 
+from services.environment import load_dotenv  # noqa: E402
+from services.data_guard import guard_database_path  # noqa: E402
+
+load_dotenv(ROOT / ".env")
+DATA_DIR = Path(os.environ.get("MATJAKT_DATA_DIR") or ROOT / "backend" / "data")
+guard_database_path(DATA_DIR, purpose="datakatalogen (backup)")
 BACKUP_DIR = backup.backup_dir(DATA_DIR)
 
 
 def list_backups():
-    sets = sorted(d for d in BACKUP_DIR.iterdir() if d.is_dir()) if BACKUP_DIR.exists() else []
+    sets = backup.backup_sets(DATA_DIR)
     if not sets:
         print("Inga backuper ännu.")
         return
@@ -47,7 +52,7 @@ def list_backups():
 
 
 def verify(name: str) -> int:
-    sets = sorted(d for d in BACKUP_DIR.iterdir() if d.is_dir()) if BACKUP_DIR.exists() else []
+    sets = backup.backup_sets(DATA_DIR)
     if not sets:
         print("Inga backuper att verifiera.")
         return 1
