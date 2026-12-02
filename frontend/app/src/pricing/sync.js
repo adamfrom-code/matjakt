@@ -19,7 +19,7 @@
 // timer, och en cooldown som säger nej till nya försök innan den löpt ut.
 // ---------------------------------------------------------------------------
 
-import { state } from "../state/app-state.js";
+import { clearPriceSnapshots, state } from "../state/app-state.js";
 import { calculateLiveShoppingTotal } from "../services/calculations.js";
 import { safeHttpUrl } from "../utils/html.js";
 import { pricingListApiUrl, pricingWeekApiUrl, productsBatchApiUrl, storesApiUrl } from "../api/config.js";
@@ -189,11 +189,7 @@ export function clearLocationDerivedState() {
 // inga inlästa butiker nära 12345 ännu" tills hon råkade redigera
 // postnummerfältet.
 function clearPricesForNewBranches() {
-  state.liveBranchTotals = {};
-  state.livePriser = {};
-  state.dbChainTotals = {};
-  state.dbComparison = null;
-  state.dbPricedAt = null;
+  clearPriceSnapshots();
   state.liveUpdatedAt = null;
   // A branch pinned in the old town is not reachable from the new one.
   state.pinnedBranch = null;

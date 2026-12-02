@@ -295,10 +295,12 @@ test("E13: ett nytt postnummer rensar fortfarande den gamla stadens butiker och 
   startaTillstand();
   state.branches = [{ kedja: "Willys", namn: "Willys Gävle" }];
   state.dbChainTotals = { Willys: { chain: "Willys" } };
+  state.dbLockedChains = [{ chain: "Hemköp", locked: true }];
   state.pinnedBranch = { kedja: "Willys", primatKey: "willys-gavle" };
   clearLocationDerivedState();
   assert.deepEqual(state.branches, [], "Gävles butiker får inte stå kvar efter en flytt till Stockholm");
   assert.deepEqual(state.dbChainTotals, {});
+  assert.deepEqual(state.dbLockedChains, []);
   assert.equal(state.pinnedBranch, null);
 });
 
