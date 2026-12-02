@@ -32,7 +32,7 @@ const asset = url => new FakeRequest({ url, mode: "cors" });
 
 // Cache Storage i miniatyr: nyckeln är hela URL:en, och ignoreSearch letar
 // utan query - precis som webbläsarens.
-function fakeCaches() {
+function fakeCaches(failedAsset) {
   const stores = new Map();
   const precached = [];
   const open = name => {
@@ -43,6 +43,7 @@ function fakeCaches() {
       // AN2: addAll hämtar och lägger in - här bokförs bara vad som begärdes,
       // och en stubb läggs in så att offline-vägen kan hitta den.
       addAll: urls => {
+        if (failedAsset && urls.includes(failedAsset)) return Promise.reject(new TypeError("fetch failed"));
         for (const url of urls) {
           const full = new URL(url, `${ORIGIN}/app/sw.js`).href;
           precached.push(full);
@@ -79,9 +80,9 @@ function fakeCaches() {
   };
 }
 
-function loadServiceWorker({ online = true, cached = [] } = {}) {
+function loadServiceWorker({ online = true, cached = [], failedAsset } = {}) {
   const listeners = {};
-  const caches = fakeCaches();
+  const caches = fakeCaches(failedAsset);
   cached.forEach(url => caches.seed("matjakt-shell-vTEST", url, { body: url, ok: true, clone: () => ({ body: url }) }));
   const self = {
     addEventListener: (type, fn) => { (listeners[type] ||= []).push(fn); },
@@ -159,15 +160,16 @@ test("E15: /api/ lämnas orört - priser och inloggning får aldrig komma ur en 
 
 test("E15: gamla cachar städas bort vid aktivering", async () => {
   const sw = loadServiceWorker({ cached: [`${ORIGIN}/app/`] });
+  sw.caches.seed("annan-app", ORIGIN + "/annan/", { ok: true });
   await sw.activate();
-  assert.deepEqual(sw.caches.names(), [], "en cache med ett annat namn än det nuvarande ska bort");
+  assert.deepEqual(sw.caches.names(), ["annan-app"]);
 });
 
 // AN2: reservbanken förhandscachas vid install och finns offline.
 test("AN2: reservbanken förhandscachas vid install", async () => {
   const sw = loadServiceWorker({ online: true });
   await sw.install();
-  assert.deepEqual(sw.caches.precached, [`${ORIGIN}/app/data/recipes.json`]);
+  assert.ok(sw.caches.precached.includes(`${ORIGIN}/app/data/recipes.json`));
 });
 
 test("AN2: offline svarar reservbanken ur förhandscachen", async () => {
@@ -181,6 +183,19 @@ test("AN2: offline svarar reservbanken ur förhandscachen", async () => {
 });
 
 test("AN2: en misslyckad förhandscachning stoppar inte installationen", async () => {
-  const sw = loadServiceWorker({ online: false });
+  const sw = loadServiceWorker({ failedAsset: "./data/recipes.json" });
   await assert.doesNotReject(sw.install());
+});
+
+test("AN3: första besöket sparar dokumentet och dess versionsmärkta JS och CSS", async () => {
+  const sw = loadServiceWorker({});
+  await sw.install();
+  for (const path of ["", "app.js?v=__MATJAKT_VERSION__", "styles.css?v=__MATJAKT_VERSION__"]) {
+    assert.ok(sw.caches.precached.includes(ORIGIN + "/app/" + path), path);
+  }
+});
+
+test("AN3: ett ofullständigt skal får inte ersätta en fungerande version", async () => {
+  const sw = loadServiceWorker({ failedAsset: "./" });
+  await assert.rejects(sw.install());
 });

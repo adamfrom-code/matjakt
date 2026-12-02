@@ -9,6 +9,7 @@ Arbetsgrenen i [PR #247](https://github.com/adamfrom-code/matjakt/pull/247) saml
 - Den lokala provappen använder isolerade testpriser. Fem återfunna uppsättningar från september innehöll recept men saknade kund- och produktdata. Produktionsdiskens innehåll behöver fortfarande verifieras genom en export från Render.
 - Källprov gav pris, förpackningsuppgift och bildlänk på 30 produkter hos Willys, 30 hos Hemköp och 20 hos City Gross. Full import, kampanjvillkor, bildrättigheter och prisets koppling till den enskilda butiken behöver verifieras före publicering. För ICA, Coop och Lidl behövs godkänd datatillgång. Se [prisunderlaget](REFERENSPRISER.md).
 - Lokal start, daglig SQLite-backup och dagliga tester finns på utvecklingsdatorn. För extern drift behöver SQLite en beständig volym, en schemaläggare och en provad återställning. Render Free saknar beständig disk. Oracle Always Free är en möjlig väg med regionala kapacitetsgränser och risk för återtag av inaktiva instanser. [Render](https://render.com/docs/disks) · [Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+- Offlineprovet på 320, 390, 768 och 1440 px fann att första besöket krävde en extra omladdning före nätbortfall. AN3 sparar skalet vid installation. Efter rättningen gick receptbanken med 230 recept och en sparad fyradagarsvecka att öppna offline på alla fyra bredder.
 - Lanseringsprov återstår med riktiga Stripe-testnycklar, en återställd databas och tillåtna, aktuella butikskataloger.
 
 
