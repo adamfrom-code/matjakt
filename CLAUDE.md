@@ -5,6 +5,10 @@ repot antyder. Uppdragsbeskrivningen med alla paket ligger i
 `docs/UPPDRAG-MATJAKT.md`; den här filen är reglerna som gäller oavsett
 vilket paket du fått.
 
+Läs även `AGENTS.md` för det gemensamma produktuppdraget, prioriteringar,
+kvalitetskrav och godkännanden innan du börjar arbeta. Följ båda filerna;
+vid konflikt gäller den striktare säkerhetsregeln.
+
 Repot är **publikt**. Allt du skriver i en spårad fil är publicerat i samma
 sekund som det pushas.
 
