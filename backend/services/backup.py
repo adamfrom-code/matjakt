@@ -126,15 +126,18 @@ def take_backup(data_dir: Path) -> dict:
     data_dir = Path(data_dir)
     guard_database_path(data_dir, purpose="datakatalogen (backup)")
     root = backup_dir(data_dir)
-    root.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-%f")
+    sources = sorted(data_dir.glob("*.db"))
+    if not sources:
+        return {"stamp": stamp, "copied": [], "failed": []}
+    root.mkdir(parents=True, exist_ok=True)
     copied, failed = [], []
     # Utanför backups/ tills varje fil är verifierad. Hälsa och nedladdning
     # kan då fortsätta läsa förra setet under hela kopieringen.
     with tempfile.TemporaryDirectory(dir=data_dir, prefix=".backup-") as tmp:
         stage = Path(tmp) / "set"
         stage.mkdir()
-        for db_path in sorted(data_dir.glob("*.db")):
+        for db_path in sources:
             try:
                 source_uri = db_path.resolve().as_uri() + "?mode=ro"
                 with closing(sqlite3.connect(source_uri, uri=True)) as source, closing(

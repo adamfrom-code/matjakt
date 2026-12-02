@@ -153,6 +153,16 @@ class BackupensHalsa(unittest.TestCase):
         self.assertIsNone(hälsa["newestAgeHours"])
         self.assertIn("ingen säkerhetskopia", hälsa["reason"])
 
+    def test_backupkommandot_skapar_inte_databaser_nar_kallan_saknas(self):
+        missing = self.data_dir / "saknad"
+        env = dict(os.environ, MATJAKT_TEST_MODE="1", MATJAKT_DATA_DIR=str(missing))
+        command = [sys.executable, str(BACKEND / "scripts" / "backup_data.py")]
+        for arguments, expected in [(["--list"], 0), (["--verify", "SENASTE"], 1), ([], 1)]:
+            with self.subTest(arguments=arguments):
+                result = subprocess.run(command + arguments, env=env, capture_output=True, timeout=15)
+                self.assertEqual(result.returncode, expected, result.stderr)
+                self.assertFalse(missing.exists())
+
     def test_rotation_bevarar_manuella_exporter_och_ignorerar_lankar(self):
         root = backup_service.backup_dir(self.data_dir)
         manual = root / "000-manuell-export"
