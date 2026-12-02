@@ -12,6 +12,7 @@ Arbetsgrenen i [PR #247](https://github.com/adamfrom-code/matjakt/pull/247) saml
 - Offlineprovet på 320, 390, 768 och 1440 px fann att första besöket krävde en extra omladdning före nätbortfall. AN3 sparar skalet vid installation. Efter rättningen gick receptbanken med 230 recept och en sparad fyradagarsvecka att öppna offline på alla fyra bredder.
 - Avgränsade importer till en tillfällig SQLite-databas prövade även butiksuppslag, lagring och publiceringskontroll. Willys och Hemköp klarade 30 prisrader vardera och City Gross 20. T8 rättar felaktig märkning av Axfoods kedjepris som verifierat pris i katalogbutiken. En full nattimport och rätt till kundpublicering återstår.
 - På 320 px fick middagsnamn tidigare 46 px. AO2 ger namnet en egen rad bredvid fotot. Webbläsarprov för 320 och 390 px gick igenom. D10c skyddar manuella exporter vid rotation och hindrar backupkommandot från att skapa tomma databaser om källan saknas.
+- City Gross-provet innehöll två mjölkartiklar med samma namn och storlek men olika GTIN och pris. T9 skiljer dem åt och kan rätta en tidigare felaktig koppling när källraden återkommer. Samma 20 rader gav 20 varor efter fixen, tidigare 19. Produktionshistoriken behöver granskas efter återställning.
 - Lanseringsprov återstår med riktiga Stripe-testnycklar, en återställd databas och tillåtna, aktuella butikskataloger.
 
 

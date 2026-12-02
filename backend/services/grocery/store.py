@@ -111,6 +111,12 @@ def _normalize_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", value.strip().lower())
 
 
+def _barcode(item) -> str | None:
+    code = item.gtin or item.ean
+    # EAN-13 och samma GTIN-14 med inledande nolla identifierar samma vara.
+    return code.zfill(14) if code and code.isdigit() else code
+
+
 def _normalized_key(brand: str | None, name: str, size: str | None) -> str:
     return f"{_normalize_text(brand)}|{_normalize_text(name)}|{_normalize_text(size)}"
 
@@ -595,8 +601,11 @@ class GroceryStore:
             product = self._find_product_by_ean(raw.ean)
         if product is None:
             product = self._find_product_by_external_id(raw.chain, raw.external_product_id)
+            incoming = _barcode(raw)
+            if product and incoming and _barcode(product) not in (None, incoming):
+                product = None
         if product is None:
-            product = self._find_product_by_normalized_key(raw.brand, raw.name, raw.size)
+            product = self._find_product_by_normalized_key(raw)
 
         if product is not None:
             product = self._apply_new_signals(product, raw)
@@ -625,12 +634,22 @@ class GroceryStore:
         ).fetchone()
         return self._row_to_product(row) if row else None
 
-    def _find_product_by_normalized_key(self, brand: str | None, name: str, size: str | None) -> Product | None:
-        row = self._connection.execute(
+    def _find_product_by_normalized_key(self, raw: RawProduct) -> Product | None:
+        rows = self._connection.execute(
             "SELECT * FROM grocery_products WHERE normalized_key = ?",
-            (_normalized_key(brand, name, size),),
-        ).fetchone()
-        return self._row_to_product(row) if row else None
+            (_normalized_key(raw.brand, raw.name, raw.size),),
+        )
+        barcode = _barcode(raw)
+        candidates = []
+        for row in rows:
+            candidate = self._row_to_product(row)
+            found = _barcode(candidate)
+            if barcode and found == barcode:
+                return candidate
+            if not barcode or not found:
+                candidates.append(candidate)
+        # Bara en entydig textträff får ersätta saknad streckkod.
+        return candidates[0] if len(candidates) == 1 else None
 
     def _create_product(self, raw: RawProduct) -> Product:
         now = time.time()
