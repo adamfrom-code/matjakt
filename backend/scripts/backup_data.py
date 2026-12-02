@@ -36,7 +36,7 @@ BACKUP_DIR = backup.backup_dir(DATA_DIR)
 
 
 def list_backups():
-    sets = sorted(d for d in BACKUP_DIR.iterdir() if d.is_dir()) if BACKUP_DIR.exists() else []
+    sets = backup.backup_sets(DATA_DIR)
     if not sets:
         print("Inga backuper ännu.")
         return
@@ -47,7 +47,7 @@ def list_backups():
 
 
 def verify(name: str) -> int:
-    sets = sorted(d for d in BACKUP_DIR.iterdir() if d.is_dir()) if BACKUP_DIR.exists() else []
+    sets = backup.backup_sets(DATA_DIR)
     if not sets:
         print("Inga backuper att verifiera.")
         return 1
