@@ -24,6 +24,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -194,7 +195,9 @@ class EnNotisPerSondagTest(SondagsnotisTestCase):
         summary = self.scheduler.run_due(SUNDAY)
         self.assertEqual(len(self.sender.sent), 2, "båda telefonerna ska få notisen")
         self.assertEqual(summary["skickat"], 1, "men kontot räknas en gång")
-        self.assertEqual(self.push.counts(30), {push_schedule.KIND: 1})
+        with patch("services.push.store.datetime") as clock:
+            clock.now.return_value = SUNDAY.replace(tzinfo=timezone.utc)
+            self.assertEqual(self.push.counts(30), {push_schedule.KIND: 1})
 
     def test_klockan_och_veckodagen_avgor_nar_det_smaller(self):
         self._user()
