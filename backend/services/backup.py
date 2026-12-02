@@ -31,9 +31,12 @@ kontodatabasen, för det ÄR kontodatabasen. Nedladdningen (B5) krypteras
 därför med en publik nyckel innan den lämnar processen.
 """
 
+from contextlib import closing
 import logging
+import re
 import shutil
 import sqlite3
+import tempfile
 import threading
 import time
 from datetime import datetime, timezone
@@ -53,9 +56,18 @@ def backup_dir(data_dir: Path) -> Path:
     return Path(data_dir) / "backups"
 
 
-def newest_set(data_dir: Path) -> Path | None:
+def backup_sets(data_dir: Path) -> list[Path]:
+    """Kataloger skapade av backupjobbet, inklusive äldre sekundstämplar."""
     root = backup_dir(data_dir)
-    sets = sorted(d for d in root.iterdir() if d.is_dir()) if root.exists() else []
+    if not root.exists():
+        return []
+    return sorted(entry for entry in root.iterdir()
+                  if re.fullmatch(r"[0-9]{8}T[0-9]{6}Z(?:-[0-9]{6})?", entry.name)
+                  and not entry.is_symlink() and entry.is_dir())
+
+
+def newest_set(data_dir: Path) -> Path | None:
+    sets = backup_sets(data_dir)
     return sets[-1] if sets else None
 
 
@@ -64,7 +76,7 @@ def newest_age_seconds(data_dir: Path) -> float | None:
     if newest is None:
         return None
     try:
-        stamp = datetime.strptime(newest.name, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        stamp = datetime.strptime(newest.name.split("-", 1)[0], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
     except ValueError:
         return None
     return (datetime.now(timezone.utc) - stamp).total_seconds()
@@ -90,9 +102,8 @@ def health(data_dir: Path) -> dict:
     slutsats. Sökvägar och filstorlekar är spaningsdata och stannar bakom
     admin-token (jämför storage_info i api_server.py)."""
     data_dir = Path(data_dir)
-    root = backup_dir(data_dir)
     try:
-        sets = sorted(d.name for d in root.iterdir() if d.is_dir()) if root.exists() else []
+        sets = backup_sets(data_dir)
     except OSError:
         sets = []
     ålder = newest_age_seconds(data_dir)
@@ -114,43 +125,36 @@ def take_backup(data_dir: Path) -> dict:
     """One complete, verified, pruned backup set. Returns a small report."""
     data_dir = Path(data_dir)
     guard_database_path(data_dir, purpose="datakatalogen (backup)")
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    target = backup_dir(data_dir) / stamp
-    target.mkdir(parents=True, exist_ok=True)
+    root = backup_dir(data_dir)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-%f")
+    sources = sorted(data_dir.glob("*.db"))
+    if not sources:
+        return {"stamp": stamp, "copied": [], "failed": []}
+    root.mkdir(parents=True, exist_ok=True)
     copied, failed = [], []
-    for db_path in sorted(data_dir.glob("*.db")):
-        try:
-            source = sqlite3.connect(db_path)
+    # Utanför backups/ tills varje fil är verifierad. Hälsa och nedladdning
+    # kan då fortsätta läsa förra setet under hela kopieringen.
+    with tempfile.TemporaryDirectory(dir=data_dir, prefix=".backup-") as tmp:
+        stage = Path(tmp) / "set"
+        stage.mkdir()
+        for db_path in sources:
             try:
-                destination = sqlite3.connect(target / db_path.name)
-                try:
+                source_uri = db_path.resolve().as_uri() + "?mode=ro"
+                with closing(sqlite3.connect(source_uri, uri=True)) as source, closing(
+                    sqlite3.connect(stage / db_path.name)
+                ) as destination:
                     source.backup(destination)
-                    status = destination.execute("PRAGMA integrity_check").fetchone()[0]
-                finally:
-                    destination.close()
-            finally:
-                source.close()
-            if status == "ok":
+                    if destination.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+                        raise sqlite3.DatabaseError("integritetskontrollen misslyckades")
                 copied.append(db_path.name)
-            else:
-                # En kopia som inte klarar integritetskollen är ingen backup.
+            except sqlite3.Error:
                 failed.append(db_path.name)
-                (target / db_path.name).unlink(missing_ok=True)
-                logger.error("Backupkopian av %s underkändes: %s", db_path.name, status)
-        except sqlite3.Error:
-            failed.append(db_path.name)
-            # D10: den halvskrivna kopian städas bort. sqlite3.connect har
-            # redan skapat målfilen när backup() kastar, och en tom fil som
-            # heter grocery.db i ett backupset ser ut som en backup ända tills
-            # någon försöker återställa den.
-            (target / db_path.name).unlink(missing_ok=True)
-            logger.exception("Kunde inte säkerhetskopiera %s", db_path.name)
+                logger.exception("Kunde inte säkerhetskopiera %s", db_path.name)
+        if failed or not copied:
+            return {"stamp": stamp, "copied": [], "failed": failed}
+        stage.rename(root / stamp)
 
-    if not copied:
-        shutil.rmtree(target, ignore_errors=True)
-        return {"stamp": stamp, "copied": [], "failed": failed}
-
-    sets = sorted(d for d in backup_dir(data_dir).iterdir() if d.is_dir())
+    sets = backup_sets(data_dir)
     for stale in sets[:-KEEP]:
         shutil.rmtree(stale, ignore_errors=True)
 

@@ -1,5 +1,14 @@
 # Referenspriser per kedja
 
+## Källkontroll 2026-12-02
+
+Primat erbjuder en testnyckel i 24 timmar. Leverantören anger 249 kr/månad exklusive moms för App och 999 kr/månad för Synk med egen databas. Den äldre tabellen över gratisnivån längre ned är historisk. Kontrollera avtal för lagring, publicering och bildanvändning före import. [Primats aktuella villkor](https://primat.nu/data)
+
+Ett begränsat prov genom Matjakts befintliga prisleverantörer gav 30 av 30 rader med pris, förpackningsuppgift och bildlänk hos Willys respektive Hemköp och 20 av 20 hos City Gross. En bild per kedja svarade med JPEG. Provet omfattade en söksida per kedja. Butiksidentitet, kampanjperioder, bildlicenser och täckning i en hel katalog återstår att kontrollera. ICA, Coop och Lidl väntar på godkänd datakälla.
+
+## Historiskt underlag från september 2026
+
+
 Kartläggning av bästa verkliga bas för `REFERENCE_PRICE` och
 `VERIFIED_STORE_PRICE` för var och en av Matjakts sex kedjor.
 Sammanställd 2026-09-02 ur repots eget underlag (providrarnas

@@ -19,7 +19,7 @@
 // timer, och en cooldown som säger nej till nya försök innan den löpt ut.
 // ---------------------------------------------------------------------------
 
-import { state } from "../state/app-state.js";
+import { clearPriceSnapshots, state } from "../state/app-state.js";
 import { calculateLiveShoppingTotal } from "../services/calculations.js";
 import { safeHttpUrl } from "../utils/html.js";
 import { pricingListApiUrl, pricingWeekApiUrl, productsBatchApiUrl, storesApiUrl } from "../api/config.js";
@@ -189,17 +189,13 @@ export function clearLocationDerivedState() {
 // inga inlästa butiker nära 12345 ännu" tills hon råkade redigera
 // postnummerfältet.
 function clearPricesForNewBranches() {
-  state.liveBranchTotals = {};
-  state.livePriser = {};
-  state.dbChainTotals = {};
-  state.dbComparison = null;
-  state.dbPricedAt = null;
+  clearPriceSnapshots();
   state.liveUpdatedAt = null;
   // A branch pinned in the old town is not reachable from the new one.
   state.pinnedBranch = null;
   // Båda synkgrindarna måste glömma sin gamla nyckel, annars hoppas hämtningen
   // för det nya läget över som "redan gjord".
-  databasePricingSync = { key: null, pending: false, stamp: undefined };
+  resetPricingSync();
   branchComparisonSync = { key: null, branches: new Set() };
 }
 
@@ -341,7 +337,11 @@ let databasePricingSync = { key: null, pending: false, stamp: undefined };
 const pricingRetry = createRetryGate(() => runtime.onPricesChanged(), clock);
 export const pricingIsPending = () => databasePricingSync.pending;
 // Bara för tester och för planbytet nedan: glöm den senast prissatta veckan.
-export function resetPricingSync() { databasePricingSync = { key: null, pending: false, stamp: undefined }; pricingRetry.reset(); }
+export function resetPricingSync() {
+  databasePricingSync = { key: null, pending: false, stamp: undefined };
+  pricingRetry.reset();
+  state.dbPricingFailedAt = null;
+}
 
 export async function syncDatabasePricing(shoppingItems) {
   const body = weekPricingBody(shoppingItems);
@@ -386,10 +386,12 @@ export async function syncDatabasePricing(shoppingItems) {
     });
     state.dbComparison = data.comparison || null;
     state.dbPricedAt = Date.now();
+    state.dbPricingFailedAt = null;
     denna.stamp = state.dbPricedAt;
     pricingRetry.succeeded();
     runtime.onPricesChanged();
   } catch {
+    if (databasePricingSync !== denna) return;
     // The price database being unreachable must never break the week view.
     // Nothing fake fills the gap - the views show "pris saknas", and this
     // timestamp is how they know the fetch actually failed rather than

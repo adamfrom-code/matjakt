@@ -29,7 +29,7 @@ from collections import OrderedDict
 from pathlib import Path
 
 from .pricing import RecipePricingEngine, comparability_reasons, pantry_entry
-from .store import GroceryStore, shared_store
+from .store import GroceryStore, NATIONAL_PRICE_SOURCES, shared_store
 
 logger = logging.getLogger("matjakt.grocery.api")
 
@@ -805,11 +805,14 @@ def _platform_status_uncached() -> dict:
         for row in store.connection.execute(
                 "SELECT chain, COUNT(DISTINCT product_id) AS products FROM grocery_product_external_ids GROUP BY chain"):
             chains.setdefault(row["chain"], {})["products"] = row["products"]
+        source_placeholders = ", ".join("?" for _ in NATIONAL_PRICE_SOURCES)
         for row in store.connection.execute(
-                "SELECT s.chain, COUNT(*) AS prices, COUNT(DISTINCT cp.store_id) AS priced_stores, "
+                "SELECT s.chain, SUM(CASE WHEN lower(substr(cp.source, 1, instr(cp.source || ':', ':') - 1)) "
+                f"IN ({source_placeholders}) THEN 0 ELSE 1 END) AS prices, COUNT(DISTINCT cp.store_id) AS priced_stores, "
                 "MAX(COALESCE(cp.verified_at, cp.fetched_at)) AS last_verified, "
                 "SUM(CASE WHEN cp.source IS NOT NULL THEN 1 ELSE 0 END) AS with_source "
-                "FROM grocery_current_prices cp JOIN grocery_stores s ON s.id = cp.store_id GROUP BY s.chain"):
+                "FROM grocery_current_prices cp JOIN grocery_stores s ON s.id = cp.store_id GROUP BY s.chain",
+                NATIONAL_PRICE_SOURCES):
             chains.setdefault(row["chain"], {}).update({
                 "verifiedStorePrices": row["prices"], "storesWithPrices": row["priced_stores"],
                 "lastVerifiedAt": row["last_verified"], "pricesWithSource": row["with_source"]})
@@ -841,7 +844,7 @@ def _platform_status_uncached() -> dict:
             "packageConfidence": package,
             "stores": store.connection.execute("SELECT COUNT(*) FROM grocery_stores").fetchone()[0],
             "products": store.connection.execute("SELECT COUNT(*) FROM grocery_products").fetchone()[0],
-            "verifiedStorePrices": store.connection.execute("SELECT COUNT(*) FROM grocery_current_prices").fetchone()[0],
+            "verifiedStorePrices": sum(chain.get("verifiedStorePrices", 0) for chain in chains.values()),
             "referencePrices": store.connection.execute("SELECT COUNT(*) FROM grocery_reference_prices").fetchone()[0],
             "activePartners": store.connection.execute(
                 "SELECT COUNT(*) FROM grocery_partners WHERE status = 'ACTIVE'").fetchone()[0],

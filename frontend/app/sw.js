@@ -26,24 +26,27 @@
 // scripts/frontend_version.mjs och backend/scripts/check_frontend_version.py.
 const CACHE_NAME = "matjakt-shell-v__MATJAKT_VERSION__";
 
-// AN2: reservbanken förhandscachas vid install. Den är vad appen visar när
-// backenden inte svarar - och offline hade den aldrig hunnit cachas, för
-// den hämtas först när API:t redan fallit. Versionen är skalets (CACHE_NAME
-// ur bygget), och filen genereras ur samma källor som API:t (P03a), så en
-// ny receptbank kommer med nästa bygge och den gamla städas vid activate.
-// Misslyckas hämtningen installeras skalet ändå - reservbanken fylls då
-// vid första lyckade hämtning, som förut.
-const PRECACHE = ["./data/recipes.json"];
+const CACHE_PREFIX = "matjakt-shell-v";
+const version = CACHE_NAME.slice(CACHE_PREFIX.length);
+const shell = ["./", `./app.js?v=${version}`, `./styles.css?v=${version}`];
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE)).catch(() => {}));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(shell);
+    // Ett tillfälligt fel i receptbanken får inte blockera ett komplett appskal.
+    await cache.addAll(["./data/recipes.json"]).catch(() => {});
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    const previous = keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME);
+    await Promise.all(previous.map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 // Network-first for everything except /api/* - API calls must always hit the

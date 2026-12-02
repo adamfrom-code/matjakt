@@ -2045,3 +2045,23 @@ button{color:inherit}
   .recipe-tag{min-height:44px;display:inline-flex;align-items:center}
   .vecka-dag-lagg{width:44px}
 }
+
+/* På de minsta telefonerna får dag och pris en egen rad ovanför middagen. */
+@media (max-width: 359px) {
+  .vecka-dag-oppna {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "dag pris" "middag middag";
+    row-gap: 4px;
+    padding-block: 6px;
+  }
+  .vecka-dag-oppna .vecka-dag-d { grid-area: dag; padding-top: 0; }
+  .vecka-dag-hoger { grid-area: pris; }
+  .vecka-dag-oppna .vecka-dag-mitt { grid-area: middag; gap: 8px; }
+  .vecka-dag-foto, .vecka-dag-mitt .recipe-photo {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .vecka-dag-text { flex: 1; }
+  .vecka-dag-namn { display: block; overflow-wrap: anywhere; }
+}

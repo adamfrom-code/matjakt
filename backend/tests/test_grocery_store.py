@@ -93,6 +93,26 @@ class GroceryStoreTest(unittest.TestCase):
         ))
         self.assertEqual(first.id, second.id)
 
+    def test_different_barcodes_survive_equal_labels_and_an_old_wrong_link(self):
+        first = self.store.find_or_create_product(raw(external_product_id="vara-a", gtin="07340131390124"))
+        # En gammal import kan redan ha länkat båda externa id till den första varan.
+        self.store._link_external_id("Willys", "vara-b", first.id)
+        second_raw = raw(external_product_id="vara-b", gtin="07340131390421")
+        second = self.store.find_or_create_product(second_raw)
+        self.assertNotEqual(first.id, second.id)
+        self.assertEqual(self.store.find_or_create_product(second_raw).id, second.id)
+        self.assertEqual(self.store.get_product_by_external_id("Willys", "vara-a").id, first.id)
+        self.assertEqual(self.store.get_product_by_external_id("Willys", "vara-b").id, second.id)
+
+    def test_distinct_barcodes_do_not_merge_on_name_and_size(self):
+        first = self.store.find_or_create_product(raw(external_product_id="a", ean="7340131390124"))
+        second = self.store.find_or_create_product(raw(external_product_id="b", gtin="07340131390421"))
+        self.assertNotEqual(first.id, second.id)
+        unknown = self.store.find_or_create_product(raw(external_product_id="c"))
+        self.assertNotIn(unknown.id, (first.id, second.id))
+        same = self.store.find_or_create_product(raw(external_product_id="d", gtin="07340131390124"))
+        self.assertEqual(first.id, same.id)
+
     def test_external_id_matches_before_falling_to_name(self):
         """Once a chain's own product id has been linked to a product, a
         later run for that SAME external id must match even if the reported

@@ -2700,6 +2700,7 @@ function settleWeekRecipeDetails() {
 function clearPriceSnapshots() {
   // Allt som prissatte den FÖRRA listan - inklusive de låsta kedjorna
   // (T5b). Rensningen bor i tillståndsmodulen och prövas i node.
+  resetPricingSync();
   clearPriceSnapshotsInState(state);
 }
 
@@ -4340,8 +4341,8 @@ $("logoutBtn").addEventListener("click", async () => {
   state.betyg = {}; state.feedback = {}; state.extraItems = [];
   state.kost = { kosttyp: "", avoidAllergens: new Set() };
   state.naringsmal = null; state.savingsLog = []; state.swapsThisWeek = 0;
-  state.apiRecipes = []; state.dbChainTotals = {}; state.dbComparison = null;
-  state.dbPricedAt = null; state.livePriser = {}; state.liveBranchTotals = {};
+  state.apiRecipes = [];
+  clearPriceSnapshots();
   saveState();
   renderAccount(); closeAccountModal(); render();
 });

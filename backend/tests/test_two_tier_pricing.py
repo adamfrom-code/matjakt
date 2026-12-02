@@ -81,6 +81,24 @@ class _Base(unittest.TestCase):
 
 
 class ReferenceAndStorePrices(_Base):
+    def test_axfoods_nationella_pris_markeras_som_referens_aven_i_katalogbutiken(self):
+        for chain, external, source in [("Willys", "2132", "Willys:2132"),
+                                        ("Hemköp", "4256", "Hemköp:4256"),
+                                        ("Willys", "2132", "axfood:2132")]:
+            with self.subTest(source=source):
+                product = self.milk_product(chain, external)
+                store = self.store(chain, external, chain)
+                self.store_price(product.id, store.id, 12, source=source)
+                self.assertEqual(self.price_milk(chain, external)["pricingBasis"], "REFERENCE")
+                stats = grocery_api._platform_status_uncached()["chains"][chain]
+                self.assertEqual(stats["verifiedStorePrices"], 0)
+                # Samma rad i en äldre katalog ska inte skymma en nyare referens.
+                self.reference(chain, product.id, 13)
+                row = self.price_milk(chain, external)["matchedItems"][0]
+                self.assertEqual((row["priceTier"], row["totalCost"]), ("REFERENCE_PRICE", 13))
+                self.store_price(product.id, store.id, 14, source="partner:7")
+                self.assertEqual(self.price_milk(chain, external)["pricingBasis"], "VERIFIED")
+
     def test_1_reference_price_is_used_without_partner(self):
         product = self.milk_product("ICA", "1003987")
         self.store("ICA", "1003987", "Maxi Gävle")
