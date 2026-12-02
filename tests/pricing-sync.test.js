@@ -420,3 +420,69 @@ test("T3: en ersatt hämtning nollar inte den nya hämtningens pending-flagga", 
     assert.equal(Object.keys(state.dbChainTotals).length, 3);
   } finally { restore(); grindar.forEach(slapp => slapp()); }
 });
+
+test("T6: fel från övergiven prishämtning påverkar inte nytt lyckat svar", async () => {
+  const clock = startaTillstand();
+  let calls = 0;
+  let avvisa;
+  const restore = stubFetch(() => {
+    calls++;
+    if (calls === 1) return new Promise((_resolve, reject) => { avvisa = reject; });
+    return Promise.resolve(PREMIUMSVAR);
+  });
+  try {
+    const gammaltAnrop = syncDatabasePricing(VECKANS_VAROR);
+    await null;
+    assert.equal(calls, 1);
+    resetPricingSync();
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(calls, 2);
+    const stamp = state.dbPricedAt;
+    avvisa(new Error("gammalt anrop misslyckades"));
+    await gammaltAnrop;
+    assert.equal(state.dbPricingFailedAt, null);
+    assert.equal(state.dbPricedAt, stamp);
+    assert.equal(Object.keys(state.dbChainTotals).length, 3);
+    assert.equal(clock.waiting(), 0, "ett övergivet anrop startade en ny retry");
+  } finally { restore(); }
+});
+
+test("T6: ett nytt lyckat svar rensar tidigare prisfel", async () => {
+  const clock = startaTillstand();
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    calls++;
+    if (calls === 1) throw new Error("servern svarar inte");
+    return PREMIUMSVAR;
+  });
+  try {
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.ok(state.dbPricingFailedAt > 0);
+    await clock.advance(RETRY_BASE_MS);
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(calls, 2);
+    assert.equal(state.dbPricingFailedAt, null);
+    assert.ok(state.dbPricedAt > 0);
+    assert.equal(clock.waiting(), 0);
+  } finally { restore(); }
+});
+
+test("T6: nytt postnummer får hämta direkt under gamla stadens väntetid", async () => {
+  const clock = startaTillstand();
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    if (++calls === 1) throw new Error("offline");
+    return PREMIUMSVAR;
+  });
+  try {
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(clock.waiting(), 1);
+    state.postnummer = "80252";
+    clearLocationDerivedState();
+    assert.equal(clock.waiting(), 0);
+    assert.equal(state.dbPricingFailedAt, null);
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(calls, 2);
+    assert.equal(Object.keys(state.dbChainTotals).length, 3);
+  } finally { restore(); }
+});

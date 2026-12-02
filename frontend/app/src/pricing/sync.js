@@ -199,7 +199,7 @@ function clearPricesForNewBranches() {
   state.pinnedBranch = null;
   // Båda synkgrindarna måste glömma sin gamla nyckel, annars hoppas hämtningen
   // för det nya läget över som "redan gjord".
-  databasePricingSync = { key: null, pending: false, stamp: undefined };
+  resetPricingSync();
   branchComparisonSync = { key: null, branches: new Set() };
 }
 
@@ -341,7 +341,11 @@ let databasePricingSync = { key: null, pending: false, stamp: undefined };
 const pricingRetry = createRetryGate(() => runtime.onPricesChanged(), clock);
 export const pricingIsPending = () => databasePricingSync.pending;
 // Bara för tester och för planbytet nedan: glöm den senast prissatta veckan.
-export function resetPricingSync() { databasePricingSync = { key: null, pending: false, stamp: undefined }; pricingRetry.reset(); }
+export function resetPricingSync() {
+  databasePricingSync = { key: null, pending: false, stamp: undefined };
+  pricingRetry.reset();
+  state.dbPricingFailedAt = null;
+}
 
 export async function syncDatabasePricing(shoppingItems) {
   const body = weekPricingBody(shoppingItems);
@@ -386,10 +390,12 @@ export async function syncDatabasePricing(shoppingItems) {
     });
     state.dbComparison = data.comparison || null;
     state.dbPricedAt = Date.now();
+    state.dbPricingFailedAt = null;
     denna.stamp = state.dbPricedAt;
     pricingRetry.succeeded();
     runtime.onPricesChanged();
   } catch {
+    if (databasePricingSync !== denna) return;
     // The price database being unreachable must never break the week view.
     // Nothing fake fills the gap - the views show "pris saknas", and this
     // timestamp is how they know the fetch actually failed rather than
