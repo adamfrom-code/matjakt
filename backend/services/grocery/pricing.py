@@ -1860,20 +1860,27 @@ class RecipePricingEngine:
         if cached is not None:
             return cached
         prices = {}
+        now = time.time()
+        reference_cutoff = now - MAX_REFERENCE_PRICE_AGE_SECONDS
         if chain and hasattr(self.store, "reference_prices_for_chain"):
-            reference_cutoff = time.time() - MAX_REFERENCE_PRICE_AGE_SECONDS
             prices.update({
                 product_id: price
                 for product_id, price in self.store.reference_prices_for_chain(chain).items()
                 if not _older_than(price, reference_cutoff)})
         if store_id is not None:
-            cutoff = time.time() - MAX_STORE_PRICE_AGE_SECONDS
+            cutoff = now - MAX_STORE_PRICE_AGE_SECONDS
             for row in self.store.connection.execute(
                     "SELECT * FROM grocery_current_prices WHERE store_id = ?", (store_id,)):
-                stamp = row["verified_at"] if "verified_at" in row.keys() and row["verified_at"] else row["fetched_at"]
-                if stamp is not None and stamp < cutoff and chain:
-                    continue  # för gammalt att gå i god för - referens tar över
-                prices[row["product_id"]] = self.store._row_to_current_price(row)
+                price = self.store._row_to_current_price(row)
+                age_limit = cutoff
+                if price.tier == "REFERENCE_PRICE":
+                    previous = prices.get(price.product_id)
+                    if previous and (campaign_age_stamp(previous) or 0) >= (campaign_age_stamp(price) or 0):
+                        continue
+                    age_limit = reference_cutoff
+                if chain and _older_than(price, age_limit):
+                    continue
+                prices[price.product_id] = price
         self._price_cache[key] = prices
         return prices
 

@@ -115,6 +115,10 @@ def _normalized_key(brand: str | None, name: str, size: str | None) -> str:
     return f"{_normalize_text(brand)}|{_normalize_text(name)}|{_normalize_text(size)}"
 
 
+# Källnamn från Axfoods nationella direktimport, inklusive äldre importer.
+NATIONAL_PRICE_SOURCES = ("axfood", "willys", "hemköp")
+
+
 class GroceryStore:
     def __init__(self, db_path: Path, pooled: bool = False):
         # Testläge får aldrig nå en riktig databas - se services/data_guard.py.
@@ -921,6 +925,9 @@ class GroceryStore:
     @staticmethod
     def _row_to_current_price(row, tier: str = "VERIFIED_STORE_PRICE") -> CurrentPrice:
         keys = row.keys()
+        source = row["source"] if "source" in keys else None
+        if source and source.partition(":")[0].lower() in NATIONAL_PRICE_SOURCES:
+            tier = "REFERENCE_PRICE"
         return CurrentPrice(
             id=row["id"], product_id=row["product_id"], store_id=row["store_id"],
             regular_price=row["regular_price"], campaign_price=row["campaign_price"],
@@ -928,7 +935,7 @@ class GroceryStore:
             unit_price=row["unit_price"], currency=row["currency"], source_url=row["source_url"],
             fetched_at=row["fetched_at"], updated_at=row["updated_at"],
             tier=tier,
-            source=row["source"] if "source" in keys else None,
+            source=source,
             verified_at=row["verified_at"] if "verified_at" in keys else None,
             valid_from=row["valid_from"] if "valid_from" in keys else None,
             valid_to=row["valid_to"] if "valid_to" in keys else None,
