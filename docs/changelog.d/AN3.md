@@ -1,4 +1,7 @@
-# AN3 – öppna appen offline efter första besöket
+---
+paket: AN3
+titel: Öppna appen offline efter första besöket
+---
 
 Service workern sparar dokumentet och rätt version av JavaScript och CSS vid installation. En avbruten skalhämtning får inte ersätta en tidigare fungerande version. Vid aktivering städas bara gamla Matjakt-skal.
 
