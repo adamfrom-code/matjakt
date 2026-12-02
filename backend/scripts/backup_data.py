@@ -40,10 +40,10 @@ def list_backups():
     if not sets:
         print("Inga backuper ännu.")
         return
-    for backup in sets:
-        files = list(backup.glob("*.db"))
+    for backup_set in sets:
+        files = list(backup_set.glob("*.db"))
         size = sum(f.stat().st_size for f in files)
-        print(f"  {backup.name}  {len(files)} databaser  {size/1e6:.1f} MB")
+        print(f"  {backup_set.name}  {len(files)} databaser  {size/1e6:.1f} MB")
 
 
 def verify(name: str) -> int:
@@ -58,7 +58,7 @@ def verify(name: str) -> int:
         print("Backupset saknas eller innehåller inga databaser.")
         return 1
     for db_path in files:
-        connection = sqlite3.connect(db_path)
+        connection = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
         try:
             status = connection.execute("PRAGMA integrity_check").fetchone()[0]
         finally:
