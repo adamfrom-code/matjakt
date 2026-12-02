@@ -21,10 +21,8 @@ hashed passwords and hashed session tokens only.
 """
 
 import argparse
-import shutil
 import sqlite3
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,38 +30,9 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from api_server import DATA_DIR  # noqa: E402
 
-BACKUP_DIR = DATA_DIR / "backups"
-KEEP = 7
+from services import backup  # noqa: E402
 
-
-def take_backup() -> Path:
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    target = BACKUP_DIR / stamp
-    target.mkdir(parents=True, exist_ok=True)
-    copied = 0
-    for db_path in sorted(DATA_DIR.glob("*.db")):
-        source = sqlite3.connect(db_path)
-        try:
-            destination = sqlite3.connect(target / db_path.name)
-            try:
-                source.backup(destination)
-            finally:
-                destination.close()
-        finally:
-            source.close()
-        copied += 1
-        print(f"  {db_path.name:<16} -> backups/{stamp}/")
-    if not copied:
-        print("Inga databaser att kopiera.")
-        target.rmdir()
-        return target
-    # Prune: behåll de KEEP senaste kompletta seten.
-    sets = sorted(d for d in BACKUP_DIR.iterdir() if d.is_dir())
-    for stale in sets[:-KEEP]:
-        shutil.rmtree(stale, ignore_errors=True)
-        print(f"  rensade {stale.name}")
-    print(f"Backup klar: {copied} databaser i backups/{stamp}")
-    return target
+BACKUP_DIR = backup.backup_dir(DATA_DIR)
 
 
 def list_backups():
@@ -84,7 +53,11 @@ def verify(name: str) -> int:
         return 1
     target = sets[-1] if name == "SENASTE" else BACKUP_DIR / name
     bad = 0
-    for db_path in sorted(target.glob("*.db")):
+    files = sorted(target.glob("*.db")) if target in sets else []
+    if not files:
+        print("Backupset saknas eller innehåller inga databaser.")
+        return 1
+    for db_path in files:
         connection = sqlite3.connect(db_path)
         try:
             status = connection.execute("PRAGMA integrity_check").fetchone()[0]
@@ -106,7 +79,11 @@ def main() -> int:
         return 0
     if args.verify:
         return verify(args.verify)
-    take_backup()
+    result = backup.take_backup(DATA_DIR)
+    if not result["copied"] or result["failed"]:
+        print("Inget komplett backupset skapades.", file=sys.stderr)
+        return 1
+    print(f"Backup klar: {len(result['copied'])} databaser i backups/{result['stamp']}")
     return 0
 
 
