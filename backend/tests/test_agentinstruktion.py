@@ -108,5 +108,21 @@ class Agentinstruktionen(unittest.TestCase):
         self.assertTrue(trafffad, "secret_scan hittar inte ens en ifylld admin-token")
 
 
+class GemensamAgentgrund(unittest.TestCase):
+    def test_agentgrund_finns_och_lankas(self):
+        agents = ROOT / "AGENTS.md"
+        self.assertTrue(agents.is_file(), "AGENTS.md saknas")
+        text = agents.read_text(encoding="utf-8")
+        for krav in ("CLAUDE.md", "P0", "P1", "P2", "acceptanskriterium",
+                     "Stripe", "sandlåda", "produktionsdeploy",
+                     "beständig", "prisfärskhet", "säkerhetskopian"):
+            self.assertIn(krav, text)
+        self.assertIn("AGENTS.md", CLAUDE_MD.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(_git_finns(), "inget git-arbetsträd att fråga")
+    def test_agentgrund_skannas(self):
+        self.assertIn("AGENTS.md", _ladda_secret_scan().tracked_files())
+
+
 if __name__ == "__main__":
     sys.exit(0 if unittest.main(exit=False).result.wasSuccessful() else 1)
