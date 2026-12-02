@@ -466,3 +466,23 @@ test("T6: ett nytt lyckat svar rensar tidigare prisfel", async () => {
     assert.equal(clock.waiting(), 0);
   } finally { restore(); }
 });
+
+test("T6: nytt postnummer får hämta direkt under gamla stadens väntetid", async () => {
+  const clock = startaTillstand();
+  let calls = 0;
+  const restore = stubFetch(async () => {
+    if (++calls === 1) throw new Error("offline");
+    return PREMIUMSVAR;
+  });
+  try {
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(clock.waiting(), 1);
+    state.postnummer = "80252";
+    clearLocationDerivedState();
+    assert.equal(clock.waiting(), 0);
+    assert.equal(state.dbPricingFailedAt, null);
+    await syncDatabasePricing(VECKANS_VAROR);
+    assert.equal(calls, 2);
+    assert.equal(Object.keys(state.dbChainTotals).length, 3);
+  } finally { restore(); }
+});

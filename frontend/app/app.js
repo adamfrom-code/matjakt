@@ -2700,6 +2700,7 @@ function settleWeekRecipeDetails() {
 function clearPriceSnapshots() {
   // Allt som prissatte den FÖRRA listan - inklusive de låsta kedjorna
   // (T5b). Rensningen bor i tillståndsmodulen och prövas i node.
+  resetPricingSync();
   clearPriceSnapshotsInState(state);
 }
 
