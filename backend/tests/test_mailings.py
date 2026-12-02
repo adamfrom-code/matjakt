@@ -8,6 +8,7 @@ import re
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from services.accounts import AccountStore
 from services.email import mailer
@@ -176,7 +177,9 @@ class MailingsTest(unittest.TestCase):
         summary = self.scheduler.run_due(datetime(2026, 9, 7, 8, 0))
         self.assertEqual(summary["skickat"]["welcome_3"], 1)
         self.assertEqual(summary["fel"]["welcome_3"], 1)
-        self.assertEqual(self.store.counts()["welcome_3"], 1)
+        with patch("services.mailings.datetime") as clock:
+            clock.now.return_value = BASE
+            self.assertEqual(self.store.counts()["welcome_3"], 1)
         # Nästa körning försöker igen med den som misslyckades.
         self.sender.fail_for.clear()
         self.assertEqual(self.scheduler.run_due(datetime(2026, 9, 8, 8, 0))["skickat"]["welcome_3"], 1)
