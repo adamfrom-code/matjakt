@@ -13,7 +13,7 @@ import { aggregateShopping, chainListTotal, chainRowAmount, initShoppingView, pr
 import { watchOtherTabs } from "./src/state/tab-sync.js";
 import { aggregateIngredients, budgetRemaining, calculateShoppingTotal, clampBudget, portionFactor } from "./src/services/calculations.js";
 import { branchLiveKey, branchesLoading, clearLocationDerivedState, createRetryGate, initPricingSync, livePricesLoading, pricingHeaders, pricingIsPending, resetExtraMatchSync, resetPricingSync, syncBranchComparison, syncDatabasePricing, syncExtraMatches, syncLivePrices, syncNearbyBranches, storeSelectionForPricing, weekPricingBody } from "./src/pricing/sync.js";
-import { createStoreLocation } from "./src/services/store-location.js";
+import { createStoreLocation, storeGeolocation } from "./src/services/store-location.js";
 import { createDebouncedSearch, mergeRecipeResults } from "./src/services/recipe-search.js";
 import { filterByNutritionGoals, hasActiveNutritionGoals } from "./src/services/nutrition.js";
 import { PANTRY_LOCATIONS, expiryStatus, matchLocalRecipesToPantry, pantryAmounts } from "./src/services/pantry.js";
@@ -2980,7 +2980,7 @@ $("changePasswordForm")?.addEventListener("submit", async event => {
   }
 });
 
-const storeLocation = createStoreLocation(navigator.geolocation, position => {
+const storeLocation = createStoreLocation(storeGeolocation(navigator, globalThis.Capacitor), position => {
   const previous = state.gpsPosition;
   if (!previous && !position) return;
   if (previous?.lat === position?.lat && previous?.lon === position?.lon) return;
