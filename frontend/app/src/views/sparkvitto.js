@@ -167,7 +167,7 @@ export function jämförelsensSäkerhet(kedjeTotaler, kedjor) {
     kassor: kassor.length,
     golv: kassor.some(resultat => resultat.totalIsFloor === true),
     osäkraRader: kassor.reduce((störst, resultat) => Math.max(störst, Number(resultat.uncertainRows) || 0), 0),
-    verifierad: basiser.length > 0 && basiser.every(basis => basis === "VERIFIED"),
+    verifierad: kassor.length > 0 && kassor.every(resultat => resultat.pricingBasis === "VERIFIED"),
     // "helt riktpriser" bara när ingen synlig kassa är verifierad; blandat så
     // fort de skiljer sig. Ingen basis alls är inget påstående.
     riktprisläge: basiser.length === 0 ? null

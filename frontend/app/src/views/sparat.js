@@ -47,10 +47,12 @@
 // ---------------------------------------------------------------------------
 
 import { escapeHtml } from "../utils/html.js";
+import { delaSparbild, kanDelaSparbild, skapaSparbild } from "./sparbild.js";
 
 const app = {};
 export function initSparatView(dependencies) {
   Object.assign(app, dependencies);
+  app.$("sparatShareImageBtn")?.addEventListener("click", delaFörhandsvisning);
 }
 
 export const MÅNAD_KORT = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
@@ -230,9 +232,12 @@ export function sparatModell(logg, { now = new Date(), antal = MÅNADER_I_DIAGRA
     { id: "kampanj", etikett: "Kampanjvaror i maten", antal: Number.isFinite(vecka?.kampanjvaror) ? vecka.kampanjvaror : null },
   ];
 
-  // Delning: bara när det finns en riktig månadssumma att dela. En tom delning
-  // är värre än ingen knapp — den lär avsändaren att appen inte vet något.
-  const delbar = dennaMånad?.status === "data" && dennaMånad.kronor > 0;
+  // Sparloggen innehåller även uppskattningar från planjämförelsen.
+  const verifierade = (Array.isArray(logg) ? logg : []).filter(verifieratKvitto);
+  const [sparbildsmånad] = månadsSerie(verifierade, { now, antal: 1 });
+  const kronor = Math.round(sparbildsmånad.kronor);
+  const delbar = Number.isSafeInteger(kronor) && kronor > 0;
+  const { nyckel, lång, år } = sparbildsmånad;
 
   return {
     total,
@@ -240,16 +245,25 @@ export function sparatModell(logg, { now = new Date(), antal = MÅNADER_I_DIAGRA
     dennaMånad,
     rader,
     delbar,
-    delningstext: delbar ? delningstext(dennaMånad) : "",
+    delbarMånad: delbar ? { nyckel, kronor, lång, år } : null,
+    delningstext: delbar ? delningstext(sparbildsmånad) : "",
   };
 }
 
-/**
- * Texten som delas. H4 gör den här till en 1080×1080-bild; tills dess delas
- * exakt samma mening som ren text, och knappen lovar inte mer än så.
- */
+function verifieratKvitto(post) {
+  if (post?.kvitto !== true || post.exakt !== true || post.hasComparison !== true
+      || !Number.isFinite(post.savings) || post.savings <= 0) return false;
+  // Kvitton skrivs med kalenderdatum. Date.parse ensam normaliserar t.ex.
+  // 31 februari till mars, så kontrollera att kalenderdagen överlever.
+  if (post.date instanceof Date) return Number.isFinite(post.date.getTime());
+  if (typeof post.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(post.date)) return false;
+  const datum = new Date(post.date);
+  return Number.isFinite(datum.getTime()) && datum.toISOString().slice(0, 10) === post.date;
+}
+
+/** Kort beskrivning till sparbildens alt-text. */
 export function delningstext(månad) {
-  if (!månad || månad.status !== "data") return "";
+  if (!månad || månad.status !== "data" || !Number.isFinite(månad.kronor) || Math.round(månad.kronor) <= 0) return "";
   const kronor = Math.round(månad.kronor).toLocaleString("sv-SE");
   const när = månad.pågående ? `hittills i ${månad.lång}` : `på maten i ${månad.lång}`;
   return `Jag sparade ${kronor} kr ${när} · matjakt.store`;
@@ -356,45 +370,87 @@ export function renderSparat(modell) {
 
   const dela = $("sparatShareBtn");
   if (dela) dela.hidden = !modell.delbar;
-  const status = $("sparatShareStatus");
-  if (status) status.textContent = "";
+  if (modell.delbarMånad?.nyckel !== senasteModell?.delbarMånad?.nyckel
+      || modell.delbarMånad?.kronor !== senasteModell?.delbarMånad?.kronor) {
+    stängFörhandsvisning();
+  }
 
   senasteModell = modell;
   return modell;
 }
 
 let senasteModell = null;
+let förhandsvisning = null;
 
-/**
- * "Dela din månad" — den enkla vägen, inte H4:s bild.
- *
- * H4 gör den här till en 1080×1080-bild i canvas. Tills dess delar knappen
- * exakt den mening bilden kommer att bära, som ren text: `navigator.share`
- * där den finns, urklipp där den inte gör det. Knappen visas bara när det
- * FINNS en månadssumma att dela, och saknas båda vägarna säger den det rakt
- * ut i stället för att se ut att ha gjort något.
- */
-export async function delaMånaden(modell = senasteModell) {
-  const status = app.$ ? app.$("sparatShareStatus") : null;
-  const säg = text => { if (status) status.textContent = text; };
-  if (!modell?.delbar) { säg("Det finns ingen månadssumma att dela än."); return "ingen-data"; }
-  const text = modell.delningstext;
-  try {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      await navigator.share({ text, url: "https://matjakt.store" });
-      säg("");
-      return "delad";
-    }
-    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      säg("Texten är kopierad — klistra in den där du vill dela.");
-      return "kopierad";
-    }
-  } catch (fel) {
-    // AbortError = användaren stängde delningsarket. Det är inget fel, och
-    // det ska inte se ut som ett.
-    if (fel?.name === "AbortError") { säg(""); return "avbruten"; }
+function stängFörhandsvisning() {
+  const panel = app.$("sparatSharePreview");
+  const knapp = app.$("sparatShareBtn");
+  if (förhandsvisning?.url) URL.revokeObjectURL(förhandsvisning.url);
+  förhandsvisning = null;
+  if (!panel || !knapp) return;
+  panel.hidden = true;
+  knapp.disabled = false;
+  knapp.setAttribute("aria-expanded", "false");
+  app.$("sparatShareImage").removeAttribute("src");
+  app.$("sparatSaveImage").removeAttribute("href");
+  app.$("sparatShareStatus").textContent = "";
+}
+
+export async function delaMånaden() {
+  if (förhandsvisning) {
+    stängFörhandsvisning();
+    return;
   }
-  säg("Den här webbläsaren kan inte dela. Siffran står kvar här ovanför.");
-  return "kan-inte";
+  if (!senasteModell?.delbarMånad) return;
+
+  const knapp = app.$("sparatShareBtn");
+  const status = app.$("sparatShareStatus");
+  const aktuell = {};
+  förhandsvisning = aktuell;
+  knapp.disabled = true;
+  status.textContent = "Skapar sparbilden …";
+  try {
+    const bild = await skapaSparbild(senasteModell.delbarMånad, senasteModell.delningstext);
+    if (förhandsvisning !== aktuell) return;
+    aktuell.bild = bild;
+    aktuell.url = URL.createObjectURL(bild.blob);
+    const foto = app.$("sparatShareImage");
+    foto.alt = bild.beskrivning;
+    foto.src = bild.dataUrl;
+    const spara = app.$("sparatSaveImage");
+    spara.href = aktuell.url;
+    spara.download = bild.filnamn;
+    const dela = app.$("sparatShareImageBtn");
+    dela.hidden = !kanDelaSparbild(bild);
+    dela.disabled = false;
+    spara.hidden = !dela.hidden && Boolean(globalThis.Capacitor?.isNativePlatform?.());
+    app.$("sparatShareHelp").textContent = spara.hidden
+      ? "Om Instagram eller Messenger saknas kan du spara bilden via telefonens delningsmeny."
+      : "Spara bilden om du vill lägga till den själv i Instagram eller Messenger.";
+    status.textContent = "";
+    app.$("sparatSharePreview").hidden = false;
+    knapp.setAttribute("aria-expanded", "true");
+  } catch {
+    if (förhandsvisning !== aktuell) return;
+    stängFörhandsvisning();
+    status.textContent = "Sparbilden kunde inte skapas. Försök igen.";
+  } finally {
+    if (förhandsvisning === aktuell) knapp.disabled = false;
+  }
+}
+
+async function delaFörhandsvisning(event) {
+  const aktuell = förhandsvisning;
+  const knapp = event.currentTarget;
+  if (!aktuell?.bild || knapp.disabled) return;
+  knapp.disabled = true;
+  const status = app.$("sparatShareStatus");
+  status.textContent = "";
+  const resultat = await delaSparbild(aktuell.bild);
+  if (förhandsvisning !== aktuell) return;
+  knapp.disabled = false;
+  if (resultat === "kan-inte") {
+    app.$("sparatSaveImage").hidden = false;
+    status.textContent = "Delningen kunde inte öppnas. Prova att spara bilden.";
+  }
 }

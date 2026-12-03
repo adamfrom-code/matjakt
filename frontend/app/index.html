@@ -103,7 +103,7 @@
             <span>Handla</span><strong id="homeShoppingCount">–</strong><small id="homeShoppingStore">Skapa en vecka först</small>
           </button>
           <button class="home-stat is-savings" type="button" id="openStatsBtn">
-            <span class="savings-card-label">Du sparar</span><strong id="savingsCardValue">–</strong><small id="savingsCardSubtitle">Skapa din första vecka för att se detta</small>
+            <span class="savings-card-label" id="savingsCardLabel">Du sparar</span><strong id="savingsCardValue">–</strong><small id="savingsCardSubtitle">Skapa din första vecka för att se detta</small>
           </button>
         </div>
 
@@ -292,6 +292,17 @@
         <div class="sparat-manader" id="sparatManader" role="img" aria-label="Sparat per månad."></div>
         <div class="sparat-manvarden" id="sparatManvarden" aria-hidden="true"></div>
         <ul class="sparat-tal" id="sparatTal"></ul>
+        <button class="btn-sekundar sparat-dela" id="sparatShareBtn" type="button" aria-expanded="false" aria-controls="sparatSharePreview" hidden>Dela din månad</button>
+        <div class="sparat-dela-panel" id="sparatSharePreview" hidden>
+          <p>Din sparbild summerar månadens verifierade kvitton.</p>
+          <img id="sparatShareImage" width="1080" height="1080" alt="">
+          <div class="sparat-dela-val">
+            <button class="btn-sekundar" id="sparatShareImageBtn" type="button" hidden>Dela bilden</button>
+            <a class="btn-sekundar" id="sparatSaveImage" download>Spara bilden</a>
+          </div>
+          <p id="sparatShareHelp">Spara bilden om du vill lägga till den själv i Instagram eller Messenger.</p>
+        </div>
+        <p class="sparat-dela-status" id="sparatShareStatus" role="status"></p>
         <!-- H3 · VECKOHISTORIKEN. state.weekHistory har sparat tolv veckor med
              plan och total sedan app-state.js skrevs, och syntes bara som
              knappen "Återställ förra veckan". Blocket fylls av
@@ -301,8 +312,6 @@
              sedan. -->
         <section class="veckohistorik" id="veckohistorik"></section>
         <p class="stats-note">Middagar och kampanjvaror gäller veckan du har planerad nu. Beloppen är uppskattade mot den dyraste jämförbara kedjan, tills du bekräftar i kassan.</p>
-        <button class="btn-sekundar sparat-dela" id="sparatShareBtn" type="button" hidden>Dela din månad</button>
-        <p class="sparat-dela-status" id="sparatShareStatus" role="status"></p>
       </section>
 
       <section class="screen comparison-screen" aria-labelledby="comparisonTitle">

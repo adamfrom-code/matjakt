@@ -1265,7 +1265,14 @@ button{color:inherit}
 }
 .btn-sekundar:active{background:var(--paper-2)}
 .sparat-dela{margin-top:18px}
-.sparat-dela-status{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+.sparat-dela-status{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+.sparat-dela-status:empty{margin:0}
+.sparat-dela-panel{max-width:440px;margin:12px auto 0}
+.sparat-dela-panel p{margin:8px 0;font-size:13px;color:var(--ink-2)}
+.sparat-dela-panel img{display:block;width:100%;height:auto;aspect-ratio:1}
+.sparat-dela-val{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sparat-dela-val .btn-sekundar{flex:1 1 144px;text-decoration:none}
+.sparat-dela[hidden],.sparat-dela-panel[hidden],.sparat-dela-val [hidden]{display:none}
 
 /* ==========================================================================
    H3: VECKOHISTORIKEN (src/views/veckohistorik.js)
