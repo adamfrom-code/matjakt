@@ -413,23 +413,27 @@ export async function syncDatabasePricing(shoppingItems) {
 // or nothing. state.extraMatches[chain][id] = { unitPrice, productName,
 // imageUrl } - fetched from the same pricing API as everything else.
 let extraMatchSync = {};
-export function resetExtraMatchSync() { extraMatchSync = {}; }
+export function resetExtraMatchSync() { extraMatchSync = {}; state.extraMatches = {}; }
 
 export async function syncExtraMatches(chain) {
   const extras = state.extraItems;
   if (!extras.length || !chain || chain === "alla") return;
-  const key = `${chain}|${extras.map(e => e.id + ":" + e.name).sort().join(",")}`;
-  if (extraMatchSync[chain] === key) return;
-  extraMatchSync[chain] = key;
+  const stores = storeSelectionForPricing();
+  const key = `${stores[chain] || ""}|${extras.map(e => e.id + ":" + e.name).sort().join(",")}`;
+  if (extraMatchSync[chain]?.key === key) return;
+  const request = { key };
+  extraMatchSync[chain] = request;
+  delete state.extraMatches[chain];
   try {
     const response = await fetch(pricingListApiUrl(), {
       method: "POST",
       headers: pricingHeaders(),
-      body: JSON.stringify({ chain, items: extras.map(e => ({ name: e.name, amount: 1, unit: "st" })) }),
+      body: JSON.stringify({ chain, stores, items: extras.map(e => ({ name: e.name, amount: 1, unit: "st" })) }),
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    if (extraMatchSync[chain] !== request) return;
     const byName = {};
     (data.items || []).forEach(item => {
       if (item.priceStatus !== "missing" && item.totalCost != null) byName[item.ingredient] = item;
@@ -444,7 +448,7 @@ export async function syncExtraMatches(chain) {
     });
     runtime.onPricesChanged();
   } catch {
-    extraMatchSync[chain] = null; // försök igen nästa render
+    if (extraMatchSync[chain] === request) delete extraMatchSync[chain];
   }
 }
 

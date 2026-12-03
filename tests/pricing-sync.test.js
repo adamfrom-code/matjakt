@@ -20,7 +20,7 @@ const { initAppState, state } = await import("../frontend/app/src/state/app-stat
 const {
   RETRY_BASE_MS, branchesLoading, clearLocationDerivedState, createRetryGate,
   initPricingSync, pricingIsPending, resetBranchesSync, resetPricingSync,
-  retryDelay, syncDatabasePricing, syncNearbyBranches,
+  retryDelay, syncDatabasePricing, syncExtraMatches, syncNearbyBranches,
 } = await import("../frontend/app/src/pricing/sync.js");
 
 // En klocka och en timerkö som testet självt styr: ingen väntan på riktiga
@@ -419,4 +419,29 @@ test("T3: en ersatt hämtning nollar inte den nya hämtningens pending-flagga", 
     assert.equal(pricingIsPending(), false);
     assert.equal(Object.keys(state.dbChainTotals).length, 3);
   } finally { restore(); grindar.forEach(slapp => slapp()); }
+});
+
+test("C30: extrapriser följer den valda butiken och ignorerar gamla svar", async () => {
+  startaTillstand();
+  initPricingSync({ nearbyBranches: () => state.branches });
+  state.extraItems = [{ id: "extra", name: "Kaffe" }];
+  const requests = [];
+  const restore = stubFetch((_url, options) => new Promise(resolve => {
+    requests.push({ data: JSON.parse(options.body), resolve });
+  }));
+  try {
+    state.branches = [{ kedja: "Willys", externalStoreId: "2132" }];
+    const first = syncExtraMatches("Willys");
+    state.branches = [{ kedja: "Willys", externalStoreId: "999" }];
+    const latest = syncExtraMatches("Willys");
+    assert.deepEqual(requests.map(({ data }) => data.stores), [{ Willys: "2132" }, { Willys: "999" }]);
+    requests[1].resolve(jsonResponse({ items: [{ ingredient: "Kaffe", totalCost: 45 }] }));
+    await latest;
+    requests[0].resolve(jsonResponse({ items: [{ ingredient: "Kaffe", totalCost: 20 }] }));
+    await first;
+    assert.equal(state.extraMatches.Willys.extra.unitPrice, 45);
+  } finally {
+    requests.forEach(({ resolve }) => resolve(jsonResponse({ items: [] })));
+    restore();
+  }
 });

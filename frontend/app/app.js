@@ -1289,7 +1289,8 @@ function headerPricedChain() {
 }
 
 function extrasTotalForChain(chain) {
-  return extrasTotal(state.extraItems, chain, state.extraMatches[chain] || {});
+  return extrasTotal(state.extraItems, chain, state.extraMatches[chain] || {},
+    { storeId: storeSelectionForPricing()[chain] });
 }
 
 function addExtraItem(fields) {
@@ -1815,7 +1816,9 @@ function chainShoppingListMarkup(data, branch = null) {
   // longer than the screen, and a shopper standing in one shop reading
   // another shop's prices is the worst outcome this screen can produce.
   const distance = branch?.avstandKm != null ? `${branch.avstandKm} km bort` : "";
-  const storeName = branch?.namn || data.store?.name || data.chain || "";
+  const storeName = data.pricingBasis === "REFERENCE"
+    ? data.priceLabel || `${data.chain} referenspris`
+    : data.store?.name || branch?.namn || data.chain || "";
   // Where the prices actually come from. Only worth saying when it is not
   // the shop whose name is at the top: for Willys and Hemköp the price is
   // verified national, so any branch pays it. For City Gross and ICA it is
@@ -1872,7 +1875,7 @@ function chainShoppingListMarkup(data, branch = null) {
       : `<strong>${money(chainRowAmount(item))}</strong>${perUnit}${onCampaign
           ? `<small class="chain-item-campaign">Kampanj ${money(item.campaignPrice)}/st</small><small class="chain-item-was">Ord. ${money(item.regularPrice)}/st</small>`
           : item.regularPrice != null ? `<small class="chain-item-compare">${money(item.regularPrice)}/st</small>` : ""}${
-          item.comparisonPrice != null ? `<small class="chain-item-compare">Jmf ${money(item.comparisonPrice)}</small>` : ""}`;
+          item.comparisonPrice != null && item.comparisonUnit ? `<small class="chain-item-compare">Jmf ${money(item.comparisonPrice)}/${escapeHtml(item.comparisonUnit)}</small>` : ""}`;
     const title = missing ? escapeHtml(item.ingredient) : escapeHtml(item.productName || item.ingredient);
     const sub = missing
       ? `Ingen produkt kunde matchas för "${escapeHtml(item.ingredient)}"`
@@ -2573,6 +2576,7 @@ initWeekView({
 });
 
 initShoppingView({
+  storeSelectionForPricing,
   $, money, plural,
   categoryIconMarkup, itemCategory, itemStatus, setItemStatus,
   databaseItemFor, pantryForPricing,
@@ -4096,7 +4100,7 @@ async function renderOwnCampaigns() {
       const addButton = added
         ? `<button type="button" class="campaign-deal-add added" disabled>✓ Tillagd</button>`
         : `<button type="button" class="campaign-deal-add" data-deal-add="${escapeHtml(String(deal.productId))}">+ Lägg i inköpslistan</button>`;
-      return `<div class="campaign-deal"><span class="campaign-deal-image">${photo}<span class="campaign-deal-badge">−${deal.discountPercent}%</span></span><span class="campaign-deal-info"><strong>${escapeHtml(deal.name)}</strong>${deal.brand || deal.size ? `<small class="campaign-deal-brand">${escapeHtml([deal.brand, deal.size].filter(Boolean).join(" · "))}</small>` : ""}<span class="campaign-deal-price-row"><strong class="campaign-deal-price">${money(deal.campaignPrice)}</strong><s>${money(deal.regularPrice)}</s></span>${deal.lowestSeen != null ? (deal.campaignPrice <= deal.lowestSeen ? `<small class="campaign-history good">Lägsta pris vi sett</small>` : `<small class="campaign-history">Har nyligen kostat ${money(deal.lowestSeen)}</small>`) : ""}<span class="campaign-deal-store" style="color:${storeColor}">${escapeHtml(deal.chain)}</span>${addButton}<button type="button" class="campaign-follow ${state.foljdaVaror.some(f => f.name === deal.name) ? "following" : ""}" data-deal-follow="${escapeHtml(deal.name)}" aria-label="Följ ${escapeHtml(deal.name)}">${state.foljdaVaror.some(f => f.name === deal.name) ? "♥ Följer" : "♡ Följ varan"}</button></span></div>`;
+      return `<div class="campaign-deal"><span class="campaign-deal-image">${photo}<span class="campaign-deal-badge">−${deal.discountPercent}%</span></span><span class="campaign-deal-info"><strong>${escapeHtml(deal.name)}</strong>${deal.brand || deal.size ? `<small class="campaign-deal-brand">${escapeHtml([deal.brand, deal.size].filter(Boolean).join(" · "))}</small>` : ""}<span class="campaign-deal-price-row"><strong class="campaign-deal-price">${money(deal.campaignPrice)}</strong><s>${money(deal.regularPrice)}</s></span>${deal.lowestSeen != null ? (deal.campaignPrice <= deal.lowestSeen ? `<small class="campaign-history good">Lägsta pris vi sett</small>` : `<small class="campaign-history">Har nyligen kostat ${money(deal.lowestSeen)}</small>`) : ""}<span class="campaign-deal-store" style="color:${storeColor}">${escapeHtml(deal.storeName || deal.chain)}</span>${addButton}<button type="button" class="campaign-follow ${state.foljdaVaror.some(f => f.name === deal.name) ? "following" : ""}" data-deal-follow="${escapeHtml(deal.name)}" aria-label="Följ ${escapeHtml(deal.name)}">${state.foljdaVaror.some(f => f.name === deal.name) ? "♥ Följer" : "♡ Följ varan"}</button></span></div>`;
     }).join("");
     ownCampaignDeals = all;
     // Fyndraden på Ikväll hade inga fynd att visa när skärmen ritades - den
@@ -4120,7 +4124,7 @@ async function renderOwnCampaigns() {
       const deal = ownCampaignDeals.find(d => String(d.productId) === button.dataset.dealAdd);
       if (!deal) return;
       trackEvent("fynd_tillagt"); addExtraItem({
-        name: deal.name, source: "campaign", chain: deal.chain,
+        name: deal.name, source: "campaign", chain: deal.chain, storeId: deal.externalStoreId,
         productId: deal.productId, gtin: deal.gtin, imageUrl: deal.imageUrl,
         packageSize: deal.size, campaignPrice: deal.campaignPrice,
         regularPrice: deal.regularPrice, validUntil: deal.validUntil,
