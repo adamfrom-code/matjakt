@@ -616,11 +616,17 @@ class GroceryStore:
         return product
 
     def _find_product_by_gtin(self, gtin: str) -> Product | None:
-        row = self._connection.execute("SELECT * FROM grocery_products WHERE gtin = ?", (gtin,)).fetchone()
+        # Match the partial-index predicate so SQLite can skip empty barcodes
+        # without scanning the whole catalogue for every imported product.
+        row = self._connection.execute(
+            "SELECT * FROM grocery_products WHERE gtin = ? AND gtin != ''", (gtin,),
+        ).fetchone()
         return self._row_to_product(row) if row else None
 
     def _find_product_by_ean(self, ean: str) -> Product | None:
-        row = self._connection.execute("SELECT * FROM grocery_products WHERE ean = ?", (ean,)).fetchone()
+        row = self._connection.execute(
+            "SELECT * FROM grocery_products WHERE ean = ? AND ean != ''", (ean,),
+        ).fetchone()
         return self._row_to_product(row) if row else None
 
     def _find_product_by_external_id(self, chain: str, external_product_id: str) -> Product | None:
