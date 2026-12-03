@@ -1727,7 +1727,9 @@ function comparisonStoreRowMarkup(result, isCheapest, priciestCost) {
 // pricing API for that chain rather than reused from the week view's cached
 // per-chain totals, so the list can never show products that belong to a
 // different total than the one in its own header.
+let latestChainListRequest = 0;
 async function openChainShoppingList(chain, branch = null) {
+  const request = ++latestChainListRequest;
   const selected = plannedRecipes();
   const shoppingItems = aggregateShopping(selected);
   const body = $("chainListBody");
@@ -1742,7 +1744,9 @@ async function openChainShoppingList(chain, branch = null) {
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    body.innerHTML = chainShoppingListMarkup(await response.json(), branch);
+    const data = await response.json();
+    if (request !== latestChainListRequest) return;
+    body.innerHTML = chainShoppingListMarkup(data, branch);
     // Knappen skapas här och binds här - en nod, en lyssnare. Låg bindningen
     // kvar i veckoöversikten fick samma knapp en lyssnare till vid varje
     // omritning av Handla, och ett klick skickade N händelser i stället för en.
@@ -1757,6 +1761,7 @@ async function openChainShoppingList(chain, branch = null) {
       renderBasket();
     }));
   } catch {
+    if (request !== latestChainListRequest) return;
     body.innerHTML = `<p class="live-loading">Kunde inte hämta ${escapeHtml(chain)}s priser just nu.</p>`;
   }
 }
