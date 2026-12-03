@@ -445,3 +445,34 @@ test("GPS hämtar butiker utan postnummer och ignorerar förra ortens svar", asy
     resetBranchesSync();
   }
 });
+
+test("T11b: ett sent svar för samma GPS-ruta hör till den gamla platsen", async () => {
+  initAppState({});
+  resetBranchesSync();
+  initPricingSync({ timers: fakeClock() });
+  const requests = [];
+  const restore = stubFetch(url => new Promise(resolve => requests.push({ url, resolve })));
+  try {
+    const gavle = { lat: 60.674, lon: 17.141 };
+    state.gpsPosition = gavle;
+    const older = syncNearbyBranches();
+    state.gpsPosition = null;
+    state.postnummer = "81130";
+    clearLocationDerivedState();
+    const postcode = syncNearbyBranches();
+    state.gpsPosition = gavle;
+    clearLocationDerivedState();
+    const latest = syncNearbyBranches();
+    assert.equal(requests.length, 3, "det nya valet ska inte vänta på gamla svar");
+    requests[2].resolve(jsonResponse({ butiker: [{ namn: "Ny lista Gävle" }] }));
+    await latest;
+    requests[1].resolve(jsonResponse({ butiker: [{ namn: "Sandviken" }] }));
+    requests[0].resolve(jsonResponse({ butiker: [{ namn: "Gammal lista Gävle" }] }));
+    await Promise.all([older, postcode]);
+    assert.deepEqual(state.branches.map(({ namn }) => namn), ["Ny lista Gävle"]);
+  } finally {
+    requests.forEach(({ resolve }) => resolve(jsonResponse({ butiker: [] })));
+    restore();
+    resetBranchesSync();
+  }
+});
