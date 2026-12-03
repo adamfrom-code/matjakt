@@ -34,10 +34,11 @@ import { kopplaSvepBort, kopplaTangentbordsBorttag } from "./src/utils/swipe-rem
 import { TAG_LABELS, hasTag, loadRecipe, loadRecipes, searchRecipes } from "./src/data/recipes.js";
 import { PACKAGE_INFO, PRODUCT_CATALOG, RECIPE_DETAILS, RECIPE_QUANTITIES } from "./src/data/legacy-catalog.js";
 import { dinnerCandidates } from "./src/data/meal-type.js";
-import { initRecipesView, mapApiRecipe, openRecipeTab, recipeFallbackMarkup, recipePhoto, renderRecipePage, renderRecipes } from "./src/views/recipes.js";
+import { initRecipesView, mapApiRecipe, openRecipeTab, recipePhoto, renderRecipePage, renderRecipes } from "./src/views/recipes.js";
 // L2: veckans dagar, dagraderna och summeringen bor i vymodulen. DAYS och
 // DAYS_LONG följde med dit - "vilka dagar har en vecka" är veckans fråga, och
 // app.js hade dem bara för att de råkade skrivas här först.
+import { ersattTrasigReceptbild } from "./src/views/receptbild.js";
 import { SAKNAS as PRIS_SAKNAS, prisTillstånd } from "./src/views/pris.js";
 import { DAYS, DAYS_LONG, initWeekView, todayIndex, veckoDagarMarkup, veckoIntervall,
   veckoUnderlag, veckofotMarkup, weekPlanDays } from "./src/views/week.js";
@@ -110,15 +111,8 @@ window.addEventListener("error", event => {
     if (holder.firstChild) img.replaceWith(holder.firstChild);
     return;
   }
-  if (img?.tagName === "IMG" && img.classList?.contains("recipe-photo") && !img.dataset.fell) {
-    img.dataset.fell = "1";
-    const holder = document.createElement("span");
-    // alt bär rättens namn (recipePhoto sätter det), så en bild som 404:ar
-    // får samma kategoriikon som ett recept helt utan foto - inte den
-    // generiska. Utan det såg ett trasigt fotolänk annorlunda ut än ett
-    // saknat, vilket är förvirrande på samma kort.
-    holder.innerHTML = recipeFallbackMarkup({ namn: img.alt || "" });
-    img.replaceWith(holder.firstChild);
+  if (img?.tagName === "IMG" && img.classList?.contains("recipe-photo")) {
+    ersattTrasigReceptbild(img);
   }
 }, true);
 const macroLine = recipe => recipe.kcal ? `${recipe.kcal} kcal · ${recipe.protein} g protein · ${recipe.kolhydrater} g kolhydrater · ${recipe.fett} g fett` : "";

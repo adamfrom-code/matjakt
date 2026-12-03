@@ -633,18 +633,18 @@
   {
     "id": "torsk-aggsas",
     "name": "Torsk med äggsås och kokt potatis",
-    "description": "Skånsk klassiker: pocherad torsk med len äggsås, kokt potatis och dill. Mild och trygg fiskmiddag.",
+    "description": "Pocherad torsk med len äggsås, kokt potatis och persilja.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 15,
     "cookTime": 25,
     "difficulty": "lätt",
     "nutrition": {
-      "kcal": 500,
-      "protein": 35,
-      "carbs": 42,
-      "fat": 21,
-      "fiber": 4
+      "kcal": 452,
+      "protein": 40,
+      "carbs": 43,
+      "fat": 12,
+      "fiber": 5
     },
     "ingredients": [
       {
@@ -664,18 +664,18 @@
       },
       {
         "name": "Mjölk",
-        "amount": 3,
-        "unit": "dl"
+        "amount": 400,
+        "unit": "ml"
       },
       {
         "name": "Vetemjöl",
-        "amount": 2,
-        "unit": "msk"
+        "amount": 25,
+        "unit": "g"
       },
       {
-        "name": "Dill",
-        "amount": 1,
-        "unit": "st"
+        "name": "Persilja",
+        "amount": 15,
+        "unit": "g"
       },
       {
         "name": "Smör",
@@ -691,11 +691,10 @@
       }
     ],
     "instructions": [
-      "Koka potatisen. Hårdkoka två av äggen, skala och hacka dem.",
-      "Sjud torsken i lättsaltat vatten tills den precis flagar sig, cirka 8 minuter.",
-      "Smält smör, vispa i mjöl och späd med mjölk till en slät sås. Låt sjuda några minuter.",
-      "Rör ner de hackade äggen i såsen och smaka av med salt och vitpeppar.",
-      "Servera torsken med potatis, äggsås och rikligt med dill."
+      "Koka potatisen. Hårdkoka de tre äggen, skala och hacka dem.",
+      "Sjud torsken i lättsaltat vatten i 6–8 minuter tills den precis flagar sig.",
+      "Smält smöret och vispa i mjölet. Späd med mjölken under vispning och sjud några minuter.",
+      "Vänd ner ägg och hackad persilja. Smaka av med salt och vitpeppar och servera till torsken och potatisen."
     ],
     "allergens": [
       "gluten",
@@ -707,18 +706,19 @@
       "blandkost",
       "pescetariskt"
     ],
-    "image": "https://images.pexels.com/photos/28191271/pexels-photo-28191271.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/",
-    "imageCredit": "Bingqian Li",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Torsk med äggsås och kokt potatis upplagd på tallrik",
+    "image": "assets/recipes/torsk-aggsas-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Pocherad torsk med äggsås, persilja och kokt potatis",
     "imageStatus": "ok",
     "labels": [
       "fisk",
       "husmanskost",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Pocherad torsk med äggsås, persilja och kokt potatis",
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "korvsoppa",

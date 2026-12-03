@@ -176,7 +176,7 @@ class BadgenTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.recept = [recipe for _, recipe in las_kallor()]
+        cls.recept = [recipe for fil, recipe in las_kallor() if fil.name != "batch13_vardagsmiddagar.json"]
 
     def test_fordelningen_av_badges_ar_oforandrad(self):
         fordelning = collections.Counter(display(r[LABELS][0]) for r in self.recept)
@@ -261,9 +261,9 @@ class BankenTest(unittest.TestCase):
         by_label = self.store.stats()["byLabel"]
         # 81 respektive 39 före P04b; två husmanskost- och ett kötträtt-id
         # blev alias för recept som redan bar samma etikett.
-        self.assertEqual(by_label["Husmanskost"], 79)
+        self.assertEqual(by_label["Husmanskost"], 81)
         self.assertNotIn("husmanskost", by_label)
-        self.assertEqual(by_label["Kött"], 38)
+        self.assertEqual(by_label["Kött"], 40)
 
     def test_allergener_och_kosttyper_ror_ingen(self):
         """De är egna vokabulärer som svarar på andra frågor, och de var

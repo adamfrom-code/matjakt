@@ -50,7 +50,8 @@ class Bildstatus(unittest.TestCase):
         for r in self.rader:
             if r["status"] in ("REJECTED", "EXACT-KANDIDAT"):
                 b = r["bevis"]
-                self.assertTrue(b.get("fotografens_titel") or b.get("fil") or "olika huvudprotein" in r["skal"],
+                self.assertTrue(b.get("fotografens_titel") or b.get("fil") or b.get("lokal_fil")
+                                or "olika huvudprotein" in r["skal"],
                                 f"{r['id']}: {r['status']} utan bevis")
 
     def test_ett_delat_foto_ar_aldrig_exact(self):

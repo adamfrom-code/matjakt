@@ -615,6 +615,163 @@
  {
   "aliases": [],
   "allergens": [
+   "fisk",
+   "laktos"
+  ],
+  "canonicalId": "bakad-potatis-tonfiskroran",
+  "categories": [
+   "Fisk",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 55,
+  "description": "Hel bakpotatis med en kall röra på tonfisk, majs, yoghurt och gräslök.",
+  "dietFlags": [
+   "blandkost",
+   "pescetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "bakad-potatis-tonfiskroran",
+  "image": "assets/recipes/bakad-potatis-tonfiskroran-matjakt.jpg",
+  "imageAlt": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 1200.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "tonfisk-i-vatten",
+    "name": "Tonfisk i vatten",
+    "normalizedId": "tonfisk-i-vatten",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 150.0,
+    "canonicalId": "majs",
+    "name": "Majs",
+    "normalizedId": "majs",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 15.0,
+    "canonicalId": "graslok",
+    "name": "Gräslök",
+    "normalizedId": "graslok",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "gurka",
+    "name": "Gurka",
+    "normalizedId": "gurka",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Sätt ugnen på 220 °C. Skrubba fyra stora potatisar och stick hål i skalen. Baka 45–55 minuter tills potatisen är mjuk i mitten.",
+   "Låt tonfisk och majs rinna av. Hacka gräslöken och blanda med tonfisk, majs, yoghurt och citronsaft. Smaka av med salt och peppar.",
+   "Skär ett kryss i varje potatis och tryck försiktigt upp den. Fyll med den kalla röran och servera med skivad gurka."
+  ],
+  "labels": [
+   {
+    "key": "fisk",
+    "name": "Fisk"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Bakad potatis med tonfisk- och majsröra",
+  "nutrition": {
+   "carbs": 60.0,
+   "fat": 4.0,
+   "fiber": 7.0,
+   "kcal": 401.0,
+   "protein": 27.0
+  },
+  "prepTime": 10,
+  "servings": 4,
+  "slug": "bakad-potatis-med-tonfisk-och-majsrora",
+  "tags": [
+   "fisk",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 65
+ },
+ {
+  "aliases": [],
+  "allergens": [
    "laktos"
   ],
   "canonicalId": "bankebiff",
@@ -769,6 +926,174 @@
    "snabbt"
   ],
   "totalTime": 45
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "gluten",
+   "soja",
+   "ägg"
+  ],
+  "canonicalId": "bibimbap-med-notfars",
+  "categories": [
+   "Kött",
+   "Ris",
+   "Vardagsmat"
+  ],
+  "cookTime": 20,
+  "description": "Koreanskinspirerad risbowl med färs, stekt ägg och tre krispiga grönsaker.",
+  "dietFlags": [
+   "blandkost"
+  ],
+  "difficulty": "lätt",
+  "id": "bibimbap-med-notfars",
+  "image": "assets/recipes/bibimbap-med-notfars-matjakt.jpg",
+  "imageAlt": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 400.0,
+    "canonicalId": "notfars",
+    "name": "Nötfärs",
+    "normalizedId": "notfars",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "ris",
+    "name": "Ris",
+    "normalizedId": "ris",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 4.0,
+    "canonicalId": "agg",
+    "name": "Ägg",
+    "normalizedId": "agg",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 200.0,
+    "canonicalId": "morotter",
+    "name": "Morötter",
+    "normalizedId": "morotter",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "vitkal",
+    "name": "Vitkål",
+    "normalizedId": "vitkal",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 150.0,
+    "canonicalId": "spenat",
+    "name": "Spenat",
+    "normalizedId": "spenat",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 40.0,
+    "canonicalId": "chilisas",
+    "name": "Chilisås",
+    "normalizedId": "chilisas",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 25.0,
+    "canonicalId": "sojasas",
+    "name": "Soja",
+    "normalizedId": "soja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "ml"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Koka riset. Strimla morot och kål tunt.",
+   "Bryn färsen i lite olja tills den är genomstekt. Smaka av med soja och peppar. Lägg åt sidan.",
+   "Stek morot och kål snabbt var för sig. Vänd spenaten i pannan tills den mjuknar. Stek äggen.",
+   "Fördela riset i fyra skålar. Lägg på grönsaker, färs och ett ägg per skål. Servera med chilisås."
+  ],
+  "labels": [
+   {
+    "key": "kott",
+    "name": "Kött"
+   },
+   {
+    "key": "ris",
+    "name": "Ris"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Bibimbap med nötfärs och ägg",
+  "nutrition": {
+   "carbs": 67.0,
+   "fat": 23.0,
+   "fiber": 4.0,
+   "kcal": 624.0,
+   "protein": 36.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "bibimbap-med-notfars-och-agg",
+  "tags": [
+   "kott",
+   "ris",
+   "vardagsmat"
+  ],
+  "totalTime": 35
  },
  {
   "aliases": [],
@@ -2324,7 +2649,8 @@
  {
   "aliases": [],
   "allergens": [
-   "gluten"
+   "gluten",
+   "laktos"
   ],
   "canonicalId": "blodpudding-lingon",
   "categories": [
@@ -2335,18 +2661,18 @@
    "Vardagsmat"
   ],
   "cookTime": 15,
-  "description": "Stekt blodpudding med knaprigt bacon, lingonsylt och riven morot. Sveriges billigaste mättande middag.",
+  "description": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt.",
   "dietFlags": [
    "blandkost"
   ],
   "difficulty": "lätt",
   "id": "blodpudding-lingon",
-  "image": "https://images.pexels.com/photos/4637532/pexels-photo-4637532.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-  "imageAlt": "raw smoked sausage with grapes and bacon on plate (foto: Pexels)",
-  "imageCredit": "Milan",
-  "imageLicense": "Pexels License",
-  "imageSource": "Pexels",
-  "imageSourceUrl": "https://www.pexels.com/photo/raw-smoked-sausage-with-grapes-and-bacon-on-plate-4637532/",
+  "image": "assets/recipes/blodpudding-lingon-matjakt.jpg",
+  "imageAlt": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
   "imageStatus": "ok",
   "ingredients": [
    {
@@ -2370,7 +2696,7 @@
     "unit": "g"
    },
    {
-    "amount": 150.0,
+    "amount": 120.0,
     "canonicalId": "lingonsylt",
     "name": "Lingonsylt",
     "normalizedId": "lingonsylt",
@@ -2380,14 +2706,14 @@
     "unit": "g"
    },
    {
-    "amount": 3.0,
+    "amount": 300.0,
     "canonicalId": "morotter",
     "name": "Morötter",
     "normalizedId": "morotter",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "st"
+    "unit": "g"
    },
    {
     "amount": null,
@@ -2401,10 +2727,9 @@
    }
   ],
   "instructions": [
-   "Skiva blodpuddingen och stek den knaprig i smör, några minuter per sida.",
-   "Stek baconet knaprigt.",
-   "Riv morötterna grovt.",
-   "Servera blodpuddingen med bacon, riven morot och lingonsylt."
+   "Skiva blodpuddingen och stek den i lite smör i några minuter per sida.",
+   "Stek baconet knaprigt och dela i bitar.",
+   "Riv morötterna grovt och servera med blodpudding, bacon och lingonsylt."
   ],
   "labels": [
    {
@@ -2431,11 +2756,11 @@
   "mealType": "middag",
   "name": "Blodpudding med bacon och lingon",
   "nutrition": {
-   "carbs": 48.0,
-   "fat": 28.0,
-   "fiber": 4.0,
-   "kcal": 520.0,
-   "protein": 18.0
+   "carbs": 50.0,
+   "fat": 33.0,
+   "fiber": 6.0,
+   "kcal": 625.0,
+   "protein": 29.0
   },
   "prepTime": 5,
   "servings": 4,
@@ -4795,6 +5120,154 @@
  {
   "aliases": [],
   "allergens": [
+   "fisk",
+   "gluten"
+  ],
+  "canonicalId": "citron-och-orzo-med-lax",
+  "categories": [
+   "Fisk",
+   "Pasta",
+   "Snabbt & enkelt"
+  ],
+  "cookTime": 20,
+  "description": "Risformad pasta med spenat och bitar av lax. Allt blandas i samma panna.",
+  "dietFlags": [
+   "blandkost",
+   "pescetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "citron-och-orzo-med-lax",
+  "image": "assets/recipes/citron-och-orzo-med-lax-matjakt.jpg",
+  "imageAlt": "Orzo med lax, spenat och rivet citronskal (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 500.0,
+    "canonicalId": "laxfile",
+    "name": "Laxfilé",
+    "normalizedId": "laxfile",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 320.0,
+    "canonicalId": "risoni",
+    "name": "Risoni",
+    "normalizedId": "risoni",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 200.0,
+    "canonicalId": "spenat",
+    "name": "Spenat",
+    "normalizedId": "spenat",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 150.0,
+    "canonicalId": "gul-lok",
+    "name": "Gul lök",
+    "normalizedId": "gul-lok",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olivolja",
+    "name": "Olivolja",
+    "normalizedId": "olivolja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Skär laxen i bitar och stek dem i hälften av oljan tills de är precis genomstekta. Lägg åt sidan.",
+   "Finhacka löken och fräs den i resten av oljan. Vänd ner risonin och tillsätt 7 dl vatten och lite salt.",
+   "Sjud och rör om ofta tills pastan är mjuk, cirka tio minuter. Späd med lite vatten om det behövs.",
+   "Rör ner spenaten tills den sjunker ihop. Vänd i laxen och smaka av med citron, salt och peppar."
+  ],
+  "labels": [
+   {
+    "key": "fisk",
+    "name": "Fisk"
+   },
+   {
+    "key": "pasta",
+    "name": "Pasta"
+   },
+   {
+    "key": "snabbt-enkelt",
+    "name": "Snabbt & enkelt"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Citronorzo med lax och spenat",
+  "nutrition": {
+   "carbs": 62.0,
+   "fat": 25.0,
+   "fiber": 5.0,
+   "kcal": 631.0,
+   "protein": 36.0
+  },
+  "prepTime": 10,
+  "servings": 4,
+  "slug": "citronorzo-med-lax-och-spenat",
+  "tags": [
+   "fisk",
+   "pasta",
+   "snabbt-enkelt"
+  ],
+  "totalTime": 30
+ },
+ {
+  "aliases": [],
+  "allergens": [
    "gluten"
   ],
   "canonicalId": "citronflaskfile",
@@ -6528,6 +7001,155 @@
    "helgmiddag"
   ],
   "totalTime": 45
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "fisk",
+   "laktos",
+   "senap"
+  ],
+  "canonicalId": "fiskpanna-med-koljapotatis",
+  "categories": [
+   "Fisk",
+   "Husmanskost",
+   "Vardagsmat"
+  ],
+  "cookTime": 25,
+  "description": "Kolja och tunt skivad potatis får sjuda i mild senapssås med ärtor och dill.",
+  "dietFlags": [
+   "blandkost",
+   "pescetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "fiskpanna-med-koljapotatis",
+  "image": "assets/recipes/fiskpanna-med-koljapotatis-matjakt.jpg",
+  "imageAlt": "Kolja och potatisskivor i ljus dillsås med ärtor (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 600.0,
+    "canonicalId": "kolja",
+    "name": "Kolja",
+    "normalizedId": "kolja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 800.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 200.0,
+    "canonicalId": "frysta-artor",
+    "name": "Frysta ärtor",
+    "normalizedId": "frysta-artor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "matlagningsgradde",
+    "name": "Matlagningsgrädde",
+    "normalizedId": "matlagningsgradde",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 15.0,
+    "canonicalId": "dijonsenap",
+    "name": "Dijonsenap",
+    "normalizedId": "dijonsenap",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 15.0,
+    "canonicalId": "dill",
+    "name": "Dill",
+    "normalizedId": "dill",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Skär potatisen i tunna skivor och sjud dem nästan mjuka i lättsaltat vatten i 8–10 minuter. Häll av vattnet.",
+   "Koka upp grädde och senap i en vid panna. Vänd ner potatis och ärtor.",
+   "Skär koljan i stora bitar och lägg dem i såsen. Sjud under lock i 5–7 minuter tills fisken delar sig i skivor.",
+   "Hacka dillen och strö över. Smaka av med salt och peppar."
+  ],
+  "labels": [
+   {
+    "key": "fisk",
+    "name": "Fisk"
+   },
+   {
+    "key": "husmanskost",
+    "name": "Husmanskost"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Kolja i potatispanna med dill",
+  "nutrition": {
+   "carbs": 40.0,
+   "fat": 10.0,
+   "fiber": 7.0,
+   "kcal": 418.0,
+   "protein": 37.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "kolja-i-potatispanna-med-dill",
+  "tags": [
+   "fisk",
+   "husmanskost",
+   "vardagsmat"
+  ],
+  "totalTime": 40
  },
  {
   "aliases": [],
@@ -11585,6 +12207,174 @@
   "aliases": [],
   "allergens": [
    "gluten",
+   "laktos",
+   "ägg"
+  ],
+  "canonicalId": "kalkonbiffar-med-havre",
+  "categories": [
+   "Kött",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 30,
+  "description": "Milda kalkonbiffar, ugnsrostad potatis och gröna ärtor.",
+  "dietFlags": [
+   "blandkost"
+  ],
+  "difficulty": "lätt",
+  "id": "kalkonbiffar-med-havre",
+  "image": "assets/recipes/kalkonbiffar-med-havre-matjakt.jpg",
+  "imageAlt": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 500.0,
+    "canonicalId": "kalkonfars",
+    "name": "Kalkonfärs",
+    "normalizedId": "kalkonfars",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 50.0,
+    "canonicalId": "havregryn",
+    "name": "Havregryn",
+    "normalizedId": "havregryn",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "agg",
+    "name": "Ägg",
+    "normalizedId": "agg",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 800.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "frysta-artor",
+    "name": "Frysta ärtor",
+    "normalizedId": "frysta-artor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Sätt ugnen på 225 °C. Klyfta potatisen, blanda med hälften av oljan och salta. Rosta ungefär 25 minuter.",
+   "Blanda havregryn och ägg med två matskedar av yoghurten. Låt stå fem minuter. Rör i kalkonfärs, salt och peppar, och forma åtta biffar.",
+   "Stek biffarna i resten av oljan på medelvärme tills de är genomstekta, minst 74 °C i mitten. Koka ärtorna enligt paketet.",
+   "Blanda resten av yoghurten med citronsaft, salt och peppar. Servera såsen till biffarna, potatisen och ärtorna."
+  ],
+  "labels": [
+   {
+    "key": "kott",
+    "name": "Kött"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Kalkonbiffar med havre och citronyoghurt",
+  "nutrition": {
+   "carbs": 50.0,
+   "fat": 11.0,
+   "fiber": 8.0,
+   "kcal": 488.0,
+   "protein": 42.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "kalkonbiffar-med-havre-och-citronyoghurt",
+  "tags": [
+   "kott",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 45
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "gluten",
    "laktos"
   ],
   "canonicalId": "kalops",
@@ -14034,20 +14824,19 @@
    "Vardagsmat"
   ],
   "cookTime": 20,
-  "description": "Snabb gryta på falukorv i mild currysås med ris - vardagsklassikern som räddat oräkneliga tisdagar.",
+  "description": "Strimlad falukorv i mild currysås med ris.",
   "dietFlags": [
-   "blandkost",
-   "glutenfritt"
+   "blandkost"
   ],
   "difficulty": "lätt",
   "id": "korvgryta-curry",
-  "image": null,
-  "imageAlt": "Korvgryta med curry",
-  "imageCredit": null,
-  "imageLicense": null,
-  "imageSource": null,
-  "imageSourceUrl": null,
-  "imageStatus": "rejected",
+  "image": "assets/recipes/korvgryta-curry-matjakt.jpg",
+  "imageAlt": "Strimlad falukorv i mild currysås med vitt ris (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
   "ingredients": [
    {
     "amount": 500.0,
@@ -14060,7 +14849,7 @@
     "unit": "g"
    },
    {
-    "amount": 340.0,
+    "amount": 280.0,
     "canonicalId": "ris",
     "name": "Ris",
     "normalizedId": "ris",
@@ -14070,50 +14859,50 @@
     "unit": "g"
    },
    {
-    "amount": 1.0,
+    "amount": 150.0,
     "canonicalId": "gul-lok",
     "name": "Gul lök",
     "normalizedId": "gul-lok",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "st"
+    "unit": "g"
    },
    {
-    "amount": 1.0,
+    "amount": 6.0,
     "canonicalId": "curry",
     "name": "Curry",
     "normalizedId": "curry",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "msk"
+    "unit": "g"
    },
    {
-    "amount": 2.5,
-    "canonicalId": "vispgradde",
-    "name": "Vispgrädde",
-    "normalizedId": "vispgradde",
+    "amount": 250.0,
+    "canonicalId": "matlagningsgradde",
+    "name": "Matlagningsgrädde",
+    "normalizedId": "matlagningsgradde",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "dl"
+    "unit": "g"
    },
    {
-    "amount": 1.0,
+    "amount": 15.0,
     "canonicalId": "tomatpure",
     "name": "Tomatpuré",
     "normalizedId": "tomatpure",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "msk"
+    "unit": "g"
    },
    {
     "amount": null,
-    "canonicalId": "smor",
-    "name": "Smör",
-    "normalizedId": "smor",
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
     "note": null,
     "optional": false,
     "pantryStaple": true,
@@ -14142,9 +14931,9 @@
   ],
   "instructions": [
    "Koka riset enligt paketet.",
-   "Strimla falukorven och hacka löken. Stek dem i smör tills korven fått färg.",
-   "Rör i curry och tomatpuré och låt fräsa en minut.",
-   "Häll på grädden och sjud grytan 5-10 minuter. Smaka av och servera med riset."
+   "Strimla falukorven och hacka löken. Fräs dem i olja tills korven fått färg.",
+   "Rör ner curry och tomatpuré och låt fräsa en minut.",
+   "Häll på matlagningsgrädden och sjud i 5–10 minuter. Smaka av och servera med riset."
   ],
   "labels": [
    {
@@ -14171,11 +14960,11 @@
   "mealType": "middag",
   "name": "Korvgryta med curry",
   "nutrition": {
-   "carbs": 56.0,
-   "fat": 33.0,
-   "fiber": 3.0,
-   "kcal": 590.0,
-   "protein": 18.0
+   "carbs": 70.0,
+   "fat": 39.0,
+   "fiber": 2.0,
+   "kcal": 727.0,
+   "protein": 24.0
   },
   "prepTime": 10,
   "servings": 4,
@@ -18684,6 +19473,160 @@
    "vardagsmat"
   ],
   "totalTime": 30
+ },
+ {
+  "aliases": [],
+  "allergens": [],
+  "canonicalId": "kyckling-med-kal-och-applen",
+  "categories": [
+   "Kyckling",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 30,
+  "description": "Kyckling, äpplen och vitkål rostas tillsammans. Kokt potatis fångar upp skyn.",
+  "dietFlags": [
+   "blandkost"
+  ],
+  "difficulty": "lätt",
+  "id": "kyckling-med-kal-och-applen",
+  "image": "assets/recipes/kyckling-med-kal-och-applen-matjakt.jpg",
+  "imageAlt": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 600.0,
+    "canonicalId": "kycklingfile",
+    "name": "Kycklingfilé",
+    "normalizedId": "kycklingfile",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 500.0,
+    "canonicalId": "vitkal",
+    "name": "Vitkål",
+    "normalizedId": "vitkal",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "apple",
+    "name": "Äpple",
+    "normalizedId": "apple",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 800.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 150.0,
+    "canonicalId": "gul-lok",
+    "name": "Gul lök",
+    "normalizedId": "gul-lok",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Sätt ugnen på 225 °C. Skiva kålen och klyfta lök och urkärnat äpple.",
+   "Blanda kål och lök med olja, salt och peppar i en ugnsform. Rosta tio minuter. Sätt på potatisen i lättsaltat vatten.",
+   "Dela kycklingen i grova bitar. Tillsätt kyckling och äpple i formen och rosta 15–20 minuter tills kycklingen är genomstekt, minst 72 °C i mitten.",
+   "Pressa citron över formen, rör ner skyn bland tillbehören och servera med potatisen."
+  ],
+  "labels": [
+   {
+    "key": "kyckling",
+    "name": "Kyckling"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Ugnskyckling med kål och äpplen",
+  "nutrition": {
+   "carbs": 51.0,
+   "fat": 7.0,
+   "fiber": 9.0,
+   "kcal": 452.0,
+   "protein": 40.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "ugnskyckling-med-kal-och-applen",
+  "tags": [
+   "kyckling",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 45
  },
  {
   "aliases": [],
@@ -24611,6 +25554,184 @@
   "totalTime": 25
  },
  {
+  "aliases": [],
+  "allergens": [
+   "gluten",
+   "laktos",
+   "ägg"
+  ],
+  "canonicalId": "lins-och-rodbetsbiffar",
+  "categories": [
+   "Vegetariskt",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 30,
+  "description": "Rivna rödbetor ger linsbiffarna färg. Servera med klyftpotatis, vitkål och yoghurt.",
+  "dietFlags": [
+   "vegetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "lins-och-rodbetsbiffar",
+  "image": "assets/recipes/lins-och-rodbetsbiffar-matjakt.jpg",
+  "imageAlt": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 180.0,
+    "canonicalId": "grona-linser",
+    "name": "Gröna linser",
+    "normalizedId": "grona-linser",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 350.0,
+    "canonicalId": "rodbetor",
+    "name": "Rödbetor",
+    "normalizedId": "rodbetor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 2.0,
+    "canonicalId": "agg",
+    "name": "Ägg",
+    "normalizedId": "agg",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 60.0,
+    "canonicalId": "havregryn",
+    "name": "Havregryn",
+    "normalizedId": "havregryn",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 700.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 200.0,
+    "canonicalId": "vitkal",
+    "name": "Vitkål",
+    "normalizedId": "vitkal",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Sätt ugnen på 225 °C. Skär potatisen i klyftor, blanda med hälften av oljan och salta. Rosta i 25–30 minuter.",
+   "Koka linserna enligt paketet och låt dem rinna av ordentligt. Riv rödbetorna grovt och krama bort överskottsvätskan.",
+   "Mosa linserna lätt med rödbetor, ägg, havregryn, salt och peppar. Låt svälla i fem minuter. Forma åtta biffar och stek dem i resten av oljan, omkring fyra minuter per sida.",
+   "Strimla kålen tunt och blanda med citronsaft och salt. Servera allt med yoghurt."
+  ],
+  "labels": [
+   {
+    "key": "vegetariskt",
+    "name": "Vegetariskt"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Rödbets- och linsbiffar med klyftpotatis",
+  "nutrition": {
+   "carbs": 77.0,
+   "fat": 11.0,
+   "fiber": 13.0,
+   "kcal": 527.0,
+   "protein": 23.0
+  },
+  "prepTime": 20,
+  "servings": 4,
+  "slug": "rodbets-och-linsbiffar-med-klyftpotatis",
+  "tags": [
+   "vegetariskt",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 50
+ },
+ {
   "aliases": [
    "linsbolognese-proteinrik"
   ],
@@ -25471,6 +26592,172 @@
    "vardagsmat"
   ],
   "totalTime": 50
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "laktos"
+  ],
+  "canonicalId": "mojardara-med-linser",
+  "categories": [
+   "Vegetariskt",
+   "Ris",
+   "Vardagsmat"
+  ],
+  "cookTime": 35,
+  "description": "Mellanösterns vardagsrätt med ris, gröna linser, brynt lök och kall gurkyoghurt.",
+  "dietFlags": [
+   "vegetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "mojardara-med-linser",
+  "image": "assets/recipes/mojardara-med-linser-matjakt.jpg",
+  "imageAlt": "Gröna linser och ris med brynt lök samt gurkyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 220.0,
+    "canonicalId": "grona-linser",
+    "name": "Gröna linser",
+    "normalizedId": "grona-linser",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 240.0,
+    "canonicalId": "ris",
+    "name": "Ris",
+    "normalizedId": "ris",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 400.0,
+    "canonicalId": "gul-lok",
+    "name": "Gul lök",
+    "normalizedId": "gul-lok",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "gurka",
+    "name": "Gurka",
+    "normalizedId": "gurka",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 350.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "spiskummin",
+    "name": "Spiskummin",
+    "normalizedId": "spiskummin",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "olivolja",
+    "name": "Olivolja",
+    "normalizedId": "olivolja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Skölj linserna och koka dem tills de är mjuka men hela, cirka 20–25 minuter. Häll av. Koka riset separat.",
+   "Skär löken i tunna skivor. Stek långsamt i oljan, omkring 25 minuter, tills löken är gyllenbrun och söt. Rör då och då.",
+   "Blanda ris och linser med hälften av löken. Krydda med spiskummin, salt och peppar.",
+   "Tärna gurkan och blanda med yoghurt och citron. Servera till riset och toppa med resten av löken."
+  ],
+  "labels": [
+   {
+    "key": "vegetariskt",
+    "name": "Vegetariskt"
+   },
+   {
+    "key": "ris",
+    "name": "Ris"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Mujaddara med linser och brynt lök",
+  "nutrition": {
+   "carbs": 88.0,
+   "fat": 8.0,
+   "fiber": 8.0,
+   "kcal": 541.0,
+   "protein": 23.0
+  },
+  "prepTime": 10,
+  "servings": 4,
+  "slug": "mujaddara-med-linser-och-brynt-lok",
+  "tags": [
+   "vegetariskt",
+   "ris",
+   "vardagsmat"
+  ],
+  "totalTime": 45
  },
  {
   "aliases": [],
@@ -26951,6 +28238,153 @@
  {
   "aliases": [],
   "allergens": [
+   "gluten"
+  ],
+  "canonicalId": "pasta-med-broccoli-vita-bonor",
+  "categories": [
+   "Veganskt",
+   "Pasta",
+   "Snabbt & enkelt"
+  ],
+  "cookTime": 20,
+  "description": "Fullkornspasta med grönt, milda bönor och rostade solrosfrön.",
+  "dietFlags": [
+   "veganskt",
+   "vegetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "pasta-med-broccoli-vita-bonor",
+  "image": "assets/recipes/pasta-med-broccoli-vita-bonor-matjakt.jpg",
+  "imageAlt": "Kort pasta med broccoli, vita bönor och rostade solrosfrön (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 350.0,
+    "canonicalId": "fullkornspasta",
+    "name": "Fullkornspasta",
+    "normalizedId": "fullkornspasta",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 450.0,
+    "canonicalId": "broccoli",
+    "name": "Broccoli",
+    "normalizedId": "broccoli",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 500.0,
+    "canonicalId": "vita-bonor",
+    "name": "Vita bönor",
+    "normalizedId": "vita-bonor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 50.0,
+    "canonicalId": "solrosfron",
+    "name": "Solrosfrön",
+    "normalizedId": "solrosfron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olivolja",
+    "name": "Olivolja",
+    "normalizedId": "olivolja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Koka pastan i saltat vatten. Skär broccolin i små buketter och koka med pastan de sista tre minuterna.",
+   "Rosta solrosfröna i en torr panna. Skölj bönorna och låt dem rinna av.",
+   "Spara lite pastavatten. Vänd ner bönorna, oljan och citronsaften i pastan och späd med pastavatten tills den är saftig. Salta och peppra.",
+   "Strö över rivet citronskal och rostade solrosfrön vid servering."
+  ],
+  "labels": [
+   {
+    "key": "veganskt",
+    "name": "Veganskt"
+   },
+   {
+    "key": "pasta",
+    "name": "Pasta"
+   },
+   {
+    "key": "snabbt-enkelt",
+    "name": "Snabbt & enkelt"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Citronpasta med broccoli och vita bönor",
+  "nutrition": {
+   "carbs": 81.0,
+   "fat": 15.0,
+   "fiber": 21.0,
+   "kcal": 602.0,
+   "protein": 25.0
+  },
+  "prepTime": 10,
+  "servings": 4,
+  "slug": "citronpasta-med-broccoli-och-vita-bonor",
+  "tags": [
+   "veganskt",
+   "pasta",
+   "snabbt-enkelt"
+  ],
+  "totalTime": 30
+ },
+ {
+  "aliases": [],
+  "allergens": [
    "gluten",
    "laktos"
   ],
@@ -27734,6 +29168,162 @@
    "helgmiddag"
   ],
   "totalTime": 85
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "laktos"
+  ],
+  "canonicalId": "potatis-och-bonplatar",
+  "categories": [
+   "Vegetariskt",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 35,
+  "description": "Kryddiga kikärtor och rostade grönsaker på en plåt, med kall citronsås.",
+  "dietFlags": [
+   "vegetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "potatis-och-bonplatar",
+  "image": "assets/recipes/potatis-och-bonplatar-matjakt.jpg",
+  "imageAlt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 850.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 600.0,
+    "canonicalId": "blomkal",
+    "name": "Blomkål",
+    "normalizedId": "blomkal",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 500.0,
+    "canonicalId": "kikartor",
+    "name": "Kikärtor",
+    "normalizedId": "kikartor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 5.0,
+    "canonicalId": "paprikapulver",
+    "name": "Paprikapulver",
+    "normalizedId": "paprikapulver",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Sätt ugnen på 225 °C. Skär potatisen i klyftor och dela blomkålen i buketter.",
+   "Blanda potatis och blomkål med hälften av oljan och lite salt. Rosta på en plåt i cirka tjugo minuter.",
+   "Skölj, låt rinna av och torka kikärtorna. Blanda med resten av oljan, paprikapulver och lite salt. Lägg på plåten och rosta i ytterligare 12–15 minuter.",
+   "Rör ihop yoghurt och citronsaft, salta och peppra. Servera såsen till det rostade."
+  ],
+  "labels": [
+   {
+    "key": "vegetariskt",
+    "name": "Vegetariskt"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Rostad potatis, blomkål och kikärtor",
+  "nutrition": {
+   "carbs": 64.0,
+   "fat": 10.0,
+   "fiber": 15.0,
+   "kcal": 454.0,
+   "protein": 18.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "rostad-potatis-blomkal-och-kikartor",
+  "tags": [
+   "vegetariskt",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 50
  },
  {
   "aliases": [],
@@ -29278,6 +30868,164 @@
    "billigt"
   ],
   "totalTime": 50
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "fisk",
+   "laktos"
+  ],
+  "canonicalId": "roding-med-potatis-artor",
+  "categories": [
+   "Fisk",
+   "Husmanskost",
+   "Vardagsmat"
+  ],
+  "cookTime": 25,
+  "description": "Stekt röding med krispigt skinn, kokt potatis och en kall citrondillsås.",
+  "dietFlags": [
+   "blandkost",
+   "pescetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "roding-med-potatis-artor",
+  "image": "assets/recipes/roding-med-potatis-artor-matjakt.jpg",
+  "imageAlt": "Stekt röding med kokt potatis, ärtor och kall dillsås (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 600.0,
+    "canonicalId": "rodingfile",
+    "name": "Rödingfilé",
+    "normalizedId": "rodingfile",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 850.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "frysta-artor",
+    "name": "Frysta ärtor",
+    "normalizedId": "frysta-artor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "naturell-yoghurt-3",
+    "name": "Naturell yoghurt 3 %",
+    "normalizedId": "naturell-yoghurt-3",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 15.0,
+    "canonicalId": "dill",
+    "name": "Dill",
+    "normalizedId": "dill",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olja",
+    "name": "Olja",
+    "normalizedId": "olja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Koka potatisen mjuk i lättsaltat vatten. Lägg i ärtorna den sista minuten och häll av.",
+   "Blanda yoghurt med hackad dill och citronsaft. Smaka av med salt och peppar.",
+   "Torka fisken, salta och stek i rapsolja med skinnsidan nedåt i 4–5 minuter. Vänd och stek klart på andra sidan.",
+   "Servera med ärtorna, potatisen och dillsåsen."
+  ],
+  "labels": [
+   {
+    "key": "fisk",
+    "name": "Fisk"
+   },
+   {
+    "key": "husmanskost",
+    "name": "Husmanskost"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Röding med kokt potatis och dillärtor",
+  "nutrition": {
+   "carbs": 44.0,
+   "fat": 19.0,
+   "fiber": 7.0,
+   "kcal": 522.0,
+   "protein": 39.0
+  },
+  "prepTime": 10,
+  "servings": 4,
+  "slug": "roding-med-kokt-potatis-och-dillartor",
+  "tags": [
+   "fisk",
+   "husmanskost",
+   "vardagsmat"
+  ],
+  "totalTime": 35
  },
  {
   "aliases": [],
@@ -34667,19 +36415,19 @@
    "Vardagsmat"
   ],
   "cookTime": 25,
-  "description": "Skånsk klassiker: pocherad torsk med len äggsås, kokt potatis och dill. Mild och trygg fiskmiddag.",
+  "description": "Pocherad torsk med len äggsås, kokt potatis och persilja.",
   "dietFlags": [
    "blandkost",
    "pescetariskt"
   ],
   "difficulty": "lätt",
   "id": "torsk-aggsas",
-  "image": "https://images.pexels.com/photos/28191271/pexels-photo-28191271.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-  "imageAlt": "a white plate with fish and vegetables on it (foto: Pexels)",
-  "imageCredit": "Bingqian Li",
-  "imageLicense": "Pexels License",
-  "imageSource": "Pexels",
-  "imageSourceUrl": "https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/",
+  "image": "assets/recipes/torsk-aggsas-matjakt.jpg",
+  "imageAlt": "Pocherad torsk med äggsås, persilja och kokt potatis (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
   "imageStatus": "ok",
   "ingredients": [
    {
@@ -34713,34 +36461,34 @@
     "unit": "g"
    },
    {
-    "amount": 3.0,
+    "amount": 400.0,
     "canonicalId": "mjolk",
     "name": "Mjölk",
     "normalizedId": "mjolk",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "dl"
+    "unit": "ml"
    },
    {
-    "amount": 2.0,
+    "amount": 25.0,
     "canonicalId": "vetemjol",
     "name": "Vetemjöl",
     "normalizedId": "vetemjol",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "msk"
+    "unit": "g"
    },
    {
-    "amount": 1.0,
-    "canonicalId": "dill",
-    "name": "Dill",
-    "normalizedId": "dill",
+    "amount": 15.0,
+    "canonicalId": "persilja",
+    "name": "Persilja",
+    "normalizedId": "persilja",
     "note": null,
     "optional": false,
     "pantryStaple": false,
-    "unit": "st"
+    "unit": "g"
    },
    {
     "amount": null,
@@ -34774,11 +36522,10 @@
    }
   ],
   "instructions": [
-   "Koka potatisen. Hårdkoka två av äggen, skala och hacka dem.",
-   "Sjud torsken i lättsaltat vatten tills den precis flagar sig, cirka 8 minuter.",
-   "Smält smör, vispa i mjöl och späd med mjölk till en slät sås. Låt sjuda några minuter.",
-   "Rör ner de hackade äggen i såsen och smaka av med salt och vitpeppar.",
-   "Servera torsken med potatis, äggsås och rikligt med dill."
+   "Koka potatisen. Hårdkoka de tre äggen, skala och hacka dem.",
+   "Sjud torsken i lättsaltat vatten i 6–8 minuter tills den precis flagar sig.",
+   "Smält smöret och vispa i mjölet. Späd med mjölken under vispning och sjud några minuter.",
+   "Vänd ner ägg och hackad persilja. Smaka av med salt och vitpeppar och servera till torsken och potatisen."
   ],
   "labels": [
    {
@@ -34797,11 +36544,11 @@
   "mealType": "middag",
   "name": "Torsk med äggsås och kokt potatis",
   "nutrition": {
-   "carbs": 42.0,
-   "fat": 21.0,
-   "fiber": 4.0,
-   "kcal": 500.0,
-   "protein": 35.0
+   "carbs": 43.0,
+   "fat": 12.0,
+   "fiber": 5.0,
+   "kcal": 452.0,
+   "protein": 40.0
   },
   "prepTime": 15,
   "servings": 4,
@@ -35563,6 +37310,172 @@
    "proteinrikt"
   ],
   "totalTime": 35
+ },
+ {
+  "aliases": [],
+  "allergens": [
+   "ägg"
+  ],
+  "canonicalId": "tortilla-med-potatis-och-paprika",
+  "categories": [
+   "Vegetariskt",
+   "Vardagsmat",
+   "Familj"
+  ],
+  "cookTime": 30,
+  "description": "En tjock omelett med potatisskivor och röd paprika, serverad med vita bönor och gurka.",
+  "dietFlags": [
+   "vegetariskt"
+  ],
+  "difficulty": "lätt",
+  "id": "tortilla-med-potatis-och-paprika",
+  "image": "assets/recipes/tortilla-med-potatis-och-paprika-matjakt.jpg",
+  "imageAlt": "Potatisomelett i klyftor med röd paprika och bönsallad (foto: Matjakt (AI-genererad illustration))",
+  "imageCredit": "Matjakt",
+  "imageLicense": "Matjakt-producerad bild",
+  "imageSource": "Matjakt (AI-genererad illustration)",
+  "imageSourceUrl": "assets/recipes/CREDITS.md",
+  "imageStatus": "ok",
+  "ingredients": [
+   {
+    "amount": 700.0,
+    "canonicalId": "potatis",
+    "name": "Potatis",
+    "normalizedId": "potatis",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 200.0,
+    "canonicalId": "rod-paprika",
+    "name": "Röd paprika",
+    "normalizedId": "rod-paprika",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 8.0,
+    "canonicalId": "agg",
+    "name": "Ägg",
+    "normalizedId": "agg",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": 150.0,
+    "canonicalId": "gul-lok",
+    "name": "Gul lök",
+    "normalizedId": "gul-lok",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 300.0,
+    "canonicalId": "vita-bonor",
+    "name": "Vita bönor",
+    "normalizedId": "vita-bonor",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 250.0,
+    "canonicalId": "gurka",
+    "name": "Gurka",
+    "normalizedId": "gurka",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "g"
+   },
+   {
+    "amount": 1.0,
+    "canonicalId": "citron",
+    "name": "Citron",
+    "normalizedId": "citron",
+    "note": null,
+    "optional": false,
+    "pantryStaple": false,
+    "unit": "st"
+   },
+   {
+    "amount": null,
+    "canonicalId": "olivolja",
+    "name": "Olivolja",
+    "normalizedId": "olivolja",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "salt",
+    "name": "Salt",
+    "normalizedId": "salt",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   },
+   {
+    "amount": null,
+    "canonicalId": "svartpeppar",
+    "name": "Svartpeppar",
+    "normalizedId": "svartpeppar",
+    "note": null,
+    "optional": false,
+    "pantryStaple": true,
+    "unit": null
+   }
+  ],
+  "instructions": [
+   "Skiva potatisen tunt och förkoka i lättsaltat vatten i fem minuter. Låt rinna av.",
+   "Tärna paprika och hacka lök. Fräs i en ugnstålig panna med olja. Vänd ner potatisen.",
+   "Vispa ihop äggen med salt och peppar och slå dem över potatisen. Låt omeletten sätta sig på låg värme i fem minuter. Grädda sedan i 200 °C tills mitten stelnat, cirka 10–15 minuter.",
+   "Skölj bönorna och blanda med tärnad gurka och citron. Servera salladen med omeletten i klyftor."
+  ],
+  "labels": [
+   {
+    "key": "vegetariskt",
+    "name": "Vegetariskt"
+   },
+   {
+    "key": "vardagsmat",
+    "name": "Vardagsmat"
+   },
+   {
+    "key": "familj",
+    "name": "Familj"
+   }
+  ],
+  "mealType": "middag",
+  "name": "Spansk potatisomelett med bönsallad",
+  "nutrition": {
+   "carbs": 46.0,
+   "fat": 17.0,
+   "fiber": 10.0,
+   "kcal": 450.0,
+   "protein": 23.0
+  },
+  "prepTime": 15,
+  "servings": 4,
+  "slug": "spansk-potatisomelett-med-bonsallad",
+  "tags": [
+   "vegetariskt",
+   "vardagsmat",
+   "familj"
+  ],
+  "totalTime": 45
  },
  {
   "aliases": [],
