@@ -26,6 +26,7 @@ import time
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from services.data_guard import isolated_test_data_dir  # noqa: E402
@@ -191,7 +192,7 @@ class KorningenBlirPartiell(unittest.TestCase):
         grocery_api.clear_cache()
         self.addCleanup(grocery_api.clear_cache)
 
-    def _kör_import(self, failed_categories, price=10.0):
+    def _kör_import(self, failed_categories, price=10.0, quantity=1000.0):
         from services.grocery import importer
         from services.grocery.models import Store
 
@@ -209,7 +210,7 @@ class KorningenBlirPartiell(unittest.TestCase):
             def get_products(self, store_id):
                 return [RawProduct(chain="City Gross", external_product_id=f"p{i}",
                                    name=f"Vara {i}", store_id=store_id, store_name="City Gross Gävle",
-                                   gtin=None, size="1 kg", quantity=1000.0, unit="g",
+                                   gtin=None, size="1 kg", quantity=quantity, unit="g",
                                    category="Skafferiet", regular_price=price + i)
                         for i in range(5)]
 
@@ -243,6 +244,7 @@ class KorningenBlirPartiell(unittest.TestCase):
                 for table in (
                     "grocery_current_prices", "grocery_reference_prices",
                     "grocery_price_history", "grocery_price_staging",
+                    "grocery_products", "grocery_product_external_ids", "grocery_stores",
                 )
             }
         finally:
@@ -254,7 +256,7 @@ class KorningenBlirPartiell(unittest.TestCase):
         self.assertEqual(len(före["grocery_current_prices"]), 5)
         self.assertEqual(len(före["grocery_reference_prices"]), 5)
 
-        rad = self._kör_import(["Skafferiet"], price=12.0)
+        rad = self._kör_import(["Skafferiet"], price=12.0, quantity=10.0)
 
         self.assertEqual(rad["status"], "blocked")
         self.assertIn("Skafferiet", rad["error_message"])
@@ -263,6 +265,28 @@ class KorningenBlirPartiell(unittest.TestCase):
 
         self.assertEqual(self._kör_import([], price=12.0)["prices_updated"], 5)
         self.assertNotEqual(self._prisbild(), före)
+
+    def test_underkand_prisgate_bevarar_forpackningsstorleken(self):
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        före = self._prisbild()
+
+        rad = self._kör_import([], price=-10.0, quantity=10.0)
+
+        self.assertEqual(rad["status"], "failed")
+        self.assertEqual(rad["prices_updated"], 0)
+        self.assertEqual(self._prisbild(), före)
+
+    def test_skrivfel_i_referenspris_rullar_tillbaka_katalogen(self):
+        from services.grocery.store import GroceryStore
+
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        före = self._prisbild()
+        with patch.object(GroceryStore, "upsert_reference_price", side_effect=ValueError("testfel")):
+            rad = self._kör_import([], price=12.0, quantity=10.0)
+
+        self.assertEqual(rad["status"], "failed")
+        self.assertEqual(rad["prices_updated"], 0)
+        self.assertEqual(self._prisbild(), före)
 
     def test_utan_kategorifel_ar_korningen_lyckad(self):
         rad = self._kör_import([])

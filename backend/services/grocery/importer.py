@@ -22,15 +22,19 @@ SAFETY RULES (the same ones the collectors follow):
 """
 
 import inspect
+import json
 import logging
+import tempfile
 import threading
 import time
+from dataclasses import asdict
 
 from ..secret_scrub import scrub
 from . import api as grocery_api
 from . import canary
 from . import robots
 from .errors import ProviderBlockedError
+from .models import RawProduct
 
 # Anropas efter en lyckad import: hook(chain, saved). Servern registrerar
 # prisauditen här (services/grocery/audit) - importern kan inte importera
@@ -211,6 +215,50 @@ def start(chain: str, store_id: str | None = None, limit_per_category: int | Non
     return {"started": True, "chain": chain}
 
 
+class _CatalogueRejected(Exception):
+    """Abort the catalogue transaction while keeping the result for the run log."""
+
+
+def _publish_catalogue(db, run_id, store, source, incoming, found, *, partial):
+    from .publish import publish_run
+    from .register import CHAIN_PRICE_PROVIDER, CHAIN_PRICING_SCOPE
+
+    chain = store.chain
+    try:
+        # Keep network waits outside SQLite's write lock. Once the source
+        # has finished, commit the product identities, prices and run
+        # status in the same transaction.
+        with db.bulk_transaction():
+            db_store = db.upsert_store(
+                chain=chain, external_store_id=store.external_store_id, name=store.name,
+                city=store.city, postal_code=store.postal_code, address=store.address,
+                latitude=store.latitude, longitude=store.longitude, active=store.active,
+                provider=CHAIN_PRICE_PROVIDER.get(chain),
+                pricing_scope=CHAIN_PRICING_SCOPE.get(chain))
+            for line in incoming:
+                raw = RawProduct(**json.loads(line))
+                product = db.find_or_create_product(raw)
+                db.stage_price(
+                    run_id=run_id, store_id=db_store.id, product_id=product.id,
+                    regular_price=raw.regular_price, campaign_price=raw.campaign_price,
+                    member_price=raw.member_price, multibuy_price=raw.multibuy_price,
+                    unit_price=raw.unit_price, currency=raw.currency,
+                    source_url=raw.source_url, source=source,
+                    valid_to=raw.campaign_valid_to, fetched_at=raw.fetched_at)
+
+            outcome = publish_run(db, run_id, db_store.id, chain, source=source, partial=partial)
+            if not outcome["published_ok"]:
+                raise _CatalogueRejected
+            db.finish_collector_run(run_id, status="success", products_found=found,
+                                    prices_updated=outcome["published"])
+    except _CatalogueRejected:
+        db.record_run_gate(run_id, rows_staged=outcome["staged"], gate_percent=outcome["gatePercent"],
+                           published=False, message=outcome["message"])
+        db.finish_collector_run(run_id, status="failed", products_found=found,
+                                errors=1, error_message=outcome["message"])
+    return outcome
+
+
 def _run(chain: str, store_id: str | None, limit_per_category: int | None):
     try:
         provider = _provider_for(chain)
@@ -225,6 +273,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
         run_record = db.start_collector_run(chain=chain)
         blocked_message = None
         saved = 0
+        found = 0
         try:
             # D9. ROBOTS.TXT FÖRST, FÖRE ETT ENDA PRODUKTANROP.
             # Kontrollen ligger här och inte i providern därför att det är
@@ -237,85 +286,44 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
             store = next((s for s in stores if s.external_store_id == str(store_id)), None)
             if store is None:
                 raise ValueError(f"Butik {store_id!r} finns inte hos {chain}")
-            from .register import CHAIN_PRICE_PROVIDER, CHAIN_PRICING_SCOPE
-            db_store = db.upsert_store(
-                chain=chain, external_store_id=store.external_store_id, name=store.name,
-                city=store.city, postal_code=store.postal_code, address=store.address,
-                latitude=store.latitude, longitude=store.longitude, active=store.active,
-                provider=CHAIN_PRICE_PROVIDER.get(chain),
-                pricing_scope=CHAIN_PRICING_SCOPE.get(chain))
-
-            found = 0
             source = f"{getattr(provider, 'name', chain.lower())}:{store.external_store_id}"
+            with tempfile.SpooledTemporaryFile(max_size=1 << 20, mode="w+t", encoding="utf-8") as incoming:
+                def buffer_batch(batch):
+                    nonlocal found
+                    for raw in batch:
+                        incoming.write(json.dumps(asdict(raw)) + "\n")
+                        found += 1
+                    _set(productsSaved=found)
 
-            def save_batch(batch):
-                """Stagear one category's products immediately.
+                try:
+                    leftover = _collect(provider, str(store_id), limit_per_category, buffer_batch)
+                except ProviderBlockedError as blocked:
+                    blocked_message = scrub(str(blocked))[:300] or "Källan avbröt importen"
+                    leftover = blocked.partial_products
+                if leftover:
+                    buffer_batch(leftover)
 
-                STAGING, INTE PRODUKTION: raderna landar i staging-tabellen
-                och når grocery_current_prices först när hela körningen
-                passerat quality gaten (se publish.py). Stagea löpande, inte
-                allt på slutet: en krasch mitt i kostar då bara resten av
-                körningen, och produktkatalogen (namn/paket/GTIN) är redan
-                försonad när publiceringen sker."""
-                nonlocal saved, found
-                found += len(batch)
-                for raw in batch:
-                    try:
-                        product = db.find_or_create_product(raw)
-                        db.stage_price(
-                            run_id=run_record.id, store_id=db_store.id, product_id=product.id,
-                            regular_price=raw.regular_price, campaign_price=raw.campaign_price,
-                            member_price=raw.member_price, multibuy_price=raw.multibuy_price,
-                            unit_price=raw.unit_price, currency=raw.currency,
-                            source_url=raw.source_url, source=source,
-                            valid_to=raw.campaign_valid_to, fetched_at=raw.fetched_at)
-                        saved += 1
-                    except Exception:
-                        logger.exception("Kunde inte stagea %r", raw.name)
-                _set(productsSaved=saved)
+                failed_categories = list(getattr(provider, "failed_categories", None) or [])
+                if failed_categories and not blocked_message:
+                    blocked_message = (f"{len(failed_categories)} kategori(er) kunde inte hämtas: "
+                                       f"{', '.join(failed_categories[:3])}{'…' if len(failed_categories) > 3 else ''}")
+                if blocked_message:
+                    logger.warning("%s: %s", chain, blocked_message)
+                    db.record_run_gate(run_record.id, rows_staged=0, gate_percent=None,
+                                       published=False, message=blocked_message)
+                    db.finish_collector_run(run_record.id, status="blocked", products_found=found,
+                                            errors=1, error_message=blocked_message)
+                    _set(running=False, finishedAt=time.time(), productsSaved=0,
+                         status="blocked", message=blocked_message)
+                    return
 
-            try:
-                leftover = _collect(provider, str(store_id), limit_per_category, save_batch)
-            except ProviderBlockedError as blocked:
-                # Include any buffered rows in the attempt count before
-                # the publication gate discards this run.
-                blocked_message = str(blocked)
-                leftover = getattr(blocked, "partial_products", []) or []
-                logger.warning("%s blockerade importen: %s", chain, blocked_message)
+                incoming.seek(0)
+                outcome = _publish_catalogue(db, run_record.id, store, source, incoming, found,
+                                             partial=limit_per_category is not None)
 
-            # Providers without a category walk (City Gross, ICA) return the
-            # whole list instead of streaming it.
-            if leftover:
-                save_batch(leftover)
-
-            # En kategori som inte gick att hämta (3 misslyckade försök) gör
-            # körningen PARTIELL - inte "success med errors=0". Publiceringen
-            # spärras: den senast publicerade prisbilden behålls.
-            failed_categories = list(getattr(provider, "failed_categories", None) or [])
-            if failed_categories and not blocked_message:
-                blocked_message = (f"{len(failed_categories)} kategori(er) kunde inte hämtas: "
-                                   f"{', '.join(failed_categories[:3])}{'…' if len(failed_categories) > 3 else ''}")
-                logger.warning("%s: %s", chain, blocked_message)
-
-            # QUALITY GATE + ATOMISK PUBLICERING. Klarar körningen inte gaten
-            # behålls senaste godkända priser och körningen märks failed med
-            # orsaken - hellre "uppdaterat igår" än fel pris.
-            from .publish import publish_run
-            outcome = publish_run(db, run_record.id, db_store.id, chain,
-                                  source=source, blocked=bool(blocked_message),
-                                  partial=limit_per_category is not None)
             saved = outcome["published"]
-            if blocked_message:
-                status_text = "blocked"
-            elif not outcome["published_ok"]:
-                status_text = "failed"
-            else:
-                status_text = "success" if saved else "empty"
-            gate_message = blocked_message or outcome["message"]
-            db.finish_collector_run(run_record.id, status=status_text,
-                                    products_found=found, prices_updated=saved,
-                                    errors=0 if outcome["published_ok"] else 1,
-                                    error_message=gate_message)
+            status_text = "done" if outcome["published_ok"] else "failed"
+            gate_message = outcome["message"]
             if outcome["published_ok"] and saved:
                 # D10. KANARIEFÅGELN, DIREKT EFTER PUBLICERINGEN.
                 # Gaten har räknat rader och medianpris; ingen av dem har
@@ -347,7 +355,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
                 db.clear_staging(run_record.id)
             except Exception:
                 logger.exception("Kunde inte städa staging för körning %s", run_record.id)
-            _set(running=False, finishedAt=time.time(), status="failed",
+            _set(running=False, finishedAt=time.time(), productsSaved=0, status="failed",
                  message=str(förbud)[:300])
             return
         except Exception as error:
@@ -358,14 +366,13 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
             # hanteringen; det här är allt annat.
             logger.exception("%s-importen kraschade", chain)
             db.finish_collector_run(run_record.id, status="failed",
-                                    products_found=0, prices_updated=saved,
-                                    errors=1, error_message=scrub(str(error))[:300])
+                                    products_found=found, errors=1, error_message=scrub(str(error))[:300])
             try:
                 db.clear_staging(run_record.id)   # staging städas även på kraschvägen
             except Exception:
                 logger.exception("Kunde inte städa staging för körning %s", run_record.id)
             grocery_api.clear_cache()
-            _set(running=False, finishedAt=time.time(), status="failed",
+            _set(running=False, finishedAt=time.time(), productsSaved=0, status="failed",
                  message=str(error)[:300])
             return
         finally:
@@ -374,7 +381,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
         # New prices must be visible immediately, not after the read cache TTL.
         grocery_api.clear_cache()
         _set(running=False, finishedAt=time.time(), productsSaved=saved,
-             status="done" if status_text == "success" else status_text, message=gate_message)
+             status=status_text, message=gate_message)
         logger.info("Import klar för %s: %d produkter", chain, saved)
         if saved:
             # Fresh shelf prices should reach the recipe cards without a
@@ -393,7 +400,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
                     logger.exception("Efter-import-hook misslyckades för %s", chain)
     except Exception as error:
         logger.exception("Import misslyckades för %s", chain)
-        _set(running=False, finishedAt=time.time(), status="failed", message=str(error))
+        _set(running=False, finishedAt=time.time(), productsSaved=0, status="failed", message=str(error))
 
 
 def streams_products(provider) -> bool:
