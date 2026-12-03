@@ -175,7 +175,7 @@ export function clearLocationDerivedState() {
   clearPricesForNewBranches();
   // Ett nytt postnummer är en ny avsikt: den gamla väntetiden efter ett nätfel
   // ska inte hindra hämtningen för den stad användaren just skrev in.
-  branchesRetry.reset();
+  resetBranchesSync();
 }
 
 // Prisbilden, men INTE butikslistan.
@@ -206,7 +206,7 @@ function clearPricesForNewBranches() {
 let branchesSync = { key: null, loading: false, pending: null };
 const branchesRetry = createRetryGate(() => syncNearbyBranches(), clock);
 export const branchesLoading = () => branchesSync.loading;
-// Bara för tester: glöm vilket postnummer som senast hämtades.
+// Glöm den tidigare platsen och dess eventuella pågående hämtning.
 export function resetBranchesSync() {
   branchesSync = { key: null, loading: false, pending: null };
   branchesRetry.reset();
@@ -232,7 +232,8 @@ export async function syncNearbyBranches() {
   // Efter ett nätfel väntar vi ut backoffen. Utan den grinden hade det nya
   // försöket nedan blivit ett anrop per render i stället för ett per period.
   if (!branchesRetry.ready()) return;
-  branchesSync = { key: query, loading: true, pending: null };
+  const request = { key: query, loading: true, pending: null };
+  branchesSync = request;
   // Här stod clearLocationDerivedState(), som också tömde butikslistan. Nu
   // rensas bara prisbilden: listan byts först när den nya faktiskt anlänt, och
   // under tiden säger butiksraden "(hämtar riktiga butiker nära dig...)" - det
@@ -248,7 +249,7 @@ export async function syncNearbyBranches() {
     const response = await fetch(storesApiUrl(query), { cache: "no-cache", signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (nearbyStoresQuery() !== query) return;
+    if (branchesSync !== request || nearbyStoresQuery() !== query) return;
     // NU har den nya listan anlänt. Först här byts den gamla ut.
     state.branches = (data.butiker || []).map(store => ({ kedja: store.kedja, namn: store.namn, ort: store.ort || "", lat: store.lat, lon: store.lon, avstandKm: store.avstandKm, prisfaktor: 1, primatKey: store.primatKey || "",
       // Nationella butiksmodellen: butikens eget id + hur kedjan prissätter
@@ -268,14 +269,18 @@ export async function syncNearbyBranches() {
     // tills hon råkar redigera postnummerfältet igen (E13). Nyckeln nollas så
     // nästa försök inte hoppas över som "redan hämtat", och grinden håller
     // takten: 8 s, 16 s, ... max 2 min, EN väntande timer.
-    branchesSync.key = null;
-    if (nearbyStoresQuery() === query) branchesRetry.failed();
+    if (branchesSync === request) {
+      request.key = null;
+      if (nearbyStoresQuery() === query) branchesRetry.failed();
+    }
   }
   finally {
-    branchesSync.loading = false;
-    const pending = branchesSync.pending;
-    branchesSync.pending = null;
-    if (pending) syncNearbyBranches();
+    if (branchesSync === request) {
+      request.loading = false;
+      const pending = request.pending;
+      request.pending = null;
+      if (pending) syncNearbyBranches();
+    }
   }
 }
 
