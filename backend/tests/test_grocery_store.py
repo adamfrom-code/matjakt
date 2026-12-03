@@ -131,6 +131,29 @@ class GroceryStoreTest(unittest.TestCase):
         same = self.store.find_or_create_product(raw(external_product_id="d", gtin="07340131390124"))
         self.assertEqual(first.id, same.id)
 
+    def test_equal_titles_without_barcode_keep_distinct_store_articles(self):
+        shop = self.store.upsert_store(chain="ICA", external_store_id="1004097", name="ICA provbutik")
+        entries = [
+            raw(chain="ICA", external_product_id="article-1", name="Provvara", regular_price=19.90),
+            raw(chain="ICA", external_product_id="article-2", name="Provvara", regular_price=24.90),
+        ]
+        for item in entries:
+            product = self.store.find_or_create_product(item)
+            self.store.upsert_current_price(
+                store_id=shop.id, product_id=product.id, regular_price=item.regular_price)
+
+        self.assertEqual(self.store.price_count_for_store(shop.id), 2)
+        for item in entries:
+            product = self.store.find_or_create_product(item)
+            self.assertEqual(self.store.get_current_price(product.id, shop.id).regular_price,
+                             item.regular_price)
+
+    def test_shared_barcode_still_merges_store_articles(self):
+        barcode = "07310865004703"
+        first = self.store.find_or_create_product(raw(external_product_id="article-1", gtin=barcode))
+        second = self.store.find_or_create_product(raw(external_product_id="article-2", gtin=barcode))
+        self.assertEqual(first.id, second.id)
+
     def test_external_id_matches_before_falling_to_name(self):
         """Once a chain's own product id has been linked to a product, a
         later run for that SAME external id must match even if the reported
