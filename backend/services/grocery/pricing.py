@@ -1931,8 +1931,16 @@ class RecipePricingEngine:
             # inte 125. Kampanjpris skalas likadant (det är också per kilo).
             # Hela paket räknas som vanligt; en bit är en bit.
             weight_priced, pack_kg, loose_weight = False, 1.0, False
-            if (package_amount and package_unit and _fold(package_unit) in _MASS
-                    and is_variable_weight(product) and kilo_price_signature(price)):
+            variable_weight = (package_amount and package_unit
+                               and _fold(package_unit) in _MASS and is_variable_weight(product))
+            if variable_weight and not kilo_price_signature(price):
+                # Källans jämförpris avser en annan prisnivå. Det visar att
+                # erbjudandet var per kg, men anger inte ordinarie prisets enhet.
+                comparison = getattr(price, "unit_price", None)
+                offered = getattr(price, "campaign_price", None)
+                if comparison and offered and abs(comparison - offered) < 0.01:
+                    continue
+            if variable_weight and kilo_price_signature(price):
                 pack_kg = convert_amount(package_amount, package_unit, "g") / 1000.0
                 if pack_kg * 1000 < LOOSE_PIECE_MAX_GRAMS:
                     # En potatis på 80 g eller en champinjon på 20 g till
