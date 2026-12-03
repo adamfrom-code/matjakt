@@ -192,7 +192,7 @@ class KorningenBlirPartiell(unittest.TestCase):
         grocery_api.clear_cache()
         self.addCleanup(grocery_api.clear_cache)
 
-    def _kör_import(self, failed_categories, price=10.0, quantity=1000.0):
+    def _kör_import(self, failed_categories, price=10.0, quantity=1000.0, *, price_store=None, row_count=5):
         from services.grocery import importer
         from services.grocery.models import Store
 
@@ -205,14 +205,17 @@ class KorningenBlirPartiell(unittest.TestCase):
             def get_stores(self):
                 return [Store(id=0, chain="City Gross", external_store_id="3209",
                               name="City Gross Gävle", city="Gävle", postal_code="80646",
-                              address=None, latitude=None, longitude=None, active=True)]
+                              address=None, latitude=60.674, longitude=17.141, active=True),
+                        Store(id=0, chain="City Gross", external_store_id="3210",
+                              name="City Gross Umeå", city="Umeå", postal_code="90620",
+                              address=None, latitude=63.826, longitude=20.263, active=True)]
 
             def get_products(self, store_id):
                 return [RawProduct(chain="City Gross", external_product_id=f"p{i}",
-                                   name=f"Vara {i}", store_id=store_id, store_name="City Gross Gävle",
+                                   name=f"Vara {i}", store_id=price_store or store_id, store_name="City Gross Gävle",
                                    gtin=None, size="1 kg", quantity=quantity, unit="g",
                                    category="Skafferiet", regular_price=price + i)
-                        for i in range(5)]
+                        for i in range(row_count)]
 
         original = importer._provider_for
         importer._provider_for = lambda chain: FakeProvider()
@@ -249,6 +252,37 @@ class KorningenBlirPartiell(unittest.TestCase):
             }
         finally:
             store.close()
+
+    def test_direktkallan_fyller_geografin_men_bara_ratt_butik_far_priser(self):
+        self.assertEqual(self._kör_import([])["status"], "success")
+        nearby = self.grocery_api.stores_near(63.826, 20.263)
+        self.assertEqual(nearby[0]["externalStoreId"], "3210")
+        self.assertFalse(nearby[0]["harPriser"])
+        db = self.grocery_api.open_store()
+        try:
+            gavle = db.get_store(chain="City Gross", external_store_id="3209")
+            umea = db.get_store(chain="City Gross", external_store_id="3210")
+            self.assertEqual(db.price_count_for_store(gavle.id), 5)
+            self.assertEqual(db.price_count_for_store(umea.id), 0)
+            self.assertEqual(db.latest_collector_run("City Gross").store_id, gavle.id)
+        finally:
+            db.close()
+
+    def test_felaktig_butik_och_tomt_svar_bevarar_priserna(self):
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        befintliga = self._prisbild()
+        self.assertEqual(self._kör_import([], price_store="3210")["status"], "failed")
+        self.assertEqual(self._prisbild(), befintliga)
+        self.assertEqual(self._kör_import([], row_count=0)["status"], "failed")
+        self.assertEqual(self._prisbild(), befintliga)
+
+    def test_oforandrad_omkorning_skapar_inga_dubbletter_i_historiken(self):
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        befintliga = self._prisbild()
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        efter = self._prisbild()
+        self.assertEqual(efter["grocery_price_history"], befintliga["grocery_price_history"])
+        self.assertEqual(len(efter["grocery_current_prices"]), 5)
 
     def test_ett_kategorifel_bevarar_senast_publicerade_priser(self):
         self.assertEqual(self._kör_import([])["prices_updated"], 5)
