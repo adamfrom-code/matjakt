@@ -1816,7 +1816,9 @@ function chainShoppingListMarkup(data, branch = null) {
   // longer than the screen, and a shopper standing in one shop reading
   // another shop's prices is the worst outcome this screen can produce.
   const distance = branch?.avstandKm != null ? `${branch.avstandKm} km bort` : "";
-  const storeName = branch?.namn || data.store?.name || data.chain || "";
+  const storeName = data.pricingBasis === "REFERENCE"
+    ? data.priceLabel || `${data.chain} referenspris`
+    : data.store?.name || branch?.namn || data.chain || "";
   // Where the prices actually come from. Only worth saying when it is not
   // the shop whose name is at the top: for Willys and Hemköp the price is
   // verified national, so any branch pays it. For City Gross and ICA it is
