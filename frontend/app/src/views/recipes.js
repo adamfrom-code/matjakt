@@ -168,11 +168,14 @@ export function renderRecipes() {
     && branch?.kedja === state.dbComparison.cheapestChain;
   const storeLabel = state.butik === "auto" ? `${branch?.namn || "ingen butik hittades"}${autoIsWinner ? " (billigast för din lista)" : " (närmast)"}` : state.butik === "alla" ? "alla butiker" : `${branch?.namn || state.butik}`;
   const loading = !state.branches.length && host.branchesLoading();
-  // avstandKm can be null (e.g. a branch source that doesn't report distance,
-  // or no state.position yet to measure from) - .toFixed() on that used to
-  // throw and silently abort the rest of this render pass.
-  const distanceText = Number.isFinite(branch?.avstandKm) ? ` och ligger ${branch.avstandKm.toFixed(1)} km bort` : "";
-  $("locationHint").textContent = branch ? `${host.nearbyBranches().length} butiksprofiler jämförda${loading ? " (hämtar riktiga butiker nära dig...)" : ""} · ${branch.namn} ${autoIsWinner ? "är billigast för din lista just nu" : "ligger närmast"}${distanceText}.` : (state.postnummer ? `Hittade inga inlästa butiker nära ${state.postnummer} ännu.` : "Ange ditt postnummer så hittar vi butiker nära dig.");
+  const nearest = state.branches[0];
+  const distance = Number.isFinite(nearest?.avstandKm)
+    ? ` · ${nearest.avstandKm.toLocaleString("sv-SE")} km` : "";
+  $("locationHint").textContent = loading ? "Hämtar butiker nära dig…"
+    : nearest ? `Närmast: ${nearest.namn}${distance}. ${host.plural(state.branches.length, "butik hittad", "butiker hittade")}.`
+      : state.gpsPosition || state.postnummer
+        ? "Inga butiker hittades. Du kan ange ett annat postnummer."
+        : "Ange ditt postnummer så hittar vi butiker nära dig.";
   $("menuSummary").textContent = search ? (dietFilterActive ? `${recipes.length} recept hittades. Externa recept visas inte när kost-/allergifilter är aktivt, eftersom de inte har kontrollerade allergiuppgifter.` : `${recipes.length} recept hittades. Externa recept kan vara på engelska och sakna svenska butikspriser.`) : `${host.plural(Math.min(state.middagar, recipes.length), "middag", "middagar")} för ${host.plural(state.personer, "person", "personer")} från ${storeLabel}. Priserna är uppskattningar.`;
   host.renderRecipeTagFilters();
   renderRecipeShelves();

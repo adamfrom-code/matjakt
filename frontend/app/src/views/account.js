@@ -198,7 +198,7 @@ function renderHouseholdInvitePrompt() {
 function renderPostcodePrompt() {
   const row = $("basketPostcodePrompt");
   if (!row) return;
-  row.hidden = /^\d{5}$/.test(state.postnummer || "");
+  row.hidden = Boolean(state.gpsPosition && state.branches.length) || /^\d{5}$/.test(state.postnummer || "");
 }
 
 function wirePostcodePrompt() {
