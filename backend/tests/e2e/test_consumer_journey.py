@@ -2000,6 +2000,52 @@ class BrowserJourney(unittest.TestCase):
         # Listan finns kvar - ett prisfel får inte ta med sig veckan i fallet.
         self.assertGreater(page.locator("#shoppingList .shopping-item").count(), 0)
 
+    def test_ett_sent_butikssvar_skriver_inte_over_nasta_inkopslista(self):
+        page = self.page
+        page.add_init_script("localStorage.setItem('matjakt-dev-premium', '1')")
+        gett_pris = {"comparable": True, "realPriceItems": 1, "totalItems": 1}
+        priser = {"Willys": 31, "Hemköp": 47}
+        page.route("**/api/pricing/week", lambda route: route.fulfill(json={"results": [
+            dict(gett_pris, chain=kedja, totalCheckoutCost=pris)
+            for kedja, pris in priser.items()
+        ]}))
+        väntande = {}
+        page.route("**/api/pricing/list", lambda route: väntande.update({
+            route.request.post_data_json["chain"]: route,
+        }))
+
+        def svar(kedja):
+            return dict(gett_pris, chain=kedja, items=[{
+                "ingredient": "Mjölk", "productName": f"Testmjölk {kedja}",
+                "priceStatus": "current", "totalCost": priser[kedja],
+            }])
+
+        page.goto(self.app())
+        self.complete_onboarding()
+        page.click("#storeCardsCompareBtn")
+        lista = page.locator("#chainListBody")
+
+        for gammal_status in (200, 503):
+            with self.subTest(gammal_status=gammal_status):
+                with page.expect_request("**/api/pricing/list"):
+                    page.click('[data-open-chain="Willys"]')
+                expect(lista).to_contain_text("Hämtar Willys")
+                page.click('.chain-list-screen [data-view="comparison"]')
+                with page.expect_request("**/api/pricing/list"):
+                    page.click('[data-open-chain="Hemköp"]')
+                väntande.pop("Hemköp").fulfill(json=svar("Hemköp"))
+                expect(lista).to_contain_text("Testmjölk Hemköp")
+                with page.expect_event("requestfinished", predicate=lambda req: req.url.endswith("/api/pricing/list")):
+                    väntande.pop("Willys").fulfill(status=gammal_status, json=svar("Willys"))
+                # Låt webbläsaren behandla det avslutade hämtanropet och rita om.
+                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                rubrik = page.locator("#chainListTitle").inner_text()
+                innehåll = lista.inner_text()
+                page.click('.chain-list-screen [data-view="comparison"]')
+                self.assertEqual(rubrik, "Inköpslista · Hemköp")
+                self.assertIn("Testmjölk Hemköp", innehåll)
+                self.assertIn("47 kr", innehåll)
+
     def test_gasten_ser_nyttan_och_far_behalla_sin_vecka(self):
         """U02: nyttan före kontokravet, och planen överlever registreringen.
 
