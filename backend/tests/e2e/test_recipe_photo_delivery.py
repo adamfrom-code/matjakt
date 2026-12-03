@@ -87,7 +87,8 @@ class RecipePhotoDelivery(unittest.TestCase):
         expect(page.locator("#recipePage [data-recipe-add]")).to_contain_text("Tillagd i veckan")
 
     def test_existing_recipe_survives_corrupt_image_and_missing_image(self):
-        for recipe_id, has_image in (("torsk-aggsas", True), ("kebabgryta", False)):
+        recipe_without_image = "kebabgryta"
+        for recipe_id, has_image in (("torsk-aggsas", True), (recipe_without_image, False)):
             with self.subTest(recipe=recipe_id):
                 page, url = self.visit(f"?recept={recipe_id}")
                 if has_image:
@@ -102,7 +103,7 @@ class RecipePhotoDelivery(unittest.TestCase):
                         if "recipe" in data:
                             rows = [data["recipe"]]
                         for row in rows:
-                            if row.get("id") == recipe_id:
+                            if row.get("id") == recipe_without_image:
                                 row.update(image=None, imageAlt=None, imageStatus="needs_image")
                         route.fulfill(response=upstream, json=data)
                     page.route(re.compile(r"/api/(?:v1/)?recipes(?:[/?]|$)"), without_image)
