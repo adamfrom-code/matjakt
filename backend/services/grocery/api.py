@@ -22,6 +22,7 @@ softened by anything here:
 """
 
 import logging
+from datetime import datetime, timezone
 import os
 import threading
 import time
@@ -121,7 +122,7 @@ def _cache_get(key):
         return value
 
 
-def _cache_set(key, value):
+def _cache_set(key, value, *, valid_until=None):
     version = data_version()
     with _LOCK:
         # D8: kasta ut den ÄLDSTA posten, inte alla.
@@ -131,7 +132,8 @@ def _cache_set(key, value):
         # för utslagning av det minst använda.
         while len(_CACHE) >= _CACHE_MAX_ENTRIES:
             _CACHE.popitem(last=False)
-        _CACHE[key] = (value, time.time() + _CACHE_TTL_SECONDS, version)
+        expires = time.time() + _CACHE_TTL_SECONDS
+        _CACHE[key] = (value, min(expires, valid_until) if valid_until is not None else expires, version)
         _CACHE.move_to_end(key)
 
 
@@ -184,7 +186,8 @@ def campaign_deals(per_chain: int = 10) -> dict:
                     """
                     SELECT p.id AS product_id, p.gtin, p.name, p.brand,
                            p.size, p.image_url,
-                           cp.campaign_price, cp.regular_price, cp.store_id
+                           cp.campaign_price, cp.regular_price, cp.store_id, cp.valid_to,
+                           st.name AS store_name, st.external_store_id
                     FROM grocery_current_prices cp
                     JOIN grocery_products p ON p.id = cp.product_id
                     -- The PRICE row's own store decides the chain. Joining
@@ -197,10 +200,11 @@ def campaign_deals(per_chain: int = 10) -> dict:
                       AND cp.campaign_price < cp.regular_price
                       AND cp.regular_price > 0
                       AND cp.fetched_at >= ?
+                      AND cp.valid_to > ?
                     ORDER BY 1.0 - (cp.campaign_price / cp.regular_price) DESC
                     LIMIT ?
                     """,
-                    (chain, time.time() - MAX_CAMPAIGN_AGE_SECONDS, per_chain * 3),
+                    (chain, time.time() - MAX_CAMPAIGN_AGE_SECONDS, time.time(), per_chain * 3),
                 ).fetchall()
                 seen, chain_deals = set(), []
                 for row in rows:
@@ -228,9 +232,9 @@ def campaign_deals(per_chain: int = 10) -> dict:
                     chain_deals.append({
                         "chain": chain, "name": row["name"], "brand": row["brand"],
                         "productId": row["product_id"], "gtin": row["gtin"],
-                        # Kampanjens giltighetstid samlas inte in av någon
-                        # kedja idag - null, aldrig en gissad slutdag.
-                        "validUntil": None,
+                        "validUntil": datetime.fromtimestamp(row["valid_to"], timezone.utc).isoformat(),
+                        "storeName": row["store_name"],
+                        "externalStoreId": row["external_store_id"],
                         "size": row["size"], "imageUrl": row["image_url"],
                         "campaignPrice": row["campaign_price"],
                         "regularPrice": row["regular_price"],
@@ -248,7 +252,9 @@ def campaign_deals(per_chain: int = 10) -> dict:
     if cached is not None:
         return cached
     payload = build()
-    _cache_set(key, payload)
+    ends = [datetime.fromisoformat(deal["validUntil"]).timestamp()
+            for deals in payload["deals"].values() for deal in deals]
+    _cache_set(key, payload, valid_until=min(ends, default=None))
     return payload
 
 
@@ -1045,7 +1051,9 @@ def price_week(items: list[dict], chains: list[str] | None = None,
     payload = {"results": results, "comparison": comparison,
                "unavailableChains": unavailable}
     if key:
-        _cache_set(key, payload)
+        ends = [item["campaignValidTo"] for result in results for item in result["items"]
+                if item.get("campaignValidTo") is not None]
+        _cache_set(key, payload, valid_until=min(ends, default=None))
     return payload
 
 
@@ -1197,8 +1205,12 @@ def format_chain_result(result: dict, store_row=None, comparison: dict | None = 
             # Only a real discount: campaignPrice is already only set by the
             # providers when it is genuinely below the ordinary price.
             "campaignPrice": match.get("campaignPrice"),
+            "campaignValidTo": match.get("campaignValidTo"),
             "memberPrice": match.get("memberPrice"),
             "comparisonPrice": match.get("comparisonPrice"),
+            "comparisonUnit": match.get("comparisonUnit"),
+            "priceSource": match.get("priceSource"),
+            "sourceUrl": match.get("sourceUrl"),
             "fetchedAt": match.get("fetchedAt"),
             # Prisnivån per rad: verifierat i butiken eller kedjans referens.
             "priceTier": match.get("priceTier"),

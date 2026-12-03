@@ -1583,19 +1583,6 @@ def explain_match(product_name: str, ingredient: str, brand: str | None = None,
 # "verifierat lokalt pris" inte längre ett sant påstående.
 MAX_STORE_PRICE_AGE_SECONDS = 4 * 24 * 3600
 
-# Hur gammal en KAMPANJ UTAN SLUTDATUM får vara innan ordinariepriset tar
-# över. Bara Primat och partnerfeeden sätter valid_to; Axfood (Willys,
-# Hemköp), City Gross och ICA gör det aldrig. En sådan kampanj försvann
-# därför först vid nästa LYCKADE import - och publish.py behåller medvetet
-# gårdagens dataset när prisgaten faller. Faller Willys-importen fem dygn i
-# rad fick kunden fortsatt torsdagens extrapris på fläskfilé, gick till
-# butiken och betalade ordinarie.
-#
-# Åtta dygn: en svensk veckokampanj löper måndag-söndag, så åtta dygn
-# rymmer en hel kampanjvecka plus en missad nattsynk utan att sträcka sig
-# in i nästa veckas priser.
-MAX_CAMPAIGN_AGE_SECONDS = 8 * 24 * 3600
-
 # Hur gammalt ett REFERENSPRIS får vara innan varan faller ur prisbilden
 # helt. Referensnivån hade ingen åldersgräns alls: fyradygnsgränsen ovan
 # gäller bara verifierade butikspriser, och referenspriserna lades in utan
@@ -1669,12 +1656,7 @@ def _per_pack(value, pack_kg: float):
 
 
 def campaign_age_stamp(price) -> float | None:
-    """När källan senast bekräftade den här prisraden.
-
-    verified_at för referensnivån (butiksuppslaget aliasar den till
-    fetched_at), fetched_at för verifierade butikspriser. Båda skrivs om vid
-    varje import, även när priset är oförändrat - så stämpeln säger "senast
-    sedd", vilket är precis vad en kampanj utan slutdatum behöver."""
+    """När källan senast bekräftade prisraden."""
     for attribute in ("verified_at", "fetched_at"):
         value = getattr(price, attribute, None)
         if value:
@@ -1682,51 +1664,36 @@ def campaign_age_stamp(price) -> float | None:
     return None
 
 
-def _campaign_expired(price) -> bool:
-    """Är kampanjen slut? Med slutdatum: har dagen passerat. Utan: har ingen
-    källa bekräftat raden på över MAX_CAMPAIGN_AGE_SECONDS.
-
-    En rad som saknar både slutdatum OCH tidsstämpel går inte att datera,
-    och en kampanj vi inte kan datera är ingen kampanj vi kan gå i god för -
-    fail closed betyder här att falla tillbaka på ordinarie, alltså det
-    HÖGRE priset."""
-    now = time.time()
+def active_campaign_price(price) -> float | None:
+    """Pris för en öppen kampanj vars slutdatum har verifierats."""
+    campaign = getattr(price, "campaign_price", None)
     valid_to = getattr(price, "valid_to", None)
-    if valid_to is not None:
-        return valid_to < now
-    stamp = campaign_age_stamp(price)
-    if stamp is None:
-        return True
-    return stamp < now - MAX_CAMPAIGN_AGE_SECONDS
+    if (campaign is not None and 0 < campaign <= 30000
+            and valid_to is not None and math.isfinite(valid_to) and valid_to > time.time()):
+        return campaign
+    return None
 
 
 def effective_price(price) -> float | None:
-    """What a normal shopper actually pays today: the campaign price when one
-    is running, otherwise the ordinary price. Member and multibuy prices are
-    deliberately NOT used - a member price isn't available to everyone, and a
-    multibuy price only applies if you buy the qualifying quantity, so
-    counting either as the plain price would understate the real checkout
-    total."""
-    if price is None:
-        return None
-    campaign = getattr(price, "campaign_price", None)
+    """Ordinarie pris eller en giltig kampanj för alla kunder."""
     regular = getattr(price, "regular_price", None)
-    # Samma sanering som vid import - hängslen för rader som skrevs innan
-    # importvakten fanns. 0 kr vinner annars varje jämförelse.
-    def _sane(value):
-        return value if value is not None and 0 < value <= 30000 else None
-    campaign, regular = _sane(campaign), _sane(regular)
-    # KAMPANJDATUM: en kampanj vars sista dag passerat är inget pris längre.
-    # UTAN datum gäller kampanjen bara så länge källan NYLIGEN sagt att den
-    # gäller - "tills nattsynken tar bort den" var inget skydd alls, för när
-    # importen dör tar nattsynken aldrig bort någonting (publish.py behåller
-    # gårdagens dataset med flit när prisgaten faller). En kampanj som ingen
-    # källa bekräftat på över åtta dygn faller därför tillbaka på ordinarie.
-    if campaign is not None and _campaign_expired(price):
-        campaign = None
+    if regular is not None and not 0 < regular <= 30000:
+        regular = None
+    campaign = active_campaign_price(price)
     if campaign is not None and regular is not None:
         return min(campaign, regular)
     return campaign if campaign is not None else regular
+
+
+def comparison_per_unit(price, amount, unit, loose_weight):
+    """Jämför kassapriset per kg eller liter när enheten är känd."""
+    if loose_weight:
+        return round(price, 2), "kg"
+    for base in ("kg", "l"):
+        size = convert_amount(amount, unit, base)
+        if size:
+            return round(price / size, 2), base
+    return None, None
 
 
 # Word indexes by data version. Bounded by the pruning in __init__ - an
@@ -2104,6 +2071,9 @@ class RecipePricingEngine:
             candidate_rank = (0 if exact else 1, total)
             if best is None or candidate_rank < best_rank:
                 best_rank = candidate_rank
+                campaign_price = active_campaign_price(price)
+                comparison_price, comparison_unit = comparison_per_unit(
+                    unit_cost, package_amount, package_unit, per_kg_cost is not None)
                 best = {
                     "productId": product.id,
                     # GTIN identifierar VARAN, inte butikens artikelnummer.
@@ -2137,9 +2107,12 @@ class RecipePricingEngine:
                     # cirkavikt) så listan aldrig blandar kilopris och
                     # paketpris i samma rad; kilopriset finns i comparisonPrice.
                     "regularPrice": _per_pack(getattr(price, "regular_price", None), pack_kg),
-                    "campaignPrice": _per_pack(getattr(price, "campaign_price", None), pack_kg),
+                    "campaignPrice": _per_pack(campaign_price, pack_kg),
+                    "campaignValidTo": price.valid_to if campaign_price is not None else None,
                     "memberPrice": _per_pack(getattr(price, "member_price", None), pack_kg),
-                    "comparisonPrice": getattr(price, "unit_price", None),
+                    "comparisonPrice": comparison_price,
+                    "comparisonUnit": comparison_unit,
+                    "sourceUrl": getattr(price, "source_url", None),
                     "weightPriced": weight_priced,
                     "fetchedAt": getattr(price, "fetched_at", None),
                     "exactPackaging": exact,
