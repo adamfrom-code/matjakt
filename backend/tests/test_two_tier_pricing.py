@@ -248,12 +248,12 @@ class QualityGateNeverLetsBadDataLive(_Base):
         outcome = publish_run(self.db, run.id, maxi.id, "ICA", source="test", blocked=False)
         self.assertFalse(outcome["published_ok"])
         self.assertIn("misstänkt", outcome["message"])
-        # ...men samma körning märkt blocked (källan avbröt) slås ihop.
+        # Även en avbruten körning lämnar den publicerade prisraden orörd.
         run2 = self.db.start_collector_run(chain="ICA", store_id=maxi.id)
         self.db.stage_price(run_id=run2.id, store_id=maxi.id, product_id=products[0].id, regular_price=11.0)
         outcome = publish_run(self.db, run2.id, maxi.id, "ICA", source="test", blocked=True)
-        self.assertTrue(outcome["published_ok"])
-        self.assertEqual(self.db.get_current_price(products[0].id, maxi.id).regular_price, 11.0)
+        self.assertFalse(outcome["published_ok"])
+        self.assertEqual(self.db.get_current_price(products[0].id, maxi.id).regular_price, 10.0)
         self.assertEqual(self.db.price_count_for_store(maxi.id), 10)  # inget raderat
 
     def _kör_med_gate(self, antal_rader, antal_giltiga, chain="ICA"):

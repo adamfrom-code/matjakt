@@ -1,5 +1,10 @@
 # Matjakt — master-roadmap, avstämd mot koden
 
+## Prisimport 2026-12-03
+
+- D11c stoppar prispubliceringen om källan avbryter eller om en kategori faller bort. Ett regressionsprov kontrollerar att gällande butikspriser, referenspriser och prishistorik bevaras och att nästa fullföljda körning kan publicera.
+- Nästa steg är att prova hela godkända kataloger i isolerad drift och kontrollera lokala priser mot respektive butik och postnummer. Återställning av produktionsdata väntar på åtkomst till diskinnehållet.
+
 ## Integrationsprov 2026-12-02
 
 Arbetsgrenen i [PR #247](https://github.com/adamfrom-code/matjakt/pull/247) samlar #243–246. Septemberuppgifterna nedan beskriver tidigare releaser.
