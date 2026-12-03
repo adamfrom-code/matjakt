@@ -63,6 +63,24 @@ class GroceryStoreTest(unittest.TestCase):
         self.assertEqual(product.name, "Mellanmjölk 1,5%")
         self.assertEqual(product.brand, "Arla")
 
+    def test_barcode_matching_uses_the_partial_unique_index(self):
+        for column, barcode in (("gtin", "07310865004703"), ("ean", "7310865004703")):
+            with self.subTest(column=column):
+                known = self.store.find_or_create_product(raw(
+                    external_product_id=f"old-{column}", **{column: barcode}))
+                queries = []
+                self.store.connection.set_trace_callback(queries.append)
+                try:
+                    matched = self.store.find_or_create_product(raw(
+                        chain="Coop", external_product_id=f"new-{column}", **{column: barcode}))
+                finally:
+                    self.store.connection.set_trace_callback(None)
+                self.assertEqual(matched.id, known.id)
+                lookup = next(query for query in queries if f"WHERE {column} =" in query)
+                plan = self.store.connection.execute(f"EXPLAIN QUERY PLAN {lookup}").fetchall()
+                self.assertTrue(any(f"idx_grocery_products_{column}" in row[3] for row in plan),
+                                tuple(row[3] for row in plan))
+
     def test_same_gtin_from_different_chains_resolves_to_one_product(self):
         """The exact scenario from the spec: ICA, Willys and Coop each phrase
         the same product's name slightly differently, but share one EAN -
