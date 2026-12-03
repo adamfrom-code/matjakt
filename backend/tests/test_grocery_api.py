@@ -10,6 +10,7 @@ meaningless while still producing numbers.
 
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -320,7 +321,8 @@ class CampaignDealsSmokeTest(unittest.TestCase):
             db.upsert_current_price(product_id=product.id, store_id=store.id,
                                     regular_price=79.0, campaign_price=49.0,
                                     member_price=None, multibuy_price=None, unit_price=None,
-                                    currency="SEK", source_url=None, fetched_at=None)
+                                    currency="SEK", source_url=None, fetched_at=None,
+                                    valid_to=time.time() + 3600)
         finally:
             db.close()
 
@@ -328,6 +330,17 @@ class CampaignDealsSmokeTest(unittest.TestCase):
         willys = result["deals"].get("Willys") or []
         self.assertTrue(willys, "den seedade kampanjen måste komma ut ur frågan")
         self.assertEqual(willys[0]["campaignPrice"], 49.0)
+        self.assertTrue(willys[0]["validUntil"])
+        self.assertEqual(willys[0]["externalStoreId"], "2132")
+        db = grocery_api.open_store()
+        try:
+            db.upsert_current_price(product_id=product.id, store_id=store.id,
+                                    regular_price=79.0, campaign_price=49.0,
+                                    valid_to=time.time() - 10)
+        finally:
+            db.close()
+        grocery_api.clear_cache()
+        self.assertEqual(grocery_api.campaign_deals()["deals"].get("Willys"), [])
 
 
 class ChainHealthTest(unittest.TestCase):
