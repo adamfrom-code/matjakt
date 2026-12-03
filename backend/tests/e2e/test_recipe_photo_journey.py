@@ -11,7 +11,7 @@ if test_mode_active():
     from tests.e2e.test_consumer_journey import HAVE_PLAYWRIGHT, _Server, _skip_reason
 
     if HAVE_PLAYWRIGHT:
-        from playwright.sync_api import expect, sync_playwright
+        from playwright.sync_api import Error, expect, sync_playwright
 
 
 class RecipePhotoDelivery(unittest.TestCase):
@@ -23,7 +23,10 @@ class RecipePhotoDelivery(unittest.TestCase):
         cls.addClassCleanup(cls.server.close)
         cls.playwright = sync_playwright().start()
         cls.addClassCleanup(cls.playwright.stop)
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        try:
+            cls.browser = cls.playwright.chromium.launch(headless=True)
+        except Error as error:
+            raise unittest.SkipTest(f"Chromium kunde inte startas: {str(error)[:120]}") from error
         cls.addClassCleanup(cls.browser.close)
 
     def visit(self, suffix=""):
@@ -87,7 +90,8 @@ class RecipePhotoDelivery(unittest.TestCase):
         expect(page.locator("#recipePage [data-recipe-add]")).to_contain_text("Tillagd i veckan")
 
     def test_existing_recipe_survives_corrupt_image_and_missing_image(self):
-        for recipe_id, has_image in (("torsk-aggsas", True), ("kebabgryta", False)):
+        recipe_without_image = "kebabgryta"
+        for recipe_id, has_image in (("torsk-aggsas", True), (recipe_without_image, False)):
             with self.subTest(recipe=recipe_id):
                 page, url = self.visit(f"?recept={recipe_id}")
                 if has_image:
@@ -102,7 +106,7 @@ class RecipePhotoDelivery(unittest.TestCase):
                         if "recipe" in data:
                             rows = [data["recipe"]]
                         for row in rows:
-                            if row.get("id") == recipe_id:
+                            if row.get("id") == recipe_without_image:
                                 row.update(image=None, imageAlt=None, imageStatus="needs_image")
                         route.fulfill(response=upstream, json=data)
                     page.route(re.compile(r"/api/(?:v1/)?recipes(?:[/?]|$)"), without_image)

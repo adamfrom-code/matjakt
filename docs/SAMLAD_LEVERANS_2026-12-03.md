@@ -1,6 +1,6 @@
 # Matjakt · samlad utvecklingsleverans 3 december 2026
 
-Utvecklingsgrenen samlar platsflödet, prisimporten och prisvyerna, 15 nya receptbilder och H4. Utgångspunkten var [lanseringsprovet från 2 december](https://github.com/adamfrom-code/matjakt/tree/integration/lanseringsprov-20261202). `main` låg vid kontrollen på [`defa4a9`](https://github.com/adamfrom-code/matjakt/commit/defa4a9f39409561ecb70d82ebf1f21cc1a33a3f). Alla nya PR:er är utkast. Produktionsinställningar, databas och schemaläggning har lästs eller testats isolerat. Inga ändringar har skickats till produktion.
+[Den samlade PR:n #269](https://github.com/adamfrom-code/matjakt/pull/269) innehåller platsflödet, prisimporten och prisvyerna, 15 nya receptbilder och H4. Utgångspunkten var [lanseringsprovet från 2 december](https://github.com/adamfrom-code/matjakt/tree/integration/lanseringsprov-20261202). `main` låg vid kontrollen på [`defa4a9`](https://github.com/adamfrom-code/matjakt/commit/defa4a9f39409561ecb70d82ebf1f21cc1a33a3f). Alla nya PR:er är utkast. Arbetet och testdata ligger i utvecklingsmiljö.
 
 | Del | Granskning |
 |---|---|
@@ -13,7 +13,7 @@ Utvecklingsgrenen samlar platsflödet, prisimporten och prisvyerna, 15 nya recep
 
 Appen begär plats vid första start och läser den igen när beviljad åtkomst finns och appen åter blir aktiv. Webben använder webbläsarens platsbehörighet. iOS och Android använder Capacitors platsplugin. Butikerna hämtas ur samma register och sorteras efter avstånd. Ett manuellt postnummer gäller under resten av sessionen. En tidigare förfrågan kan varken ersätta senare butikssvar eller koppla dess priser till fel ställe. [Platsplugin](https://capacitorjs.com/docs/apis/geolocation)
 
-De byggda webbvyerna provades med koordinater för Stockholm, Umeå, Gävle och Sandviken vid mobil- och datorbredd. Provet omfattade nekad åtkomst, saknat platsstöd, postnummer, återgång och en ny plats. iPhone 17 Pro-simulatorn med iOS 26.3 visade en iOS-dialog vid första start. Åtkomst beviljades i provet och den byggda appen gjorde platsuppslaget mot utvecklingsservern. Fysiska mobiler och Androids systemdialog återstår.
+De byggda webbvyerna provades med koordinater för Stockholm, Umeå, Gävle och Sandviken vid mobil- och datorbredd. Provet omfattade nekad åtkomst, saknat platsstöd, postnummer, återgång och en ny plats. iPhone 17 Pro-simulatorn med iOS 26.3 visade en iOS-dialog vid första start. Åtkomst beviljades i provet och den byggda appen gjorde platsuppslaget mot utvecklingsservern. Efter byte av simulatorns position från Gävle till Umeå i bakgrunden gjordes ett nytt uppslag när samma appprocess åter blev aktiv. Fysiska mobiler och Androids systemdialog återstår.
 
 ## Källor och verifierad täckning
 
@@ -38,9 +38,11 @@ Samma recept och mängder skickas till den gemensamma prisberäkningen. Saknade 
 
 I isolerad miljö kördes ordinarie schemaläggare med tiden 05.30 `Europe/Stockholm` och sparade källsvar för Willys, Hemköp och City Gross. Körningen gav 990 produktposter, 1 600 aktuella lagringsrader, 1 600 referensrader och 1 600 historikrader. Omkörning skapade inga dubbletter. Efter simulerat källavbrott och tomt svar var de publicerade tabellerna identiska. 500 ml mjölk gav lokalt verifierat City Gross-underlag för butik 3209 och referensunderlag för Willys och Hemköp. Med en saknad vara i korgen uteblev vinnare och sparbelopp. Sparade källsvar användes som testdata.
 
+Chromium och den byggda iOS-appens WebView skickade samma testkorg till samma lokala `/api/pricing/week` efter importen. Provskriptet verifierade samma butiks-ID, prisnivå, pris och uppdateringstid i de två svaren.
+
 ## Recept och bilder
 
-**12 nya, 3 förbättrade och 15 kontrollerade JPEG-bilder.** Receptbanken innehåller nu 242 recept. De nya rätterna omfattar bland annat kolja i potatispanna, rödbets- och linsbiffar, bibimbap, citronorzo med lax och mujad­dara. Torsk med äggsås, blodpudding med bacon och korvgryta med curry fick uppdaterade mängder, steg och bilder. Näring presenteras per portion som beräknade värden. [Receptbankens näringsunderlag](M6-NARING.md) · [Livsmedelsverkets API](https://dataportal.livsmedelsverket.se/livsmedel/swagger/index.html)
+**12 nya, 3 förbättrade och 15 kontrollerade JPEG-bilder.** Receptbanken innehåller nu 242 recept. De nya rätterna omfattar bland annat kolja i potatispanna, rödbets- och linsbiffar, bibimbap, citronorzo med lax och mujaddara. Torsk med äggsås, blodpudding med bacon och korvgryta med curry fick uppdaterade mängder, steg och bilder. Näring presenteras per portion som beräknade värden. [Receptbankens näringsunderlag](M6-NARING.md) · [Livsmedelsverkets API](https://dataportal.livsmedelsverket.se/livsmedel/swagger/index.html)
 
 Recepten använder samma modell för veckoplanering och inköpslista. Byggt webbläsarprov kontrollerar alla 15 API-adresser, JPEG-svar, avkodning, synlig bild i kort och detalj, portionsändring och tillägg i veckan. Vid en saknad eller trasig bild visas reservkort och rätt recept går att öppna. Reservbanken genereras från samma receptimport. [Bildkrediter](../frontend/app/assets/recipes/CREDITS.md)
 
@@ -54,12 +56,25 @@ Recepten använder samma modell för veckoplanering och inköpslista. Byggt webb
 
 Webbproven omfattar PNG-format och dimensioner, avbruten delning och uppskattade besparingar. iPhone 17 Pro-simulatorn öppnade iOS delningsmeny med en PNG som inspekterades på disk. Ett lokalt provvärde på 742 kr användes. Fysisk iPhone, fysisk Android, Instagram och Messenger återstår.
 
+## Testresultat
+
+| Kontroll | Resultat i utvecklingsmiljön |
+|---|---|
+| Node | 901 godkända, 1 överhoppat |
+| Python med byggd frontend och Playwright | 2 811 godkända, 4 överhoppade |
+| Bygg och statiska kontroller | Webbbygge och iOS-simulatorbygge gick igenom. Ruff, syntax, cache-stämpel och hemlighetsskanning gick igenom. ESLint gav 15 varningar och 0 fel. |
+| Nya webbläsarprov | Fyra orter vid två skärmbredder, nekad eller saknad platsåtkomst, nytt läge efter återgång, 15 bildadresser, två bildreservfall och tre H4-prov. |
+| Nattimport i isolerad databas | Tre källor, kontrollerad omkörning, avbrott och tomt svar. |
+| Simulator | iPhone 17 Pro, iOS 26.3. Platsdialog, nytt uppslag efter återgång, gemensamt pris-API och systemdelningsmeny med PNG. |
+
+De fyra överhoppen i Pythonsviten gäller en admin-token, verktyget `age`, en invariant som kräver en separat Willys-produktdatabas och ett hushållstest som täcks av en annan testklass. Plats-, bild- och sparbildsproven ingår i det befintliga GitHub-jobbet för webbläsarresor. [Status för GitHub-kontrollerna på #269](https://github.com/adamfrom-code/matjakt/pull/269/checks)
+
 ## Drift efter ägarens uttryckliga godkännande
 
 Vid kontrollen svarade den [publicerade webben](https://matjakt.store/app/) med HTTP 200 och [produktions-API:t](https://matjakt.onrender.com/api/health) med HTTP 503. Render visade att `matjakt` är pausad av faktureringsskäl. Den befintliga tjänsten följer `main`, med automatisk deploy och PR-förhandsvisningar avstängda. Den behåller SQLite under `/app/backend/data` på sin beständiga disk. [Render-tjänsten](https://dashboard.render.com/web/srv-da8s5ofqj5pc73eqb6fg)
 
-1. Åtgärda faktureringen och verifiera att befintlig disk och backup är tillgängliga. Ta och provåterställ en backup i en separat miljö före produktionsändringar.
-2. Granska samlingsändringen och CI. Kontrollera fysiska mobilflöden och kör ett prisprov i utveckling/staging med de källor och butiker som ska omfattas. Bekräfta villkoren för automatiserad hämtning och publicering för respektive källa.
-3. Godkänn release och driftaktivering uttryckligen. GitHubs befintliga main-flöde kan då publicera webben och driftsätta backend. För kontroll före första nattkörningen ska `MATJAKT_GROCERY_SCHEDULE_ENABLED=0` vara satt på produktionstjänsten, även när befintlig Blueprint önskar `1`. Verifiera hälsa, databas, receptbilder och prisflöde före aktivering.
+1. Granska samlingsändringen och CI. Kontrollera fysiska mobilflöden och kör ett prisprov i utveckling eller staging med de källor och butiker som ska omfattas. Bekräfta villkoren för automatiserad hämtning och publicering för respektive källa.
+2. Efter uttryckligt godkännande av återstart, kontrollera fakturering, disk och backup. Sätt `MATJAKT_GROCERY_SCHEDULE_ENABLED=0` på produktionstjänsten **före återstart**, så att den tidigare schemainställningen inte kör importer direkt. Befintlig Blueprint anger `1`, vilket måste beaktas vid synkning. Provåterställ backupen i separat miljö.
+3. Godkänn produktionsreleasen uttryckligen. GitHubs befintliga main-flöde kan då publicera webben och driftsätta backend. Verifiera hälsa, databas, receptbilder och prisflöde före nattaktivering.
 4. Sätt `MATJAKT_GROCERY_SCHEDULE_ENABLED=1` på Render när nattjobbet är godkänt. Behåll `PRIMAT_API_KEY` och `MATJAKT_PRIMAT_CHAINS` tomma för drift utan Primat. Grundschemat i `Europe/Stockholm` startar Willys 02.00, Hemköp 03.00 och City Gross 04.00. ICA, Coop och Lidl har senare källstyrda tider när deras integration finns. Schemat kan styras med `MATJAKT_GROCERY_SCHEDULE`.
 5. Följ senaste lyckade import, publicerade rader och fel för respektive källa efter första natten. Stäm av butik, vara, storlek, villkor och färskhet i appen och webben. Schemat kör i Render-tjänsten oberoende av ChatGPT. [Render-diskar](https://render.com/docs/disks)
