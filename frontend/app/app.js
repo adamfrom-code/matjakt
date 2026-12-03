@@ -13,6 +13,7 @@ import { aggregateShopping, chainListTotal, chainRowAmount, initShoppingView, pr
 import { watchOtherTabs } from "./src/state/tab-sync.js";
 import { aggregateIngredients, budgetRemaining, calculateShoppingTotal, clampBudget, portionFactor } from "./src/services/calculations.js";
 import { branchLiveKey, branchesLoading, clearLocationDerivedState, createRetryGate, initPricingSync, livePricesLoading, pricingHeaders, pricingIsPending, resetExtraMatchSync, resetPricingSync, syncBranchComparison, syncDatabasePricing, syncExtraMatches, syncLivePrices, syncNearbyBranches, storeSelectionForPricing, weekPricingBody } from "./src/pricing/sync.js";
+import { createStoreLocation } from "./src/services/store-location.js";
 import { createDebouncedSearch, mergeRecipeResults } from "./src/services/recipe-search.js";
 import { filterByNutritionGoals, hasActiveNutritionGoals } from "./src/services/nutrition.js";
 import { PANTRY_LOCATIONS, expiryStatus, matchLocalRecipesToPantry, pantryAmounts } from "./src/services/pantry.js";
@@ -2979,9 +2980,28 @@ $("changePasswordForm")?.addEventListener("submit", async event => {
   }
 });
 
+const storeLocation = createStoreLocation(navigator.geolocation, position => {
+  const previous = state.gpsPosition;
+  if (!previous && !position) return;
+  if (previous?.lat === position?.lat && previous?.lon === position?.lon) return;
+  state.gpsPosition = position;
+  state.position = position;
+  clearLocationDerivedState();
+  syncNearbyBranches();
+  refreshAfterSettingsChange();
+});
+
+function useManualPostcode() {
+  storeLocation.usePostcode();
+  const hadGps = Boolean(state.gpsPosition);
+  state.gpsPosition = null;
+  state.position = null;
+  if (hadGps) clearLocationDerivedState();
+}
+
 $("postcodeInput").addEventListener("input", e => {
   const previous = state.postnummer;
-  state.position = null;
+  useManualPostcode();
   state.postnummer = e.target.value.replace(/\D/g, "");
   // Drop the old town's stores and prices the moment the postcode actually
   // changes, not when the new ones happen to arrive - otherwise the user
@@ -2992,32 +3012,10 @@ $("postcodeInput").addEventListener("input", e => {
   const zip = state.postnummer;
   syncNearbyBranches();
   debouncedGeocode(zip).then(place => {
-    if (state.postnummer !== zip) return;
+    if (state.postnummer !== zip || state.gpsPosition) return;
     state.position = { lat: place.lat, lon: place.lon, ort: place.ort };
     saveState(); refreshAfterSettingsChange();
   }).catch(() => { /* geokodning misslyckades - postnumret används ändå för exakt/ungefärlig matchning som innan */ });
-});
-// G9: samma tystnad som i onboardingen, i veckoarket. Saknade webbläsaren
-// geolocation hände INGENTING alls - knappen såg trasig ut. Och "Försök
-// igen" på en nekad platsdelning är fel råd: ett nytt försök ger samma nej.
-// Nu säger raden under fältet vad som hände och vad man gör i stället.
-$("locateBtn").addEventListener("click", () => {
-  const knapp = $("locateBtn");
-  const rad = $("locationHint");
-  if (!navigator.geolocation) {
-    rad.textContent = "Den här webbläsaren kan inte dela din plats. Skriv postnumret i stället.";
-    return;
-  }
-  knapp.textContent = "Hämtar…";
-  navigator.geolocation.getCurrentPosition(({ coords }) => {
-    state.position = { lat: coords.latitude, lon: coords.longitude };
-    knapp.textContent = "Hittad";
-    rad.textContent = "Vi jämför butiker nära dig.";
-    refreshAfterSettingsChange();
-  }, () => {
-    knapp.textContent = "Hitta mig";
-    rad.textContent = "Vi fick inte din plats. Skriv postnumret i stället - utan det visar vi riksgemensamma priser.";
-  });
 });
 $("storeInput").addEventListener("change", e => {
   // Via switchWeekStore, inte bara state.butik: livepriserna är nyckelsatta
@@ -4541,7 +4539,7 @@ initAccountView({
   // veckan skickad även om exakt samma lista redan gått iväg en gång.
   resetWeekPushKey: () => { lastWeekPushKey = null; },
   openAccountModal, openPlanComparison, chooseMenu, setView, syncWeeklyNotification,
-  syncNearbyBranches, clearLocationDerivedState, storeOptionsMarkup, openWeekSheet,
+  syncNearbyBranches, clearLocationDerivedState, useManualPostcode, storeOptionsMarkup, openWeekSheet,
   budgetScopeText, maxDinners, maxMeals: () => MAX_MEALS,
   isNativeApp, openExternal, plural, render, trackEvent,
 });
@@ -4555,6 +4553,7 @@ wireHouseholdUi();
 if (!state.valda.size) chooseMenu(false); else render();
 renderRecipePage();
 refreshUser();
+storeLocation.refresh();
 syncNearbyBranches();
 // En inbjudningslänk är det FÖRSTA som ska hända: personen kom hit för att
 // gå med i en familj, inte för att titta på appen.
@@ -4563,6 +4562,7 @@ handlePendingInvite();
 // Det här är vad som gör att Adam ser Saras avbockning "snart" (§25) utan
 // att vi bygger en WebSocket-infrastruktur för det.
 function onAppResumed() {
+  storeLocation.refresh();
   pullHousehold(); loadNotifications();
   // J4: och planen. Den som sagt upp sig på en annan enhet - eller vars kort
   // nekades i natt - ska inte fortsätta se Premium tills någon laddar om.
