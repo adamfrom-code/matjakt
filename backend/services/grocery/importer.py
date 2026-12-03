@@ -16,8 +16,8 @@ Progress is readable while it runs.
 SAFETY RULES (the same ones the collectors follow):
   - Only ONE import at a time. Two concurrent walks would double the request
     rate against the chains and race on the same SQLite file.
-  - A failed or blocked run NEVER deletes existing prices; it leaves whatever
-    it managed to collect and records why it stopped.
+  - A failed or blocked run retains the last published prices and records
+    why it stopped.
   - Import is gated by the admin token, never by a user account.
 """
 
@@ -58,8 +58,8 @@ DEFAULT_STORES = {
 # fetching trips an AWS WAF challenge, which we do not attempt to solve or
 # evade, so ICA is deliberately absent from DEFAULT_STORES (and therefore
 # from anything the scheduler can reach) and lives here instead. A run is
-# expected to be challenged partway through; the partial import is kept, and
-# the previous prices are never deleted.
+# expected to be challenged partway through; only complete runs can change
+# the published prices.
 #
 # Coop och Lidl importeras via Primat-providern (se providers/primat.py för
 # hela utredningen: Coops portal är stängd för externa, Lidl publicerar inga
@@ -277,9 +277,8 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
             try:
                 leftover = _collect(provider, str(store_id), limit_per_category, save_batch)
             except ProviderBlockedError as blocked:
-                # A block is not data loss: whatever was already handed to
-                # save_batch is on disk, and anything still in flight comes
-                # through here.
+                # Include any buffered rows in the attempt count before
+                # the publication gate discards this run.
                 blocked_message = str(blocked)
                 leftover = getattr(blocked, "partial_products", []) or []
                 logger.warning("%s blockerade importen: %s", chain, blocked_message)
@@ -291,9 +290,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
 
             # En kategori som inte gick att hämta (3 misslyckade försök) gör
             # körningen PARTIELL - inte "success med errors=0". Publiceringen
-            # slår ihop som vid en blockering: gamla rader behålls, 30 %-regeln
-            # (som ska fånga en tyst halverad katalog) gäller inte ett fel vi
-            # redan känner till.
+            # spärras: den senast publicerade prisbilden behålls.
             failed_categories = list(getattr(provider, "failed_categories", None) or [])
             if failed_categories and not blocked_message:
                 blocked_message = (f"{len(failed_categories)} kategori(er) kunde inte hämtas: "
@@ -308,19 +305,18 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
                                   source=source, blocked=bool(blocked_message),
                                   partial=limit_per_category is not None)
             saved = outcome["published"]
-            if not outcome["published_ok"]:
+            if blocked_message:
+                status_text = "blocked"
+            elif not outcome["published_ok"]:
                 status_text = "failed"
-                gate_message = outcome["message"]
             else:
-                status_text = "blocked" if blocked_message else ("success" if saved else "empty")
-                gate_message = blocked_message
+                status_text = "success" if saved else "empty"
+            gate_message = blocked_message or outcome["message"]
             db.finish_collector_run(run_record.id, status=status_text,
                                     products_found=found, prices_updated=saved,
                                     errors=0 if outcome["published_ok"] else 1,
                                     error_message=gate_message)
-            if not outcome["published_ok"]:
-                blocked_message = gate_message
-            elif saved:
+            if outcome["published_ok"] and saved:
                 # D10. KANARIEFÅGELN, DIREKT EFTER PUBLICERINGEN.
                 # Gaten har räknat rader och medianpris; ingen av dem har
                 # tittat på en vara någon känner igen. Kollen läser den
@@ -378,7 +374,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
         # New prices must be visible immediately, not after the read cache TTL.
         grocery_api.clear_cache()
         _set(running=False, finishedAt=time.time(), productsSaved=saved,
-             status="blocked" if blocked_message else "done", message=blocked_message)
+             status="done" if status_text == "success" else status_text, message=gate_message)
         logger.info("Import klar för %s: %d produkter", chain, saved)
         if saved:
             # Fresh shelf prices should reach the recipe cards without a

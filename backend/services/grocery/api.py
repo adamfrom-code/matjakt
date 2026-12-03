@@ -486,10 +486,8 @@ RELEASED_CHAIN_STALE_AFTER_SECONDS = 26 * 3600
 
 # Körningsstatusar som betyder "försöket gav ingen ny data".
 #
-# "blocked" står MEDVETET inte här. En Primat-körning som slår i dygnskvoten
-# märks blocked, behåller det den hann hämta och slås ihop av publiceringen -
-# ett förväntat och hanterat utfall, inte ett fel. Larmade vi på det skulle
-# larmet komma varje natt tills katalogen är hel, och då slutar man läsa det.
+# En blockerad körning kan vara en förväntad kvotgräns. Den behåller den
+# senaste godkända prisbilden. Kedjans färskhet har en separat kontroll.
 FAILED_ATTEMPT_STATUSES = frozenset({"failed", "empty"})
 
 
@@ -616,16 +614,8 @@ def provider_status() -> list[dict]:
         # showing only the attempt would read as "this chain is broken".
         runs = _runs("")
         successes = _runs("WHERE status = 'success'")
-        # ... och GENOMFÖRD är en tredje fråga (D5). En Primat-körning som
-        # slår i radtaket behåller allt den hann hämta, publiceras av
-        # publish.py och märks "blocked" - aldrig "success". Den kedjan hade
-        # alltså en katalog i databasen och lastSuccessfulRun = None för
-        # alltid, så bootstrapen startade om ICA och Coop vid VARJE deploy
-        # och brände kvoten en gång per deploy.
-        #
-        # Kravet på publicerade rader är poängen: en blockerad körning som
-        # inte hann publicera något har inte genomfört någonting, och den ska
-        # tas om.
+        # Äldre körningar kunde publicera delkataloger med status "blocked".
+        # Räkna deras publicerade rader även efter att sådana försök spärrats.
         completed = _runs("WHERE status IN ('success', 'blocked') AND prices_updated > 0")
     finally:
         store.close()

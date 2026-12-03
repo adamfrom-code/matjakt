@@ -21,14 +21,14 @@ KÖRNINGSGATE (hela körningen):
   - andelen godkända rader >= PUBLISH_MIN_GATE_PERCENT
   - en KOMPLETT körning som ger mindre än PUBLISH_MIN_RATIO_OF_PREVIOUS av
     butikens tidigare prisantal är misstänkt trasig (halv katalog, fel
-    butik, ändrad API-form) och publiceras inte. En körning som källan
-    själv avbröt (blocked) är förväntat partiell och slås ihop.
+    butik, ändrad API-form) och publiceras inte.
+  - en körning som källan avbröt publiceras aldrig.
   - PRISNIVÅN jämförs produkt för produkt mot det som redan gäller. Flyttar
     sig MEDIANEN mer än PRICE_LEVEL_MAX_MEDIAN_SHIFT, eller rör sig mer än
     PRICE_LEVEL_MAX_SAME_DIRECTION av raderna materiellt åt samma håll,
     publiceras ingenting. Se price_level_shift().
 
-Publicering är MERGE (upsert per produkt), inte utbyte: en partiell körning
+Publicering är MERGE (upsert per produkt), inte utbyte: en godkänd körning
 raderar aldrig priser för produkter den inte såg. Färskheten syns per rad
 via verified_at, och prissättningen slutar lita på ett butikspris som
 blivit äldre än MAX_STORE_PRICE_AGE_SECONDS (se pricing.py).
@@ -323,11 +323,14 @@ def publish_run(db, run_id: int, store_id: int, chain: str, *, source: str,
 
     rows = db.staged_rows(run_id)
     staged = len(rows)
-    if staged == 0:
-        db.record_run_gate(run_id, rows_staged=0, gate_percent=None, published=False,
-                           message="inga rader att publicera")
-        return {"staged": 0, "passed": 0, "published": 0, "gatePercent": None,
-                "published_ok": False, "message": "inga rader att publicera"}
+    if blocked or not staged:
+        message = ("källan avbröt körningen – senaste godkända priser behålls"
+                   if blocked else "inga rader att publicera")
+        db.record_run_gate(run_id, rows_staged=staged, gate_percent=None,
+                           published=False, message=message)
+        db.clear_staging(run_id)
+        return {"staged": staged, "passed": 0, "published": 0, "gatePercent": None,
+                "published_ok": False, "message": message}
 
     product_names = {}
     for row in db.connection.execute(
@@ -353,15 +356,14 @@ def publish_run(db, run_id: int, store_id: int, chain: str, *, source: str,
         publish_ok, message = False, (f"bara {gate_percent} % av raderna klarade gaten "
                                       f"(krav {PUBLISH_MIN_GATE_PERCENT:g} %) - senaste godkända "
                                       f"priser behålls")
-    elif (not blocked and not partial and previous
+    elif (not partial and previous
             and len(passed_rows) < previous * PUBLISH_MIN_RATIO_OF_PREVIOUS):
         # partial = anroparen BEGÄRDE en begränsad körning (t.ex. några
-        # produkter per kategori i en rök) - då är få rader förväntat, inte
-        # misstänkt, och resultatet slås ihop precis som en avbruten körning.
+        # produkter per kategori i ett rökprov) - då är få rader förväntat.
         publish_ok, message = False, (f"komplett körning gav {len(passed_rows)} rader mot "
                                       f"{previous} tidigare - misstänkt trasig, inget publicerat")
 
-    # PRISNIVÅN, sist av körningsgaterna. Den gäller ÄVEN en blockerad eller
+    # PRISNIVÅN, sist av körningsgaterna. Den gäller ÄVEN en avsiktligt
     # begränsad körning: de är förväntat partiella i ANTAL rader, men en
     # tiondel av rätt pris är lika fel på femtio rader som på tolvtusen.
     # Måttet är per produkt, så ett urval kan inte skeva det.
@@ -434,8 +436,6 @@ def publish_run(db, run_id: int, store_id: int, chain: str, *, source: str,
                 "gatePercent": gate_percent, "published_ok": False, "message": message,
                 "priceLevel": price_level}
 
-    if blocked:
-        message = f"partiell körning (källan avbröt): {published} rader publicerade"
     db.record_run_gate(run_id, rows_staged=staged, gate_percent=gate_percent,
                        published=True, message=message)
     db.clear_staging(run_id)

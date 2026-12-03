@@ -112,15 +112,15 @@ class ADatasetDividedByTenIsNeverPublished(_Base):
             self.assertEqual(
                 self.db.get_current_price(produkt.id, self.butik.id).regular_price, pris)
 
-    def test_a_blocked_partial_run_is_checked_too(self):
-        """En källa som avbröt sig själv ger förväntat FÅ rader - men en
+    def test_an_explicitly_limited_run_is_checked_too(self):
+        """En avsiktligt begränsad import ger förväntat FÅ rader - men en
         tiondel av rätt pris är lika fel på sextio rader som på tolvtusen.
-        Nivågaten gäller därför även blocked, till skillnad från
+        Nivågaten gäller därför även begränsade importer, till skillnad från
         30 %-regeln."""
         priser = _sortiment(60)
         self.gällande_priser(priser)
 
-        utfall = self.kör([round(pris / 10, 2) for pris in priser], blocked=True)
+        utfall = self.kör([round(pris / 10, 2) for pris in priser], partial=True)
 
         self.assertFalse(utfall["published_ok"], utfall.get("message"))
         self.assertIn("prisnivån", utfall["message"])
@@ -209,7 +209,7 @@ class TheGateNeverFiresWhenTheLevelCannotBeJudged(_Base):
             färska.append(self.db.find_or_create_product(_raw(index, 20.0)))
         self.produkter = färska
 
-        utfall = self.kör([2.0] * 60, blocked=True)
+        utfall = self.kör([2.0] * 60, partial=True)
 
         self.assertIsNone(utfall["priceLevel"])
         self.assertTrue(utfall["published_ok"], utfall.get("message"))

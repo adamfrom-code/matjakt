@@ -191,7 +191,7 @@ class KorningenBlirPartiell(unittest.TestCase):
         grocery_api.clear_cache()
         self.addCleanup(grocery_api.clear_cache)
 
-    def _kör_import(self, failed_categories):
+    def _kör_import(self, failed_categories, price=10.0):
         from services.grocery import importer
         from services.grocery.models import Store
 
@@ -210,7 +210,7 @@ class KorningenBlirPartiell(unittest.TestCase):
                 return [RawProduct(chain="City Gross", external_product_id=f"p{i}",
                                    name=f"Vara {i}", store_id=store_id, store_name="City Gross Gävle",
                                    gtin=None, size="1 kg", quantity=1000.0, unit="g",
-                                   category="Skafferiet", regular_price=10.0 + i)
+                                   category="Skafferiet", regular_price=price + i)
                         for i in range(5)]
 
         original = importer._provider_for
@@ -235,13 +235,34 @@ class KorningenBlirPartiell(unittest.TestCase):
         finally:
             store.close()
 
-    def test_ett_kategorifel_gor_den_lagrade_korningen_partiell(self):
-        rad = self._kör_import(["Skafferiet"])
+    def _prisbild(self):
+        store = self.grocery_api.open_store()
+        try:
+            return {
+                table: [tuple(row) for row in store.connection.execute(f"SELECT * FROM {table}")]
+                for table in (
+                    "grocery_current_prices", "grocery_reference_prices",
+                    "grocery_price_history", "grocery_price_staging",
+                )
+            }
+        finally:
+            store.close()
+
+    def test_ett_kategorifel_bevarar_senast_publicerade_priser(self):
+        self.assertEqual(self._kör_import([])["prices_updated"], 5)
+        före = self._prisbild()
+        self.assertEqual(len(före["grocery_current_prices"]), 5)
+        self.assertEqual(len(före["grocery_reference_prices"]), 5)
+
+        rad = self._kör_import(["Skafferiet"], price=12.0)
+
         self.assertEqual(rad["status"], "blocked")
         self.assertIn("Skafferiet", rad["error_message"])
-        # Det som hämtades publiceras ändå - en tappad avdelning får inte
-        # kosta de tio som kom hem.
-        self.assertEqual(rad["prices_updated"], 5)
+        self.assertEqual(rad["prices_updated"], 0)
+        self.assertEqual(self._prisbild(), före)
+
+        self.assertEqual(self._kör_import([], price=12.0)["prices_updated"], 5)
+        self.assertNotEqual(self._prisbild(), före)
 
     def test_utan_kategorifel_ar_korningen_lyckad(self):
         rad = self._kör_import([])
