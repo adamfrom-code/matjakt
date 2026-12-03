@@ -21,7 +21,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from e2e import fixture  # noqa: E402
-from services.grocery.api import MIN_COVERAGE_FOR_COMPARISON  # noqa: E402
 from services.grocery.pricing import RecipePricingEngine  # noqa: E402
 from services.grocery.store import GroceryStore  # noqa: E402
 from services.recipes import api as recipes_api  # noqa: E402
@@ -99,8 +98,10 @@ class FixtureCoverage(unittest.TestCase):
         self.assertLessEqual(sum(osäkra.values()), 10,
                              f"fixturen tillverkar estimat: {osäkra}")
         täckning = 100.0 * exakta / rader
-        self.assertGreater(täckning, MIN_COVERAGE_FOR_COMPARISON + 10,
-                           f"fixturen ger bara {täckning:.1f} % exakta rader av {rader}")
+        # Testdata behöver en egen täckningsgräns. Produktionsregeln för
+        # att jämföra en viss matkasse gäller varje vara i just den kassen.
+        self.assertGreaterEqual(täckning, 99.0,
+                                f"fixturen ger bara {täckning:.1f} % exakta rader av {rader}")
 
 
 if __name__ == "__main__":

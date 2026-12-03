@@ -10,6 +10,7 @@ meaningless while still producing numbers.
 
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def result(chain, total, coverage, matched=10, age=None, missing=()):
 class CompareChainsTest(unittest.TestCase):
     def test_names_the_cheapest_when_the_comparison_holds(self):
         comparison = grocery_api.compare_chains([
-            result("Willys", 320.0, 95), result("Hemköp", 380.0, 95)])
+            result("Willys", 320.0, 100), result("Hemköp", 380.0, 100)])
         self.assertEqual(comparison["cheapestChain"], "Willys")
         self.assertEqual(comparison["savings"], 60.0)
         self.assertIsNone(comparison["reason"])
@@ -52,14 +53,28 @@ class CompareChainsTest(unittest.TestCase):
         self.assertEqual(comparison["differingItems"],
                          ["Basmatiris", "Grädde", "Kycklingfilé"])
 
-    def test_chains_missing_the_same_items_may_still_be_compared(self):
-        """Saknar båda samma vara svarar totalerna fortfarande på samma
-        fråga - då är jämförelsen ärlig och kröningen tillåten."""
+    def test_chains_missing_the_same_items_cannot_win(self):
         comparison = grocery_api.compare_chains([
             result("Willys", 320.0, 95, missing=["Saffran"]),
             result("Hemköp", 380.0, 95, missing=["Saffran"])])
-        self.assertEqual(comparison["cheapestChain"], "Willys")
-        self.assertEqual(comparison["savings"], 60.0)
+        self.assertIsNone(comparison["cheapestChain"])
+        self.assertIsNone(comparison["savings"])
+
+    def test_estimated_package_cannot_win_even_if_coverage_rounds_to_100(self):
+        partial = {**result("A", 320.0, 100), "totalIsFloor": True, "uncertainRows": 1}
+        full = result("B", 380.0, 100)
+
+        comparison = grocery_api.compare_chains([partial, full])
+
+        self.assertIsNone(comparison["cheapestChain"])
+        self.assertFalse(grocery_api.format_chain_result(partial)["comparable"])
+
+    def test_two_complete_baskets_can_be_compared_if_a_third_is_incomplete(self):
+        comparison = grocery_api.compare_chains([
+            result("A", 200.0, 90, missing=["Saffran"]),
+            result("B", 320.0, 100), result("C", 360.0, 100)])
+        self.assertEqual(comparison["cheapestChain"], "B")
+        self.assertEqual(comparison["comparedChains"], 2)
 
     def test_one_chain_alone_is_not_a_comparison(self):
         comparison = grocery_api.compare_chains([result("Willys", 320.0, 95)])
@@ -76,15 +91,15 @@ class CompareChainsTest(unittest.TestCase):
 
     def test_identical_totals_yield_no_winner(self):
         comparison = grocery_api.compare_chains([
-            result("Willys", 351.0, 95), result("ICA", 351.0, 95),
-            result("Coop", 351.0, 95)])
+            result("Willys", 351.0, 100), result("ICA", 351.0, 100),
+            result("Coop", 351.0, 100)])
         self.assertIsNone(comparison["cheapestChain"])
         self.assertEqual(comparison["reason"], "all_totals_identical")
 
     def test_stale_data_is_not_compared_against_fresh_data(self):
         old = grocery_api.MAX_AGE_SECONDS_FOR_COMPARISON + 1
         comparison = grocery_api.compare_chains([
-            result("Willys", 320.0, 95, age=old), result("Hemköp", 380.0, 95, age=60)])
+            result("Willys", 320.0, 100, age=old), result("Hemköp", 380.0, 100, age=60)])
         self.assertIsNone(comparison["cheapestChain"])
 
     def test_a_chain_with_zero_matches_never_wins_at_zero_kronor(self):
@@ -95,7 +110,7 @@ class CompareChainsTest(unittest.TestCase):
         self.assertIsNone(comparison["cheapestChain"])
 
     def test_totals_are_still_returned_when_the_claim_is_blocked(self):
-        results = [result("Willys", 351.0, 95), result("ICA", 351.0, 95)]
+        results = [result("Willys", 351.0, 100), result("ICA", 351.0, 100)]
         grocery_api.compare_chains(results)
         self.assertEqual([r["totalCheckoutCost"] for r in results], [351.0, 351.0])
 
@@ -320,7 +335,8 @@ class CampaignDealsSmokeTest(unittest.TestCase):
             db.upsert_current_price(product_id=product.id, store_id=store.id,
                                     regular_price=79.0, campaign_price=49.0,
                                     member_price=None, multibuy_price=None, unit_price=None,
-                                    currency="SEK", source_url=None, fetched_at=None)
+                                    currency="SEK", source_url=None, fetched_at=None,
+                                    valid_to=time.time() + 3600)
         finally:
             db.close()
 
@@ -328,6 +344,17 @@ class CampaignDealsSmokeTest(unittest.TestCase):
         willys = result["deals"].get("Willys") or []
         self.assertTrue(willys, "den seedade kampanjen måste komma ut ur frågan")
         self.assertEqual(willys[0]["campaignPrice"], 49.0)
+        self.assertTrue(willys[0]["validUntil"])
+        self.assertEqual(willys[0]["externalStoreId"], "2132")
+        db = grocery_api.open_store()
+        try:
+            db.upsert_current_price(product_id=product.id, store_id=store.id,
+                                    regular_price=79.0, campaign_price=49.0,
+                                    valid_to=time.time() - 10)
+        finally:
+            db.close()
+        grocery_api.clear_cache()
+        self.assertEqual(grocery_api.campaign_deals()["deals"].get("Willys"), [])
 
 
 class ChainHealthTest(unittest.TestCase):
@@ -531,9 +558,9 @@ class BasketAgeTest(unittest.TestCase):
     def test_an_old_basket_is_excluded_from_the_crowning(self):
         """Hela poängen: med rätt ålder faller en gammal kedja ur
         jämförelsen i stället för att krönas billigast."""
-        gammal = result("A", 300.0, 95)
+        gammal = result("A", 300.0, 100)
         gammal["dataAgeSeconds"] = grocery_api.MAX_AGE_SECONDS_FOR_COMPARISON + 1
-        färsk = result("B", 400.0, 95)
+        färsk = result("B", 400.0, 100)
         färsk["dataAgeSeconds"] = 3600
         jämförelse = grocery_api.compare_chains([gammal, färsk])
         self.assertIsNone(jämförelse["cheapestChain"])

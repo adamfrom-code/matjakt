@@ -15,9 +15,17 @@
   "alt": "Pea soup in Loviisa (foto: Wikimedia Commons)",
   "status": "EXACT-KANDIDAT"
  },
+ "bakad-potatis-tonfiskroran": {
+  "alt": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
+ },
  "bankebiff": {
   "alt": "creamy fettuccine with beef and mushroom sauce (foto: Pexels)",
   "status": "GOOD_VARIANT-KANDIDAT"
+ },
+ "bibimbap-med-notfars": {
+  "alt": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "biff-a-la-lindstrom": {
   "alt": null,
@@ -60,7 +68,7 @@
   "status": "NEEDS_REVIEW"
  },
  "blodpudding-lingon": {
-  "alt": "raw smoked sausage with grapes and bacon on plate (foto: Pexels)",
+  "alt": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt (foto: Matjakt (AI-genererad illustration))",
   "status": "EXACT-KANDIDAT"
  },
  "blomkalscurry": {
@@ -119,6 +127,10 @@
   "alt": "tomatoes and peppers on green background (foto: Pexels)",
   "status": "GOOD_VARIANT-KANDIDAT"
  },
+ "citron-och-orzo-med-lax": {
+  "alt": "Orzo med lax, spenat och rivet citronskal (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
+ },
  "citronflaskfile": {
   "alt": "food menu restaurant dinner (foto: Pexels)",
   "status": "GOOD_VARIANT-KANDIDAT"
@@ -162,6 +174,10 @@
  "fiskgratang-dill": {
   "alt": null,
   "status": "REJECTED"
+ },
+ "fiskpanna-med-koljapotatis": {
+  "alt": "Kolja och potatisskivor i ljus dillsås med ärtor (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "fiskpasta": {
   "alt": "delicious dinner with fish (foto: Pexels)",
@@ -287,6 +303,10 @@
   "alt": null,
   "status": "NEEDS_REVIEW"
  },
+ "kalkonbiffar-med-havre": {
+  "alt": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
+ },
  "kalops": {
   "alt": null,
   "status": "NEEDS_REVIEW"
@@ -348,8 +368,8 @@
   "status": "REJECTED"
  },
  "korvgryta-curry": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Strimlad falukorv i mild currysås med vitt ris (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "korvgryta-krossade-tomater": {
   "alt": null,
@@ -453,6 +473,10 @@
  },
  "kyckling-gnocchipanna": {
   "alt": "a person grating a cheese on a gnocchi (foto: Pexels)",
+  "status": "EXACT-KANDIDAT"
+ },
+ "kyckling-med-kal-och-applen": {
+  "alt": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis (foto: Matjakt (AI-genererad illustration))",
   "status": "EXACT-KANDIDAT"
  },
  "kyckling-parmesan-pasta-bulk": {
@@ -595,6 +619,10 @@
   "alt": null,
   "status": "REJECTED"
  },
+ "lins-och-rodbetsbiffar": {
+  "alt": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
+ },
  "linsbolognese": {
   "alt": null,
   "status": "NEEDS_REVIEW"
@@ -614,6 +642,10 @@
  "makaronipudding": {
   "alt": null,
   "status": "NEEDS_REVIEW"
+ },
+ "mojardara-med-linser": {
+  "alt": "Gröna linser och ris med brynt lök samt gurkyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "morotsbiffar-tzatziki": {
   "alt": null,
@@ -651,6 +683,10 @@
   "alt": null,
   "status": "NEEDS_REVIEW"
  },
+ "pasta-med-broccoli-vita-bonor": {
+  "alt": "Kort pasta med broccoli, vita bönor och rostade solrosfrön (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
+ },
  "pasta-skinksas": {
   "alt": "food photography of pasta (foto: Pexels)",
   "status": "GOOD_VARIANT-KANDIDAT"
@@ -670,6 +706,10 @@
  "pitepalt": {
   "alt": null,
   "status": "MISSING"
+ },
+ "potatis-och-bonplatar": {
+  "alt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "potatisgratang-skinka": {
   "alt": null,
@@ -710,6 +750,10 @@
  "risgrynsgrot-lordag": {
   "alt": null,
   "status": "NEEDS_REVIEW"
+ },
+ "roding-med-potatis-artor": {
+  "alt": "Stekt röding med kokt potatis, ärtor och kall dillsås (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "rostbiff-potatissallad": {
   "alt": "meal with beef on plate (foto: Pexels)",
@@ -844,8 +888,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "torsk-aggsas": {
-  "alt": "a white plate with fish and vegetables on it (foto: Pexels)",
-  "status": "GOOD_VARIANT-KANDIDAT"
+  "alt": "Pocherad torsk med äggsås, persilja och kokt potatis (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "torsk-brynt-smor-agg": {
   "alt": "a white plate with fish and vegetables on it (foto: Pexels)",
@@ -866,6 +910,10 @@
  "torskrygg-ortstekt": {
   "alt": null,
   "status": "MISSING"
+ },
+ "tortilla-med-potatis-och-paprika": {
+  "alt": "Potatisomelett i klyftor med röd paprika och bönsallad (foto: Matjakt (AI-genererad illustration))",
+  "status": "EXACT-KANDIDAT"
  },
  "ugnskorv-potatismos-appel": {
   "alt": "red sausage on white ceramic plate (foto: Pexels)",

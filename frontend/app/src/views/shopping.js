@@ -400,8 +400,9 @@ export function wireShoppingRowActions(container) {
 
 function extraRowMarkup(extra, chain) {
   const match = (state.extraMatches[chain] || {})[extra.id];
-  const line = extraLineTotal(extra, chain, match);
-  const unit = extraUnitPrice(extra, chain, match);
+  const options = { storeId: app.storeSelectionForPricing?.()[chain] };
+  const line = extraLineTotal(extra, chain, match, options);
+  const unit = extraUnitPrice(extra, chain, match, options);
   const fromOtherChain = extra.chain && extra.chain !== chain;
   const photo = (match?.imageUrl || extra.imageUrl)
     ? `<img class="shopping-item-image has-image" src="${escapeHtml(safeHttpUrl(match?.imageUrl || extra.imageUrl) || "")}" alt="" loading="lazy">`
@@ -492,8 +493,9 @@ export function kassaUnderlag({ shoppingItems, total, headerDb, activeChain }) {
   }
   // En extravara utan prismatch bidrar med noll kronor till extrasCost - och
   // gör därmed summan till ett golv på precis samma sätt som en osäker rad.
+  const extraOptions = { storeId: app.storeSelectionForPricing?.()[activeChain] };
   const extraUtanPris = state.extraItems.filter(extra =>
-    extraLineTotal(extra, activeChain, (state.extraMatches[activeChain] || {})[extra.id]) == null).length;
+    extraLineTotal(extra, activeChain, (state.extraMatches[activeChain] || {})[extra.id], extraOptions) == null).length;
   const golv = headerDb?.totalIsFloor === true
     || osäkertAntal > 0 || utanPris > 0 || extraUtanPris > 0;
   // En summa som inte är butiksverifierad hela vägen är uppskattad, aldrig
@@ -671,7 +673,10 @@ export function renderBasket() {
       const updatedDate = new Date(sourceResult.updatedAt * 1000);
       const today = new Date().toDateString() === updatedDate.toDateString();
       const when = today ? `idag ${updatedDate.toTimeString().slice(0, 5)}` : updatedDate.toLocaleDateString("sv-SE");
-      sourceNote.textContent = `Priser från ${sourceResult.chain} · uppdaterade ${when}`;
+      const source = sourceResult.pricingBasis === "VERIFIED"
+        ? (sourceResult.store?.name || sourceResult.chain) : sourceResult.chain;
+      const older = Date.now() - updatedDate.getTime() >= 26 * 3600 * 1000;
+      sourceNote.textContent = `${older ? "Äldre prisuppgifter" : "Priser"} från ${source} · uppdaterade ${when}`;
       sourceNote.hidden = false;
     } else {
       sourceNote.hidden = true;

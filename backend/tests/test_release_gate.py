@@ -13,6 +13,7 @@ saknade avdelningskrav så bakverk som LEDER med kryddnamnet godkändes
 
 import math
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -45,7 +46,8 @@ def _engine_with(products):
         db.upsert_current_price(product_id=product.id, store_id=store.id,
                                 regular_price=spec["price"], campaign_price=spec.get("campaign"),
                                 member_price=None, multibuy_price=None, unit_price=spec.get("unit_price"),
-                                currency="SEK", source_url=None, fetched_at=None)
+                                currency="SEK", source_url=None, fetched_at=None,
+                                valid_to=spec.get("valid_to"))
     engine = RecipePricingEngine(db)
     return engine, store.id, tmp, db
 
@@ -329,7 +331,7 @@ class CampaignPricedWeightGoods(unittest.TestCase):
         engine, store_id, tmp, db = _engine_with([{
             "id": "kar", "name": "Fläskkarré Benfri", "size": "ca 1,2kg",
             "quantity": None, "unit": None,
-            "price": 99.0, "campaign": 79.0, "unit_price": 79.0,
+            "price": 99.0, "campaign": 79.0, "unit_price": 79.0, "valid_to": time.time() + 3600,
             "category": "Kött & chark > Fläsk"}])
         try:
             row = engine.price_item("Fläskkarré", 1000, "g", "Willys", store_id)
@@ -337,6 +339,17 @@ class CampaignPricedWeightGoods(unittest.TestCase):
             self.assertEqual(row["packages"], 1)
             self.assertTrue(row["exactPackaging"])
             self.assertAlmostEqual(row["totalCost"], 94.80, places=2)  # 79 × 1,2
+        finally:
+            db.close(); tmp.cleanup()
+
+    def test_unknown_campaign_cannot_turn_a_kilo_price_into_a_package_price(self):
+        engine, store_id, tmp, db = _engine_with([{
+            "id": "kar", "name": "Fläskkarré Benfri", "size": "ca 1,2kg",
+            "quantity": None, "unit": None,
+            "price": 99.0, "campaign": 79.0, "unit_price": 79.0,
+            "category": "Kött & chark > Fläsk"}])
+        try:
+            self.assertIsNone(engine.price_item("Fläskkarré", 1000, "g", "Willys", store_id))
         finally:
             db.close(); tmp.cleanup()
 
@@ -361,7 +374,7 @@ class CampaignPricedWeightGoods(unittest.TestCase):
         engine, store_id, tmp, db = _engine_with([{
             "id": "kar", "name": "Fläskkarré Benfri", "size": "ca 1,2kg",
             "quantity": None, "unit": None,
-            "price": 99.0, "campaign": 79.0, "unit_price": 65.8,
+            "price": 99.0, "campaign": 79.0, "unit_price": 65.8, "valid_to": time.time() + 3600,
             "category": "Kött & chark > Fläsk"}])
         try:
             row = engine.price_item("Fläskkarré", 1000, "g", "Willys", store_id)

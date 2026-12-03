@@ -22,38 +22,24 @@ softened by anything here:
 """
 
 import logging
+from datetime import datetime, timezone
 import os
 import threading
 import time
 from collections import OrderedDict
 from pathlib import Path
 
-from .pricing import RecipePricingEngine, comparability_reasons, pantry_entry
+from .pricing import COMPARISON_LOW_COVERAGE, RecipePricingEngine, comparability_reasons, pantry_entry
 from .store import GroceryStore, NATIONAL_PRICE_SOURCES, shared_store
+from ..secret_scrub import scrub
 
 logger = logging.getLogger("matjakt.grocery.api")
 
-# Same override as api_server's DATA_DIR, for the same reason: a test run
-# must never read or write the real price database.
+# Same override as api_server's DATA_DIR. Test runs use an isolated database.
 DB_PATH = Path(os.environ.get("MATJAKT_DATA_DIR")
                or (Path(__file__).resolve().parents[2] / "data")) / "grocery.db"
 
-# THE central coverage rule. A chain must price at least this share of the
-# list before its total may be compared with another chain's, be crowned
-# cheapest, or headline a screen. Below it the two numbers are answering
-# different questions - see the module docstring.
-#
-# Raised from 60 to 85 after watching it live: at 60 a chain with 1 of 21
-# items priced was excluded (good), but chains around two thirds still slid
-# into a comparison where their total was low mostly because items were
-# missing. 85 is the point where "this basket is priced" is true enough to
-# put a kronor figure next to another shop's.
-#
-# Every consumer reads `comparable` off the response rather than re-deriving
-# this, so there is exactly one threshold in the system.
-from ..secret_scrub import scrub
-
-MIN_COVERAGE_FOR_COMPARISON = 85
+MIN_COVERAGE_FOR_COMPARISON = 100
 
 # A price this old is still shown (with its age), but a chain whose data is
 # this stale must not be crowned cheapest against a freshly imported one.
@@ -121,7 +107,7 @@ def _cache_get(key):
         return value
 
 
-def _cache_set(key, value):
+def _cache_set(key, value, *, valid_until=None):
     version = data_version()
     with _LOCK:
         # D8: kasta ut den ÄLDSTA posten, inte alla.
@@ -131,7 +117,8 @@ def _cache_set(key, value):
         # för utslagning av det minst använda.
         while len(_CACHE) >= _CACHE_MAX_ENTRIES:
             _CACHE.popitem(last=False)
-        _CACHE[key] = (value, time.time() + _CACHE_TTL_SECONDS, version)
+        expires = time.time() + _CACHE_TTL_SECONDS
+        _CACHE[key] = (value, min(expires, valid_until) if valid_until is not None else expires, version)
         _CACHE.move_to_end(key)
 
 
@@ -184,7 +171,8 @@ def campaign_deals(per_chain: int = 10) -> dict:
                     """
                     SELECT p.id AS product_id, p.gtin, p.name, p.brand,
                            p.size, p.image_url,
-                           cp.campaign_price, cp.regular_price, cp.store_id
+                           cp.campaign_price, cp.regular_price, cp.store_id, cp.valid_to,
+                           st.name AS store_name, st.external_store_id
                     FROM grocery_current_prices cp
                     JOIN grocery_products p ON p.id = cp.product_id
                     -- The PRICE row's own store decides the chain. Joining
@@ -197,10 +185,11 @@ def campaign_deals(per_chain: int = 10) -> dict:
                       AND cp.campaign_price < cp.regular_price
                       AND cp.regular_price > 0
                       AND cp.fetched_at >= ?
+                      AND cp.valid_to > ?
                     ORDER BY 1.0 - (cp.campaign_price / cp.regular_price) DESC
                     LIMIT ?
                     """,
-                    (chain, time.time() - MAX_CAMPAIGN_AGE_SECONDS, per_chain * 3),
+                    (chain, time.time() - MAX_CAMPAIGN_AGE_SECONDS, time.time(), per_chain * 3),
                 ).fetchall()
                 seen, chain_deals = set(), []
                 for row in rows:
@@ -228,9 +217,9 @@ def campaign_deals(per_chain: int = 10) -> dict:
                     chain_deals.append({
                         "chain": chain, "name": row["name"], "brand": row["brand"],
                         "productId": row["product_id"], "gtin": row["gtin"],
-                        # Kampanjens giltighetstid samlas inte in av någon
-                        # kedja idag - null, aldrig en gissad slutdag.
-                        "validUntil": None,
+                        "validUntil": datetime.fromtimestamp(row["valid_to"], timezone.utc).isoformat(),
+                        "storeName": row["store_name"],
+                        "externalStoreId": row["external_store_id"],
                         "size": row["size"], "imageUrl": row["image_url"],
                         "campaignPrice": row["campaign_price"],
                         "regularPrice": row["regular_price"],
@@ -248,7 +237,9 @@ def campaign_deals(per_chain: int = 10) -> dict:
     if cached is not None:
         return cached
     payload = build()
-    _cache_set(key, payload)
+    ends = [datetime.fromisoformat(deal["validUntil"]).timestamp()
+            for deals in payload["deals"].values() for deal in deals]
+    _cache_set(key, payload, valid_until=min(ends, default=None))
     return payload
 
 
@@ -486,10 +477,8 @@ RELEASED_CHAIN_STALE_AFTER_SECONDS = 26 * 3600
 
 # Körningsstatusar som betyder "försöket gav ingen ny data".
 #
-# "blocked" står MEDVETET inte här. En Primat-körning som slår i dygnskvoten
-# märks blocked, behåller det den hann hämta och slås ihop av publiceringen -
-# ett förväntat och hanterat utfall, inte ett fel. Larmade vi på det skulle
-# larmet komma varje natt tills katalogen är hel, och då slutar man läsa det.
+# En blockerad körning kan vara en förväntad kvotgräns. Den behåller den
+# senaste godkända prisbilden. Kedjans färskhet har en separat kontroll.
 FAILED_ATTEMPT_STATUSES = frozenset({"failed", "empty"})
 
 
@@ -593,16 +582,20 @@ def provider_status() -> list[dict]:
             found = {}
             for row in store.connection.execute(
                 f"""
-                SELECT chain, status, started_at, finished_at, products_found,
-                       prices_updated, error_message
-                FROM grocery_collector_runs
-                WHERE id IN (SELECT MAX(id) FROM grocery_collector_runs {where} GROUP BY chain)
+                SELECT run.chain, run.status, run.started_at, run.finished_at,
+                       run.products_found, run.prices_updated, run.error_message,
+                       store.external_store_id, store.name AS store_name
+                FROM grocery_collector_runs run
+                LEFT JOIN grocery_stores store ON store.id = run.store_id
+                WHERE run.id IN (SELECT MAX(id) FROM grocery_collector_runs {where} GROUP BY chain)
                 """
             ).fetchall():
                 found[row["chain"]] = {
                     "status": row["status"], "startedAt": row["started_at"],
                     "finishedAt": row["finished_at"], "productsFound": row["products_found"],
                     "pricesUpdated": row["prices_updated"],
+                    "externalStoreId": row["external_store_id"],
+                    "storeName": row["store_name"],
                     # Skrubbas ÄVEN vid utskick: rader som lagrades innan
                     # lager 1 fanns ligger kvar, och en ny kodväg som glömmer
                     # skrubba före lagring ska ändå inte kunna exponera något.
@@ -616,16 +609,8 @@ def provider_status() -> list[dict]:
         # showing only the attempt would read as "this chain is broken".
         runs = _runs("")
         successes = _runs("WHERE status = 'success'")
-        # ... och GENOMFÖRD är en tredje fråga (D5). En Primat-körning som
-        # slår i radtaket behåller allt den hann hämta, publiceras av
-        # publish.py och märks "blocked" - aldrig "success". Den kedjan hade
-        # alltså en katalog i databasen och lastSuccessfulRun = None för
-        # alltid, så bootstrapen startade om ICA och Coop vid VARJE deploy
-        # och brände kvoten en gång per deploy.
-        #
-        # Kravet på publicerade rader är poängen: en blockerad körning som
-        # inte hann publicera något har inte genomfört någonting, och den ska
-        # tas om.
+        # Äldre körningar kunde publicera delkataloger med status "blocked".
+        # Räkna deras publicerade rader även efter att sådana försök spärrats.
         completed = _runs("WHERE status IN ('success', 'blocked') AND prices_updated > 0")
     finally:
         store.close()
@@ -1055,7 +1040,9 @@ def price_week(items: list[dict], chains: list[str] | None = None,
     payload = {"results": results, "comparison": comparison,
                "unavailableChains": unavailable}
     if key:
-        _cache_set(key, payload)
+        ends = [item["campaignValidTo"] for result in results for item in result["items"]
+                if item.get("campaignValidTo") is not None]
+        _cache_set(key, payload, valid_until=min(ends, default=None))
     return payload
 
 
@@ -1069,7 +1056,7 @@ BASIS_LABELS = {
 def _comparison_basis(raw_results: list[dict], comparison: dict) -> dict:
     """Vad kröningen vilar på - så konsumenten förstår skillnaden mellan
     referenspris och verifierat lokalt pris utan att behöva läsa fältnamn."""
-    compared = [r for r in raw_results if r.get("pricingBasis")]
+    compared = [r for r in raw_results if r.get("pricingBasis") and not _basket_reasons(r)]
     if not compared:
         return {"basis": None, "basisLabel": None}
     bases = {r["pricingBasis"] for r in compared}
@@ -1207,8 +1194,12 @@ def format_chain_result(result: dict, store_row=None, comparison: dict | None = 
             # Only a real discount: campaignPrice is already only set by the
             # providers when it is genuinely below the ordinary price.
             "campaignPrice": match.get("campaignPrice"),
+            "campaignValidTo": match.get("campaignValidTo"),
             "memberPrice": match.get("memberPrice"),
             "comparisonPrice": match.get("comparisonPrice"),
+            "comparisonUnit": match.get("comparisonUnit"),
+            "priceSource": match.get("priceSource"),
+            "sourceUrl": match.get("sourceUrl"),
             "fetchedAt": match.get("fetchedAt"),
             # Prisnivån per rad: verifierat i butiken eller kedjans referens.
             "priceTier": match.get("priceTier"),
@@ -1250,12 +1241,7 @@ def format_chain_result(result: dict, store_row=None, comparison: dict | None = 
         price_label = f"{chain} referenspris"
     else:
         price_label = None
-    reasons = comparability_reasons(
-        coverage_percent=result.get("coveragePercent", 0),
-        real_price_items=result.get("realPriceItems", 0),
-        age_seconds=age,
-        min_coverage=MIN_COVERAGE_FOR_COMPARISON,
-        max_age_seconds=MAX_AGE_SECONDS_FOR_COMPARISON)
+    reasons = _basket_reasons(result)
     return {
         "store": {
             "chain": chain,
@@ -1302,59 +1288,34 @@ def format_chain_result(result: dict, store_row=None, comparison: dict | None = 
     }
 
 
+def _basket_reasons(result: dict) -> list[str]:
+    return comparability_reasons(
+        coverage_percent=result.get("coveragePercent", 0),
+        real_price_items=result.get("realPriceItems", 0),
+        age_seconds=result.get("dataAgeSeconds"),
+        min_coverage=MIN_COVERAGE_FOR_COMPARISON,
+        max_age_seconds=MAX_AGE_SECONDS_FOR_COMPARISON,
+        incomplete_basket=bool(result.get("totalIsFloor") or result.get("missingItemNames")),
+    )
+
+
 def compare_chains(results: list[dict]) -> dict:
-    """Names a cheapest chain ONLY when the comparison actually holds.
+    """Compare checkout totals for complete baskets with current prices.
 
-    Calling a chain cheapest is a factual claim about the user's money, so it
-    needs a basis that bears weight. Four things each block it on their own,
-    and each has produced a wrong claim in this app before:
-
-      1. Fewer than two chains priced - nothing to compare against.
-      2. A chain covering too little of the list (below
-         MIN_COVERAGE_FOR_COMPARISON): its total is small because items are
-         MISSING, not because the shop is cheap. This is the failure mode
-         that matters most, since it makes the worst-covered chain look best.
-      2b. Chains that priced DIFFERENT items. The threshold alone let a
-         chain at 85 % be crowned over one at 100 %: its total was lower
-         because three items were missing, and those three could cost more
-         than the "savings". Two totals compare only when they answer the
-         same question.
-      3. Every total identical - that is what happens when the numbers are
-         not really chain-specific, and crowning one of several identical
-         figures is exactly the "Coop 351 / Willys 351 / ICA 351, one marked
-         cheapest" bug.
-      4. Data too old to compare against fresh data.
-
-    When blocked, the totals are still returned - they are real - but with
-    cheapestChain None and a reason the UI can show instead of a claim."""
-    comparable = [r for r in results
-                  if r.get("coveragePercent", 0) >= MIN_COVERAGE_FOR_COMPARISON
-                  and r.get("realPriceItems", 0) > 0
-                  and (r.get("dataAgeSeconds") is None
-                       or r["dataAgeSeconds"] <= MAX_AGE_SECONDS_FOR_COMPARISON)]
-
+    When two complete baskets are unavailable, preserve the reason and any
+    missing ingredients for the client. Partial totals remain visible in
+    the per-chain results as lower bounds.
+    """
+    evaluated = [(result, _basket_reasons(result)) for result in results]
+    comparable = [r for r, reasons in evaluated if not reasons]
     if len(comparable) < 2:
+        missing = {frozenset(r.get("missingItemNames") or ()) for r, reasons in evaluated
+                   if not reasons or reasons == [COMPARISON_LOW_COVERAGE]}
+        if len(missing) > 1:
+            return {"cheapestChain": None, "savings": None, "comparedChains": len(comparable),
+                    "reason": "different_baskets", "differingItems": sorted(set().union(*missing))}
         return {"cheapestChain": None, "savings": None, "comparedChains": len(comparable),
                 "reason": "too_few_comparable_chains"}
-
-    # SAMMA VAROR, ANNARS INGEN KRÖNING.
-    #
-    # Täckningströskeln ensam räcker inte. En kedja på 85 % (17 av 20 varor)
-    # klarade filtret ovan och kunde krönas mot en kedja på 100 % - men dess
-    # total är lägre för att tre varor SAKNAS, inte för att butiken är
-    # billig. De tre kunde kosta mer än den utlovade besparingen, och då är
-    # "du sparar 50 kr" ett falskt besked om användarens pengar.
-    #
-    # Två totaler är jämförbara först när de svarar på samma fråga. Vi kräver
-    # därför att kedjorna saknar exakt samma varor - normalfallet är att de
-    # inte saknar några alls. Skiljer de sig returneras totalerna ändå (de är
-    # sanna var för sig) men utan kröning, och med vilka varor som skiljer
-    # så gränssnittet kan säga varför i stället för att bara tiga.
-    saknade = {r["chain"]: frozenset(r.get("missingItemNames") or ()) for r in comparable}
-    if len(set(saknade.values())) > 1:
-        skiljer = sorted(set().union(*saknade.values()))
-        return {"cheapestChain": None, "savings": None, "comparedChains": len(comparable),
-                "reason": "different_baskets", "differingItems": skiljer}
 
     totals = sorted(comparable, key=lambda r: r["totalCheckoutCost"])
     cheapest, priciest = totals[0], totals[-1]

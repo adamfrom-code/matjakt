@@ -10,6 +10,7 @@
 // ingenting.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { setImmediate } from "node:timers/promises";
 
 // Modulkedjan går via api/config.js som läser <meta> för API-adressen (samma
 // stub som recipe-loading.test.js använder). Dynamisk import EFTER stubben.
@@ -20,7 +21,7 @@ const { initAppState, state } = await import("../frontend/app/src/state/app-stat
 const {
   RETRY_BASE_MS, branchesLoading, clearLocationDerivedState, createRetryGate,
   initPricingSync, pricingIsPending, resetBranchesSync, resetPricingSync,
-  retryDelay, syncDatabasePricing, syncNearbyBranches,
+  retryDelay, syncDatabasePricing, syncExtraMatches, syncNearbyBranches,
 } = await import("../frontend/app/src/pricing/sync.js");
 
 // En klocka och en timerkö som testet självt styr: ingen väntan på riktiga
@@ -487,4 +488,85 @@ test("T6: nytt postnummer får hämta direkt under gamla stadens väntetid", asy
     assert.equal(calls, 2);
     assert.equal(Object.keys(state.dbChainTotals).length, 3);
   } finally { restore(); }
+});
+
+test("GPS hämtar butiker utan postnummer och ignorerar förra ortens svar", async () => {
+  initAppState({});
+  resetBranchesSync();
+  initPricingSync({ timers: fakeClock() });
+  const requests = [];
+  const restore = stubFetch(url => new Promise(resolve => requests.push({ url, resolve })));
+  try {
+    state.gpsPosition = { lat: 59.329, lon: 18.069 };
+    const stockholm = syncNearbyBranches();
+    assert.match(requests[0].url, /lat=59.329&lon=18.069/);
+    state.gpsPosition = { lat: 63.826, lon: 20.263 };
+    await syncNearbyBranches();
+    requests[0].resolve(jsonResponse({ butiker: [{ namn: "Stockholm" }] }));
+    await stockholm;
+    assert.equal(state.branches.length, 0);
+    assert.match(requests[1].url, /lat=63.826&lon=20.263/);
+    requests[1].resolve(jsonResponse({ butiker: [{ namn: "Umeå" }] }));
+    await setImmediate();
+    assert.deepEqual(state.branches.map(store => store.namn), ["Umeå"]);
+  } finally {
+    restore();
+    resetBranchesSync();
+  }
+});
+
+test("C30: extrapriser följer den valda butiken och ignorerar gamla svar", async () => {
+  startaTillstand();
+  initPricingSync({ nearbyBranches: () => state.branches });
+  state.extraItems = [{ id: "extra", name: "Kaffe" }];
+  const requests = [];
+  const restore = stubFetch((_url, options) => new Promise(resolve => {
+    requests.push({ data: JSON.parse(options.body), resolve });
+  }));
+  try {
+    state.branches = [{ kedja: "Willys", externalStoreId: "2132" }];
+    const first = syncExtraMatches("Willys");
+    state.branches = [{ kedja: "Willys", externalStoreId: "999" }];
+    const latest = syncExtraMatches("Willys");
+    assert.deepEqual(requests.map(({ data }) => data.stores), [{ Willys: "2132" }, { Willys: "999" }]);
+    requests[1].resolve(jsonResponse({ items: [{ ingredient: "Kaffe", totalCost: 45 }] }));
+    await latest;
+    requests[0].resolve(jsonResponse({ items: [{ ingredient: "Kaffe", totalCost: 20 }] }));
+    await first;
+    assert.equal(state.extraMatches.Willys.extra.unitPrice, 45);
+  } finally {
+    requests.forEach(({ resolve }) => resolve(jsonResponse({ items: [] })));
+    restore();
+  }
+});
+
+test("T11b: ett sent svar för samma GPS-ruta hör till den gamla platsen", async () => {
+  initAppState({});
+  resetBranchesSync();
+  initPricingSync({ timers: fakeClock() });
+  const requests = [];
+  const restore = stubFetch(url => new Promise(resolve => requests.push({ url, resolve })));
+  try {
+    const gavle = { lat: 60.674, lon: 17.141 };
+    state.gpsPosition = gavle;
+    const older = syncNearbyBranches();
+    state.gpsPosition = null;
+    state.postnummer = "81130";
+    clearLocationDerivedState();
+    const postcode = syncNearbyBranches();
+    state.gpsPosition = gavle;
+    clearLocationDerivedState();
+    const latest = syncNearbyBranches();
+    assert.equal(requests.length, 3, "det nya valet ska inte vänta på gamla svar");
+    requests[2].resolve(jsonResponse({ butiker: [{ namn: "Ny lista Gävle" }] }));
+    await latest;
+    requests[1].resolve(jsonResponse({ butiker: [{ namn: "Sandviken" }] }));
+    requests[0].resolve(jsonResponse({ butiker: [{ namn: "Gammal lista Gävle" }] }));
+    await Promise.all([older, postcode]);
+    assert.deepEqual(state.branches.map(({ namn }) => namn), ["Ny lista Gävle"]);
+  } finally {
+    requests.forEach(({ resolve }) => resolve(jsonResponse({ butiker: [] })));
+    restore();
+    resetBranchesSync();
+  }
 });

@@ -63,6 +63,24 @@ class GroceryStoreTest(unittest.TestCase):
         self.assertEqual(product.name, "Mellanmjölk 1,5%")
         self.assertEqual(product.brand, "Arla")
 
+    def test_barcode_matching_uses_the_partial_unique_index(self):
+        for column, barcode in (("gtin", "07310865004703"), ("ean", "7310865004703")):
+            with self.subTest(column=column):
+                known = self.store.find_or_create_product(raw(
+                    external_product_id=f"old-{column}", **{column: barcode}))
+                queries = []
+                self.store.connection.set_trace_callback(queries.append)
+                try:
+                    matched = self.store.find_or_create_product(raw(
+                        chain="Coop", external_product_id=f"new-{column}", **{column: barcode}))
+                finally:
+                    self.store.connection.set_trace_callback(None)
+                self.assertEqual(matched.id, known.id)
+                lookup = next(query for query in queries if f"WHERE {column} =" in query)
+                plan = self.store.connection.execute(f"EXPLAIN QUERY PLAN {lookup}").fetchall()
+                self.assertTrue(any(f"idx_grocery_products_{column}" in row[3] for row in plan),
+                                tuple(row[3] for row in plan))
+
     def test_same_gtin_from_different_chains_resolves_to_one_product(self):
         """The exact scenario from the spec: ICA, Willys and Coop each phrase
         the same product's name slightly differently, but share one EAN -
@@ -112,6 +130,29 @@ class GroceryStoreTest(unittest.TestCase):
         self.assertNotIn(unknown.id, (first.id, second.id))
         same = self.store.find_or_create_product(raw(external_product_id="d", gtin="07340131390124"))
         self.assertEqual(first.id, same.id)
+
+    def test_equal_titles_without_barcode_keep_distinct_store_articles(self):
+        shop = self.store.upsert_store(chain="ICA", external_store_id="1004097", name="ICA provbutik")
+        entries = [
+            raw(chain="ICA", external_product_id="article-1", name="Provvara", regular_price=19.90),
+            raw(chain="ICA", external_product_id="article-2", name="Provvara", regular_price=24.90),
+        ]
+        for item in entries:
+            product = self.store.find_or_create_product(item)
+            self.store.upsert_current_price(
+                store_id=shop.id, product_id=product.id, regular_price=item.regular_price)
+
+        self.assertEqual(self.store.price_count_for_store(shop.id), 2)
+        for item in entries:
+            product = self.store.find_or_create_product(item)
+            self.assertEqual(self.store.get_current_price(product.id, shop.id).regular_price,
+                             item.regular_price)
+
+    def test_shared_barcode_still_merges_store_articles(self):
+        barcode = "07310865004703"
+        first = self.store.find_or_create_product(raw(external_product_id="article-1", gtin=barcode))
+        second = self.store.find_or_create_product(raw(external_product_id="article-2", gtin=barcode))
+        self.assertEqual(first.id, second.id)
 
     def test_external_id_matches_before_falling_to_name(self):
         """Once a chain's own product id has been linked to a product, a

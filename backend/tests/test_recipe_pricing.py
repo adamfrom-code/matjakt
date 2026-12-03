@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from services.grocery import GroceryStore, RawProduct  # noqa: E402
 from services.grocery import api as grocery_api  # noqa: E402
 from services.grocery.pricing import (  # noqa: E402
-    MAX_CAMPAIGN_AGE_SECONDS, RecipePricingEngine, convert_amount,
+    RecipePricingEngine, convert_amount,
     effective_price, packages_needed, product_matches_ingredient,
 )
 from services.recipes import RecipeStore  # noqa: E402
@@ -121,17 +121,16 @@ class IngredientMatchingTest(unittest.TestCase):
 
 class EffectivePriceTest(unittest.TestCase):
     class P:
-        # fetched_at som standard: varje riktig prisrad bär en tidsstämpel
-        # (upsert_current_price skriver den vid varje import), och en kampanj
-        # utan slutdatum dateras mot den - se _campaign_expired.
         def __init__(self, regular=None, campaign=None, member=None, multibuy=None,
-                     fetched_at=None):
+                     fetched_at=None, valid_to=None):
             self.regular_price, self.campaign_price = regular, campaign
             self.member_price, self.multibuy_price = member, multibuy
-            self.fetched_at = time.time() if fetched_at is None else fetched_at
+            self.fetched_at = fetched_at
+            self.valid_to = valid_to
 
     def test_uses_campaign_when_cheaper(self):
-        self.assertEqual(effective_price(self.P(regular=30.0, campaign=25.0)), 25.0)
+        promo = self.P(regular=30.0, campaign=25.0, valid_to=time.time() + 3600)
+        self.assertEqual(effective_price(promo), 25.0)
 
     def test_uses_regular_when_no_campaign(self):
         self.assertEqual(effective_price(self.P(regular=30.0)), 30.0)
@@ -149,17 +148,10 @@ class EffectivePriceTest(unittest.TestCase):
         self.assertIsNone(effective_price(self.P()))
         self.assertIsNone(effective_price(None))
 
-    def test_a_campaign_nobody_has_confirmed_in_over_eight_days_is_gone(self):
-        """C5: bara Primat och partnerfeeden sätter valid_to. Axfood, City
-        Gross och ICA gör det aldrig, så en kampanj utan slutdatum försvann
-        först vid nästa LYCKADE import - och när importen dör händer det
-        aldrig. Nu åldras den i stället."""
-        fresh = self.P(regular=30.0, campaign=25.0,
-                       fetched_at=time.time() - MAX_CAMPAIGN_AGE_SECONDS + 3600)
-        stale = self.P(regular=30.0, campaign=25.0,
-                       fetched_at=time.time() - MAX_CAMPAIGN_AGE_SECONDS - 3600)
-        self.assertEqual(effective_price(fresh), 25.0)
-        self.assertEqual(effective_price(stale), 30.0, "utgången kampanj -> ordinarie")
+    def test_fetching_an_offer_does_not_confirm_its_end_date(self):
+        offer = self.P(regular=30.0, campaign=25.0, fetched_at=time.time())
+        self.assertEqual(effective_price(offer), 30.0)
+        self.assertIsNone(effective_price(self.P(campaign=25.0, fetched_at=time.time())))
 
     def test_a_campaign_that_cannot_be_dated_at_all_is_not_used(self):
         """Fail closed: utan både slutdatum och tidsstämpel går kampanjen
@@ -189,7 +181,8 @@ class PricingEngineTest(unittest.TestCase):
         product = self.db.find_or_create_product(raw(
             chain, external_id or name, name, quantity=quantity, unit=unit, size=f"{quantity}{unit}"))
         self.db.upsert_current_price(product_id=product.id, store_id=self.store.id,
-                                     regular_price=price, campaign_price=campaign)
+                                     regular_price=price, campaign_price=campaign,
+                                     valid_to=time.time() + 3600 if campaign is not None else None)
         return product
 
     def test_prices_one_ingredient_with_whole_packages(self):
@@ -226,6 +219,15 @@ class PricingEngineTest(unittest.TestCase):
         result = self.engine.price_list(
             [{"name": "Kycklingfilé", "amount": 600, "unit": "g"}], "Willys", self.store.id)
         self.assertEqual(result["matchedItems"][0]["totalCost"], 59.90)
+        self.assertEqual(result["matchedItems"][0]["comparisonPrice"], 85.57)
+        self.assertEqual(result["matchedItems"][0]["comparisonUnit"], "kg")
+
+    def test_comparison_for_liquid_uses_litres(self):
+        self._add("Mellanmjölk", 12.50, 500, "ml")
+        result = self.engine.price_list(
+            [{"name": "Mjölk", "amount": 500, "unit": "ml"}], "Willys", self.store.id)
+        self.assertEqual(result["matchedItems"][0]["comparisonPrice"], 25)
+        self.assertEqual(result["matchedItems"][0]["comparisonUnit"], "l")
 
     def test_unmatched_ingredient_is_reported_missing_and_lowers_coverage(self):
         """It must never silently vanish from the total - that would make this
