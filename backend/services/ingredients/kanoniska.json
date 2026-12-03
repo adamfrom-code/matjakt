@@ -315,6 +315,15 @@
   "omvandling": {}
  },
  {
+  "id": "dijonsenap",
+  "namn": "Dijonsenap",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "dill",
   "namn": "Dill",
   "alias": [],
@@ -461,6 +470,15 @@
   "omvandling": {}
  },
  {
+  "id": "fullkornspasta",
+  "namn": "Fullkornspasta",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "garam-masala",
   "namn": "Garam masala",
   "alias": [],
@@ -526,6 +544,15 @@
  {
   "id": "grillkorv",
   "namn": "Grillkorv",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
+  "id": "grona-linser",
+  "namn": "Gröna linser",
   "alias": [],
   "standardenhet": "g",
   "enhetsfamilj": "massa",
@@ -697,6 +724,15 @@
   "omvandling": {}
  },
  {
+  "id": "kalkonfars",
+  "namn": "Kalkonfärs",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "kalrot",
   "namn": "Kålrot",
   "alias": [],
@@ -810,6 +846,15 @@
   "alias": [],
   "standardenhet": "ml",
   "enhetsfamilj": "volym",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
+  "id": "kolja",
+  "namn": "Kolja",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
   "skafferi": false,
   "omvandling": {}
  },
@@ -1039,6 +1084,15 @@
   "omvandling": {}
  },
  {
+  "id": "matlagningsgradde",
+  "namn": "Matlagningsgrädde",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "matvete",
   "namn": "Matvete",
   "alias": [],
@@ -1086,6 +1140,15 @@
  {
   "id": "naanbrod",
   "namn": "Naanbröd",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
+  "id": "naturell-yoghurt-3",
+  "namn": "Naturell yoghurt 3 %",
   "alias": [],
   "standardenhet": "g",
   "enhetsfamilj": "massa",
@@ -1309,6 +1372,15 @@
   "omvandling": {}
  },
  {
+  "id": "risoni",
+  "namn": "Risoni",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "riven-ost",
   "namn": "Riven ost",
   "alias": [],
@@ -1327,6 +1399,15 @@
   "omvandling": {}
  },
  {
+  "id": "rod-paprika",
+  "namn": "Röd paprika",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
   "id": "roda-linser",
   "namn": "Röda linser",
   "alias": [],
@@ -1338,6 +1419,15 @@
  {
   "id": "rodbetor",
   "namn": "Rödbetor",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
+  "id": "rodingfile",
+  "namn": "Rödingfilé",
   "alias": [],
   "standardenhet": "g",
   "enhetsfamilj": "massa",
@@ -1695,6 +1785,15 @@
  {
   "id": "tonfisk",
   "namn": "Tonfisk",
+  "alias": [],
+  "standardenhet": "g",
+  "enhetsfamilj": "massa",
+  "skafferi": false,
+  "omvandling": {}
+ },
+ {
+  "id": "tonfisk-i-vatten",
+  "namn": "Tonfisk i vatten",
   "alias": [],
   "standardenhet": "g",
   "enhetsfamilj": "massa",

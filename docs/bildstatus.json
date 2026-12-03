@@ -2701,6 +2701,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/torsk-aggsas-matjakt.jpg",
    "beskrivning": "Pocherad torsk med äggsås, persilja och kokt potatis"
   },
   "delas_med": []
@@ -2992,6 +2993,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/blodpudding-lingon-matjakt.jpg",
    "beskrivning": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt"
   },
   "delas_med": []
@@ -3004,6 +3006,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/korvgryta-curry-matjakt.jpg",
    "beskrivning": "Strimlad falukorv i mild currysås med vitt ris"
   },
   "delas_med": []
@@ -3148,6 +3151,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/fiskpanna-med-koljapotatis-matjakt.jpg",
    "beskrivning": "Kolja och potatisskivor i ljus dillsås med ärtor"
   },
   "delas_med": []
@@ -3160,6 +3164,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/roding-med-potatis-artor-matjakt.jpg",
    "beskrivning": "Stekt röding med kokt potatis, ärtor och kall dillsås"
   },
   "delas_med": []
@@ -3172,6 +3177,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/lins-och-rodbetsbiffar-matjakt.jpg",
    "beskrivning": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt"
   },
   "delas_med": []
@@ -3184,6 +3190,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/pasta-med-broccoli-vita-bonor-matjakt.jpg",
    "beskrivning": "Kort pasta med broccoli, vita bönor och rostade solrosfrön"
   },
   "delas_med": []
@@ -3196,6 +3203,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kyckling-med-kal-och-applen-matjakt.jpg",
    "beskrivning": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis"
   },
   "delas_med": []
@@ -3208,6 +3216,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/citron-och-orzo-med-lax-matjakt.jpg",
    "beskrivning": "Orzo med lax, spenat och rivet citronskal"
   },
   "delas_med": []
@@ -3220,6 +3229,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/potatis-och-bonplatar-matjakt.jpg",
    "beskrivning": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås"
   },
   "delas_med": []
@@ -3232,6 +3242,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/bibimbap-med-notfars-matjakt.jpg",
    "beskrivning": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål"
   },
   "delas_med": []
@@ -3244,6 +3255,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/tortilla-med-potatis-och-paprika-matjakt.jpg",
    "beskrivning": "Potatisomelett i klyftor med röd paprika och bönsallad"
   },
   "delas_med": []
@@ -3256,6 +3268,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/mojardara-med-linser-matjakt.jpg",
    "beskrivning": "Gröna linser och ris med brynt lök samt gurkyoghurt"
   },
   "delas_med": []
@@ -3268,6 +3281,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kalkonbiffar-med-havre-matjakt.jpg",
    "beskrivning": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt"
   },
   "delas_med": []
@@ -3280,6 +3294,7 @@
   "bevis": {
    "kalla": "Matjakt (AI-genererad illustration)",
    "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/bakad-potatis-tonfiskroran-matjakt.jpg",
    "beskrivning": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka"
   },
   "delas_med": []

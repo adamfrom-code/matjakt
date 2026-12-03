@@ -178,7 +178,9 @@ def klassificera(recept, wiki) -> list[dict]:
             continue
         if (r.get("imageSource") == "Matjakt (AI-genererad illustration)"
                 and img == f"assets/recipes/{rid}-matjakt.jpg"
-                and r.get("imageTitle") and not delare):
+                and r.get("imageTitle") and not delare
+                and (ROOT / "frontend" / "app" / img).is_file()):
+            bevis["lokal_fil"] = img
             bevis["beskrivning"] = r["imageTitle"]
             rader.append({"id": rid, "namn": name, "status": "EXACT-KANDIDAT",
                           "skal": "Matjakts bild granskad mot receptet",

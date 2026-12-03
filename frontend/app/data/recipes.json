@@ -652,7 +652,7 @@
    },
    {
     "amount": 300.0,
-    "canonicalId": null,
+    "canonicalId": "tonfisk-i-vatten",
     "name": "Tonfisk i vatten",
     "normalizedId": "tonfisk-i-vatten",
     "note": null,
@@ -672,7 +672,7 @@
    },
    {
     "amount": 300.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -5157,7 +5157,7 @@
    },
    {
     "amount": 320.0,
-    "canonicalId": null,
+    "canonicalId": "risoni",
     "name": "Risoni",
     "normalizedId": "risoni",
     "note": null,
@@ -7033,7 +7033,7 @@
   "ingredients": [
    {
     "amount": 600.0,
-    "canonicalId": null,
+    "canonicalId": "kolja",
     "name": "Kolja",
     "normalizedId": "kolja",
     "note": null,
@@ -7063,7 +7063,7 @@
    },
    {
     "amount": 250.0,
-    "canonicalId": null,
+    "canonicalId": "matlagningsgradde",
     "name": "Matlagningsgrädde",
     "normalizedId": "matlagningsgradde",
     "note": null,
@@ -7073,7 +7073,7 @@
    },
    {
     "amount": 15.0,
-    "canonicalId": null,
+    "canonicalId": "dijonsenap",
     "name": "Dijonsenap",
     "normalizedId": "dijonsenap",
     "note": null,
@@ -12233,7 +12233,7 @@
   "ingredients": [
    {
     "amount": 500.0,
-    "canonicalId": null,
+    "canonicalId": "kalkonfars",
     "name": "Kalkonfärs",
     "normalizedId": "kalkonfars",
     "note": null,
@@ -12263,7 +12263,7 @@
    },
    {
     "amount": 300.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -14880,7 +14880,7 @@
    },
    {
     "amount": 250.0,
-    "canonicalId": null,
+    "canonicalId": "matlagningsgradde",
     "name": "Matlagningsgrädde",
     "normalizedId": "matlagningsgradde",
     "note": null,
@@ -25583,9 +25583,9 @@
   "ingredients": [
    {
     "amount": 180.0,
-    "canonicalId": null,
-    "name": "Linser",
-    "normalizedId": "linser",
+    "canonicalId": "grona-linser",
+    "name": "Gröna linser",
+    "normalizedId": "grona-linser",
     "note": null,
     "optional": false,
     "pantryStaple": false,
@@ -25643,7 +25643,7 @@
    },
    {
     "amount": 250.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -26621,7 +26621,7 @@
   "ingredients": [
    {
     "amount": 220.0,
-    "canonicalId": null,
+    "canonicalId": "grona-linser",
     "name": "Gröna linser",
     "normalizedId": "grona-linser",
     "note": null,
@@ -26661,7 +26661,7 @@
    },
    {
     "amount": 350.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -28264,7 +28264,7 @@
   "ingredients": [
    {
     "amount": 350.0,
-    "canonicalId": null,
+    "canonicalId": "fullkornspasta",
     "name": "Fullkornspasta",
     "normalizedId": "fullkornspasta",
     "note": null,
@@ -29227,7 +29227,7 @@
    },
    {
     "amount": 300.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -30899,7 +30899,7 @@
   "ingredients": [
    {
     "amount": 600.0,
-    "canonicalId": null,
+    "canonicalId": "rodingfile",
     "name": "Rödingfilé",
     "normalizedId": "rodingfile",
     "note": null,
@@ -30929,7 +30929,7 @@
    },
    {
     "amount": 250.0,
-    "canonicalId": null,
+    "canonicalId": "naturell-yoghurt-3",
     "name": "Naturell yoghurt 3 %",
     "normalizedId": "naturell-yoghurt-3",
     "note": null,
@@ -37349,7 +37349,7 @@
    },
    {
     "amount": 200.0,
-    "canonicalId": null,
+    "canonicalId": "rod-paprika",
     "name": "Röd paprika",
     "normalizedId": "rod-paprika",
     "note": null,
