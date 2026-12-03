@@ -11,7 +11,7 @@ if test_mode_active():
     from tests.e2e.test_consumer_journey import HAVE_PLAYWRIGHT, _Server, _skip_reason
 
     if HAVE_PLAYWRIGHT:
-        from playwright.sync_api import expect, sync_playwright
+        from playwright.sync_api import Error, expect, sync_playwright
 
 
 CITIES = {
@@ -42,7 +42,10 @@ class NearbyLocation(unittest.TestCase):
             store.close()
         cls.playwright = sync_playwright().start()
         cls.addClassCleanup(cls.playwright.stop)
-        cls.browser = cls.playwright.chromium.launch(headless=True)
+        try:
+            cls.browser = cls.playwright.chromium.launch(headless=True)
+        except Error as error:
+            raise unittest.SkipTest(f"Chromium kunde inte startas: {str(error)[:120]}") from error
         cls.addClassCleanup(cls.browser.close)
 
     def visit(self, *, mobile=False, city=None, unavailable=False):
