@@ -10,6 +10,7 @@
 // ingenting.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { setImmediate } from "node:timers/promises";
 
 // Modulkedjan går via api/config.js som läser <meta> för API-adressen (samma
 // stub som recipe-loading.test.js använder). Dynamisk import EFTER stubben.
@@ -438,7 +439,7 @@ test("GPS hämtar butiker utan postnummer och ignorerar förra ortens svar", asy
     assert.equal(state.branches.length, 0);
     assert.match(requests[1].url, /lat=63.826&lon=20.263/);
     requests[1].resolve(jsonResponse({ butiker: [{ namn: "Umeå" }] }));
-    await new Promise(resolve => setImmediate(resolve));
+    await setImmediate();
     assert.deepEqual(state.branches.map(store => store.namn), ["Umeå"]);
   } finally {
     restore();
