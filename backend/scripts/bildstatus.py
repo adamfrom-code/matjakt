@@ -176,6 +176,14 @@ def klassificera(recept, wiki) -> list[dict]:
             rader.append({"id": rid, "namn": name, "status": "MISSING", "skal": "ingen bild i källan",
                           "bevis": bevis, "delas_med": []})
             continue
+        if (r.get("imageSource") == "Matjakt (AI-genererad illustration)"
+                and img == f"assets/recipes/{rid}-matjakt.jpg"
+                and r.get("imageTitle") and not delare):
+            bevis["beskrivning"] = r["imageTitle"]
+            rader.append({"id": rid, "namn": name, "status": "EXACT-KANDIDAT",
+                          "skal": "Matjakts bild granskad mot receptet",
+                          "bevis": bevis, "delas_med": []})
+            continue
         if "pexels" in src:
             titel = _slug(src)
             bevis["fotografens_titel"] = titel

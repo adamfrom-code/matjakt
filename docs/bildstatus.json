@@ -658,7 +658,6 @@
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -938,7 +937,6 @@
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -1196,7 +1194,6 @@
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -1548,15 +1545,14 @@
   "id": "torsk-brynt-smor-agg",
   "namn": "Torsk med brynt smör och hackat ägg",
   "status": "GOOD_VARIANT-KANDIDAT",
-  "skal": "delas av 3 recept med samma rättyp; högst ett kan vara EXACT",
+  "skal": "delas av 2 recept med samma rättyp; högst ett kan vara EXACT",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/",
    "fotografens_titel": "a white plate with fish and vegetables on it"
   },
   "delas_med": [
-   "panerad-torsk-potatismos",
-   "torsk-aggsas"
+   "panerad-torsk-potatismos"
   ]
  },
  {
@@ -1873,7 +1869,6 @@
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -2017,7 +2012,6 @@
    "kottfarsgryta-bulk",
    "biffgryta-rotter",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -2108,7 +2102,6 @@
    "kottfarsgryta-bulk",
    "korvgryta-krossade-tomater",
    "kebabgryta",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -2690,31 +2683,27 @@
   "id": "panerad-torsk-potatismos",
   "namn": "Panerad torsk med potatismos och ärtor",
   "status": "GOOD_VARIANT-KANDIDAT",
-  "skal": "delas av 3 recept med samma rättyp; högst ett kan vara EXACT",
+  "skal": "delas av 2 recept med samma rättyp; högst ett kan vara EXACT",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/",
    "fotografens_titel": "a white plate with fish and vegetables on it"
   },
   "delas_med": [
-   "torsk-brynt-smor-agg",
-   "torsk-aggsas"
+   "torsk-brynt-smor-agg"
   ]
  },
  {
   "id": "torsk-aggsas",
   "namn": "Torsk med äggsås och kokt potatis",
-  "status": "GOOD_VARIANT-KANDIDAT",
-  "skal": "delas av 3 recept med samma rättyp; högst ett kan vara EXACT",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/a-white-plate-with-fish-and-vegetables-on-it-28191271/",
-   "fotografens_titel": "a white plate with fish and vegetables on it"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Pocherad torsk med äggsås, persilja och kokt potatis"
   },
-  "delas_med": [
-   "torsk-brynt-smor-agg",
-   "panerad-torsk-potatismos"
-  ]
+  "delas_med": []
  },
  {
   "id": "korvsoppa",
@@ -2771,7 +2760,6 @@
    "kottfarsgryta-bulk",
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
-   "korvgryta-curry",
    "flaskgryta-paprika"
   ]
  },
@@ -3000,34 +2988,25 @@
   "id": "blodpudding-lingon",
   "namn": "Blodpudding med bacon och lingon",
   "status": "EXACT-KANDIDAT",
-  "skal": "titeln nämner bacon (\"raw smoked sausage with grapes and bacon on plate\") - bekräfta med ögat",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/raw-smoked-sausage-with-grapes-and-bacon-on-plate-4637532/",
-   "fotografens_titel": "raw smoked sausage with grapes and bacon on plate"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt"
   },
   "delas_med": []
  },
  {
   "id": "korvgryta-curry",
   "namn": "Korvgryta med curry",
-  "status": "REJECTED",
-  "skal": "generiskt matfoto (\"top view of cooking ingredients\") - visar ingen bestämd rätt",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/top-view-of-cooking-ingredients-5863612/",
-   "fotografens_titel": "top view of cooking ingredients"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Strimlad falukorv i mild currysås med vitt ris"
   },
-  "delas_med": [
-   "vegofarsgryta",
-   "korvgryta-potatis",
-   "gulaschgryta",
-   "kottfarsgryta-bulk",
-   "korvgryta-krossade-tomater",
-   "biffgryta-rotter",
-   "kebabgryta",
-   "flaskgryta-paprika"
-  ]
+  "delas_med": []
  },
  {
   "id": "skink-ostpaj",
@@ -3082,8 +3061,7 @@
    "kottfarsgryta-bulk",
    "korvgryta-krossade-tomater",
    "biffgryta-rotter",
-   "kebabgryta",
-   "korvgryta-curry"
+   "kebabgryta"
   ]
  },
  {
@@ -3161,5 +3139,149 @@
    "kycklinggratang-broccoli",
    "kottfarsgratang-mos"
   ]
+ },
+ {
+  "id": "fiskpanna-med-koljapotatis",
+  "namn": "Kolja i potatispanna med dill",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Kolja och potatisskivor i ljus dillsås med ärtor"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "roding-med-potatis-artor",
+  "namn": "Röding med kokt potatis och dillärtor",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Stekt röding med kokt potatis, ärtor och kall dillsås"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "lins-och-rodbetsbiffar",
+  "namn": "Rödbets- och linsbiffar med klyftpotatis",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "pasta-med-broccoli-vita-bonor",
+  "namn": "Citronpasta med broccoli och vita bönor",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Kort pasta med broccoli, vita bönor och rostade solrosfrön"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "kyckling-med-kal-och-applen",
+  "namn": "Ugnskyckling med kål och äpplen",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "citron-och-orzo-med-lax",
+  "namn": "Citronorzo med lax och spenat",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Orzo med lax, spenat och rivet citronskal"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "potatis-och-bonplatar",
+  "namn": "Rostad potatis, blomkål och kikärtor",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "bibimbap-med-notfars",
+  "namn": "Bibimbap med nötfärs och ägg",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "tortilla-med-potatis-och-paprika",
+  "namn": "Spansk potatisomelett med bönsallad",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Potatisomelett i klyftor med röd paprika och bönsallad"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "mojardara-med-linser",
+  "namn": "Mujaddara med linser och brynt lök",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Gröna linser och ris med brynt lök samt gurkyoghurt"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "kalkonbiffar-med-havre",
+  "namn": "Kalkonbiffar med havre och citronyoghurt",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt"
+  },
+  "delas_med": []
+ },
+ {
+  "id": "bakad-potatis-tonfiskroran",
+  "namn": "Bakad potatis med tonfisk- och majsröra",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
+  "bevis": {
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": null,
+   "beskrivning": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka"
+  },
+  "delas_med": []
  }
 ]

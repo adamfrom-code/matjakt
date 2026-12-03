@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "fiskpanna-med-koljapotatis",
+    "name": "Kolja i potatispanna med dill",
+    "description": "Kolja och tunt skivad potatis får sjuda i mild senapssås med ärtor och dill.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 25,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 418,
+      "protein": 37,
+      "carbs": 40,
+      "fat": 10,
+      "fiber": 7
+    },
+    "ingredients": [
+      {
+        "name": "Kolja",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Potatis",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "name": "Frysta ärtor",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Matlagningsgrädde",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Dijonsenap",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Dill",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Skär potatisen i tunna skivor och sjud dem nästan mjuka i lättsaltat vatten i 8–10 minuter. Häll av vattnet.",
+      "Koka upp grädde och senap i en vid panna. Vänd ner potatis och ärtor.",
+      "Skär koljan i stora bitar och lägg dem i såsen. Sjud under lock i 5–7 minuter tills fisken delar sig i skivor.",
+      "Hacka dillen och strö över. Smaka av med salt och peppar."
+    ],
+    "allergens": [
+      "fisk",
+      "laktos",
+      "senap"
+    ],
+    "dietFlags": [
+      "blandkost",
+      "pescetariskt"
+    ],
+    "image": "assets/recipes/fiskpanna-med-koljapotatis-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Kolja och potatisskivor i ljus dillsås med ärtor",
+    "imageTitle": "Kolja och potatisskivor i ljus dillsås med ärtor",
+    "imageStatus": "ok",
+    "labels": [
+      "fisk",
+      "husmanskost",
+      "vardagsmat"
+    ]
+  },
+  {
+    "id": "roding-med-potatis-artor",
+    "name": "Röding med kokt potatis och dillärtor",
+    "description": "Stekt röding med krispigt skinn, kokt potatis och en kall citrondillsås.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 10,
+    "cookTime": 25,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 522,
+      "protein": 39,
+      "carbs": 44,
+      "fat": 19,
+      "fiber": 7
+    },
+    "ingredients": [
+      {
+        "name": "Rödingfilé",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Potatis",
+        "amount": 850,
+        "unit": "g"
+      },
+      {
+        "name": "Frysta ärtor",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Dill",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Koka potatisen mjuk i lättsaltat vatten. Lägg i ärtorna den sista minuten och häll av.",
+      "Blanda yoghurt med hackad dill och citronsaft. Smaka av med salt och peppar.",
+      "Torka fisken, salta och stek i rapsolja med skinnsidan nedåt i 4–5 minuter. Vänd och stek klart på andra sidan.",
+      "Servera med ärtorna, potatisen och dillsåsen."
+    ],
+    "allergens": [
+      "fisk",
+      "laktos"
+    ],
+    "dietFlags": [
+      "blandkost",
+      "pescetariskt"
+    ],
+    "image": "assets/recipes/roding-med-potatis-artor-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Stekt röding med kokt potatis, ärtor och kall dillsås",
+    "imageTitle": "Stekt röding med kokt potatis, ärtor och kall dillsås",
+    "imageStatus": "ok",
+    "labels": [
+      "fisk",
+      "husmanskost",
+      "vardagsmat"
+    ]
+  },
+  {
+    "id": "lins-och-rodbetsbiffar",
+    "name": "Rödbets- och linsbiffar med klyftpotatis",
+    "description": "Rivna rödbetor ger linsbiffarna färg. Servera med klyftpotatis, vitkål och yoghurt.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 20,
+    "cookTime": 30,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 527,
+      "protein": 23,
+      "carbs": 77,
+      "fat": 11,
+      "fiber": 13
+    },
+    "ingredients": [
+      {
+        "name": "Linser",
+        "amount": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Rödbetor",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Ägg",
+        "amount": 2,
+        "unit": "st"
+      },
+      {
+        "name": "Havregryn",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Potatis",
+        "amount": 700,
+        "unit": "g"
+      },
+      {
+        "name": "Vitkål",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Sätt ugnen på 225 °C. Skär potatisen i klyftor, blanda med hälften av oljan och salta. Rosta i 25–30 minuter.",
+      "Koka linserna enligt paketet och låt dem rinna av ordentligt. Riv rödbetorna grovt och krama bort överskottsvätskan.",
+      "Mosa linserna lätt med rödbetor, ägg, havregryn, salt och peppar. Låt svälla i fem minuter. Forma åtta biffar och stek dem i resten av oljan, omkring fyra minuter per sida.",
+      "Strimla kålen tunt och blanda med citronsaft och salt. Servera allt med yoghurt."
+    ],
+    "allergens": [
+      "gluten",
+      "ägg",
+      "laktos"
+    ],
+    "dietFlags": [
+      "vegetariskt"
+    ],
+    "image": "assets/recipes/lins-och-rodbetsbiffar-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt",
+    "imageTitle": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt",
+    "imageStatus": "ok",
+    "labels": [
+      "vegetariskt",
+      "vardagsmat",
+      "familj"
+    ]
+  },
+  {
+    "id": "pasta-med-broccoli-vita-bonor",
+    "name": "Citronpasta med broccoli och vita bönor",
+    "description": "Fullkornspasta med grönt, milda bönor och rostade solrosfrön.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 10,
+    "cookTime": 20,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 602,
+      "protein": 25,
+      "carbs": 81,
+      "fat": 15,
+      "fiber": 21
+    },
+    "ingredients": [
+      {
+        "name": "Fullkornspasta",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Broccoli",
+        "amount": 450,
+        "unit": "g"
+      },
+      {
+        "name": "Vita bönor",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Solrosfrön",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olivolja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Koka pastan i saltat vatten. Skär broccolin i små buketter och koka med pastan de sista tre minuterna.",
+      "Rosta solrosfröna i en torr panna. Skölj bönorna och låt dem rinna av.",
+      "Spara lite pastavatten. Vänd ner bönorna, oljan och citronsaften i pastan och späd med pastavatten tills den är saftig. Salta och peppra.",
+      "Strö över rivet citronskal och rostade solrosfrön vid servering."
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "dietFlags": [
+      "veganskt",
+      "vegetariskt"
+    ],
+    "image": "assets/recipes/pasta-med-broccoli-vita-bonor-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Kort pasta med broccoli, vita bönor och rostade solrosfrön",
+    "imageTitle": "Kort pasta med broccoli, vita bönor och rostade solrosfrön",
+    "imageStatus": "ok",
+    "labels": [
+      "veganskt",
+      "pasta",
+      "snabbt-enkelt"
+    ]
+  },
+  {
+    "id": "kyckling-med-kal-och-applen",
+    "name": "Ugnskyckling med kål och äpplen",
+    "description": "Kyckling, äpplen och vitkål rostas tillsammans. Kokt potatis fångar upp skyn.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 452,
+      "protein": 40,
+      "carbs": 51,
+      "fat": 7,
+      "fiber": 9
+    },
+    "ingredients": [
+      {
+        "name": "Kycklingfilé",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Vitkål",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Äpple",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Potatis",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "name": "Gul lök",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Sätt ugnen på 225 °C. Skiva kålen och klyfta lök och urkärnat äpple.",
+      "Blanda kål och lök med olja, salt och peppar i en ugnsform. Rosta tio minuter. Sätt på potatisen i lättsaltat vatten.",
+      "Dela kycklingen i grova bitar. Tillsätt kyckling och äpple i formen och rosta 15–20 minuter tills kycklingen är genomstekt, minst 72 °C i mitten.",
+      "Pressa citron över formen, rör ner skyn bland tillbehören och servera med potatisen."
+    ],
+    "allergens": [],
+    "dietFlags": [
+      "blandkost"
+    ],
+    "image": "assets/recipes/kyckling-med-kal-och-applen-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis",
+    "imageTitle": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis",
+    "imageStatus": "ok",
+    "labels": [
+      "kyckling",
+      "vardagsmat",
+      "familj"
+    ]
+  },
+  {
+    "id": "citron-och-orzo-med-lax",
+    "name": "Citronorzo med lax och spenat",
+    "description": "Risformad pasta med spenat och bitar av lax. Allt blandas i samma panna.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 10,
+    "cookTime": 20,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 631,
+      "protein": 36,
+      "carbs": 62,
+      "fat": 25,
+      "fiber": 5
+    },
+    "ingredients": [
+      {
+        "name": "Laxfilé",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Risoni",
+        "amount": 320,
+        "unit": "g"
+      },
+      {
+        "name": "Spenat",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Gul lök",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Olivolja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Skär laxen i bitar och stek dem i hälften av oljan tills de är precis genomstekta. Lägg åt sidan.",
+      "Finhacka löken och fräs den i resten av oljan. Vänd ner risonin och tillsätt 7 dl vatten och lite salt.",
+      "Sjud och rör om ofta tills pastan är mjuk, cirka tio minuter. Späd med lite vatten om det behövs.",
+      "Rör ner spenaten tills den sjunker ihop. Vänd i laxen och smaka av med citron, salt och peppar."
+    ],
+    "allergens": [
+      "fisk",
+      "gluten"
+    ],
+    "dietFlags": [
+      "blandkost",
+      "pescetariskt"
+    ],
+    "image": "assets/recipes/citron-och-orzo-med-lax-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Orzo med lax, spenat och rivet citronskal",
+    "imageTitle": "Orzo med lax, spenat och rivet citronskal",
+    "imageStatus": "ok",
+    "labels": [
+      "fisk",
+      "pasta",
+      "snabbt-enkelt"
+    ]
+  },
+  {
+    "id": "potatis-och-bonplatar",
+    "name": "Rostad potatis, blomkål och kikärtor",
+    "description": "Kryddiga kikärtor och rostade grönsaker på en plåt, med kall citronsås.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 35,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 454,
+      "protein": 18,
+      "carbs": 64,
+      "fat": 10,
+      "fiber": 15
+    },
+    "ingredients": [
+      {
+        "name": "Potatis",
+        "amount": 850,
+        "unit": "g"
+      },
+      {
+        "name": "Blomkål",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "name": "Kikärtor",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Paprikapulver",
+        "amount": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Sätt ugnen på 225 °C. Skär potatisen i klyftor och dela blomkålen i buketter.",
+      "Blanda potatis och blomkål med hälften av oljan och lite salt. Rosta på en plåt i cirka tjugo minuter.",
+      "Skölj, låt rinna av och torka kikärtorna. Blanda med resten av oljan, paprikapulver och lite salt. Lägg på plåten och rosta i ytterligare 12–15 minuter.",
+      "Rör ihop yoghurt och citronsaft, salta och peppra. Servera såsen till det rostade."
+    ],
+    "allergens": [
+      "laktos"
+    ],
+    "dietFlags": [
+      "vegetariskt"
+    ],
+    "image": "assets/recipes/potatis-och-bonplatar-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås",
+    "imageTitle": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås",
+    "imageStatus": "ok",
+    "labels": [
+      "vegetariskt",
+      "vardagsmat",
+      "familj"
+    ]
+  },
+  {
+    "id": "bibimbap-med-notfars",
+    "name": "Bibimbap med nötfärs och ägg",
+    "description": "Koreanskinspirerad risbowl med färs, stekt ägg och tre krispiga grönsaker.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 20,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 624,
+      "protein": 36,
+      "carbs": 67,
+      "fat": 23,
+      "fiber": 4
+    },
+    "ingredients": [
+      {
+        "name": "Nötfärs",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Ris",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Ägg",
+        "amount": 4,
+        "unit": "st"
+      },
+      {
+        "name": "Morötter",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Vitkål",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Spenat",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Chilisås",
+        "amount": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Soja",
+        "amount": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Koka riset. Strimla morot och kål tunt.",
+      "Bryn färsen i lite olja tills den är genomstekt. Smaka av med soja och peppar. Lägg åt sidan.",
+      "Stek morot och kål snabbt var för sig. Vänd spenaten i pannan tills den mjuknar. Stek äggen.",
+      "Fördela riset i fyra skålar. Lägg på grönsaker, färs och ett ägg per skål. Servera med chilisås."
+    ],
+    "allergens": [
+      "ägg",
+      "soja",
+      "gluten"
+    ],
+    "dietFlags": [
+      "blandkost"
+    ],
+    "image": "assets/recipes/bibimbap-med-notfars-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål",
+    "imageTitle": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål",
+    "imageStatus": "ok",
+    "labels": [
+      "kott",
+      "ris",
+      "vardagsmat"
+    ]
+  },
+  {
+    "id": "tortilla-med-potatis-och-paprika",
+    "name": "Spansk potatisomelett med bönsallad",
+    "description": "En tjock omelett med potatisskivor och röd paprika, serverad med vita bönor och gurka.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 450,
+      "protein": 23,
+      "carbs": 46,
+      "fat": 17,
+      "fiber": 10
+    },
+    "ingredients": [
+      {
+        "name": "Potatis",
+        "amount": 700,
+        "unit": "g"
+      },
+      {
+        "name": "Röd paprika",
+        "amount": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Ägg",
+        "amount": 8,
+        "unit": "st"
+      },
+      {
+        "name": "Gul lök",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Vita bönor",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Gurka",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olivolja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Skiva potatisen tunt och förkoka i lättsaltat vatten i fem minuter. Låt rinna av.",
+      "Tärna paprika och hacka lök. Fräs i en ugnstålig panna med olja. Vänd ner potatisen.",
+      "Vispa ihop äggen med salt och peppar och slå dem över potatisen. Låt omeletten sätta sig på låg värme i fem minuter. Grädda sedan i 200 °C tills mitten stelnat, cirka 10–15 minuter.",
+      "Skölj bönorna och blanda med tärnad gurka och citron. Servera salladen med omeletten i klyftor."
+    ],
+    "allergens": [
+      "ägg"
+    ],
+    "dietFlags": [
+      "vegetariskt"
+    ],
+    "image": "assets/recipes/tortilla-med-potatis-och-paprika-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Potatisomelett i klyftor med röd paprika och bönsallad",
+    "imageTitle": "Potatisomelett i klyftor med röd paprika och bönsallad",
+    "imageStatus": "ok",
+    "labels": [
+      "vegetariskt",
+      "vardagsmat",
+      "familj"
+    ]
+  },
+  {
+    "id": "mojardara-med-linser",
+    "name": "Mujaddara med linser och brynt lök",
+    "description": "Mellanösterns vardagsrätt med ris, gröna linser, brynt lök och kall gurkyoghurt.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 10,
+    "cookTime": 35,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 541,
+      "protein": 23,
+      "carbs": 88,
+      "fat": 8,
+      "fiber": 8
+    },
+    "ingredients": [
+      {
+        "name": "Gröna linser",
+        "amount": 220,
+        "unit": "g"
+      },
+      {
+        "name": "Ris",
+        "amount": 240,
+        "unit": "g"
+      },
+      {
+        "name": "Gul lök",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "name": "Gurka",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Spiskummin",
+        "pantryStaple": true
+      },
+      {
+        "name": "Olivolja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Skölj linserna och koka dem tills de är mjuka men hela, cirka 20–25 minuter. Häll av. Koka riset separat.",
+      "Skär löken i tunna skivor. Stek långsamt i oljan, omkring 25 minuter, tills löken är gyllenbrun och söt. Rör då och då.",
+      "Blanda ris och linser med hälften av löken. Krydda med spiskummin, salt och peppar.",
+      "Tärna gurkan och blanda med yoghurt och citron. Servera till riset och toppa med resten av löken."
+    ],
+    "allergens": [
+      "laktos"
+    ],
+    "dietFlags": [
+      "vegetariskt"
+    ],
+    "image": "assets/recipes/mojardara-med-linser-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Gröna linser och ris med brynt lök samt gurkyoghurt",
+    "imageTitle": "Gröna linser och ris med brynt lök samt gurkyoghurt",
+    "imageStatus": "ok",
+    "labels": [
+      "vegetariskt",
+      "ris",
+      "vardagsmat"
+    ]
+  },
+  {
+    "id": "kalkonbiffar-med-havre",
+    "name": "Kalkonbiffar med havre och citronyoghurt",
+    "description": "Milda kalkonbiffar, ugnsrostad potatis och gröna ärtor.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 15,
+    "cookTime": 30,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 488,
+      "protein": 42,
+      "carbs": 50,
+      "fat": 11,
+      "fiber": 8
+    },
+    "ingredients": [
+      {
+        "name": "Kalkonfärs",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "name": "Havregryn",
+        "amount": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Ägg",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Potatis",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "name": "Frysta ärtor",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Olja",
+        "pantryStaple": true
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Sätt ugnen på 225 °C. Klyfta potatisen, blanda med hälften av oljan och salta. Rosta ungefär 25 minuter.",
+      "Blanda havregryn och ägg med två matskedar av yoghurten. Låt stå fem minuter. Rör i kalkonfärs, salt och peppar, och forma åtta biffar.",
+      "Stek biffarna i resten av oljan på medelvärme tills de är genomstekta, minst 74 °C i mitten. Koka ärtorna enligt paketet.",
+      "Blanda resten av yoghurten med citronsaft, salt och peppar. Servera såsen till biffarna, potatisen och ärtorna."
+    ],
+    "allergens": [
+      "gluten",
+      "ägg",
+      "laktos"
+    ],
+    "dietFlags": [
+      "blandkost"
+    ],
+    "image": "assets/recipes/kalkonbiffar-med-havre-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt",
+    "imageTitle": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt",
+    "imageStatus": "ok",
+    "labels": [
+      "kott",
+      "vardagsmat",
+      "familj"
+    ]
+  },
+  {
+    "id": "bakad-potatis-tonfiskroran",
+    "name": "Bakad potatis med tonfisk- och majsröra",
+    "description": "Hel bakpotatis med en kall röra på tonfisk, majs, yoghurt och gräslök.",
+    "servings": 4,
+    "mealType": "middag",
+    "prepTime": 10,
+    "cookTime": 55,
+    "difficulty": "lätt",
+    "nutrition": {
+      "kcal": 401,
+      "protein": 27,
+      "carbs": 60,
+      "fat": 4,
+      "fiber": 7
+    },
+    "ingredients": [
+      {
+        "name": "Potatis",
+        "amount": 1200,
+        "unit": "g"
+      },
+      {
+        "name": "Tonfisk i vatten",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Majs",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Naturell yoghurt 3 %",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Gräslök",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Gurka",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Citron",
+        "amount": 1,
+        "unit": "st"
+      },
+      {
+        "name": "Salt",
+        "pantryStaple": true
+      },
+      {
+        "name": "Svartpeppar",
+        "pantryStaple": true
+      }
+    ],
+    "instructions": [
+      "Sätt ugnen på 220 °C. Skrubba fyra stora potatisar och stick hål i skalen. Baka 45–55 minuter tills potatisen är mjuk i mitten.",
+      "Låt tonfisk och majs rinna av. Hacka gräslöken och blanda med tonfisk, majs, yoghurt och citronsaft. Smaka av med salt och peppar.",
+      "Skär ett kryss i varje potatis och tryck försiktigt upp den. Fyll med den kalla röran och servera med skivad gurka."
+    ],
+    "allergens": [
+      "fisk",
+      "laktos"
+    ],
+    "dietFlags": [
+      "blandkost",
+      "pescetariskt"
+    ],
+    "image": "assets/recipes/bakad-potatis-tonfiskroran-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka",
+    "imageTitle": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka",
+    "imageStatus": "ok",
+    "labels": [
+      "fisk",
+      "vardagsmat",
+      "familj"
+    ]
+  }
+]

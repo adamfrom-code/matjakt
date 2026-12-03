@@ -1,6 +1,6 @@
 # Bildkällor
 
-Receptbilderna kommer från Wikimedia Commons och är fritt licensierade. Ingen bild är AI-genererad.
+Bilderna i tabellen är fritt licensierade bilder från Wikimedia Commons. JPEG-filer med suffixet `-matjakt.jpg` är AI-genererade illustrationer beställda för Matjakt och granskade mot den enskilda rätten. Receptets bildpost innehåller dess motivbeskrivning.
 
 | Fil | Upphovsperson | Licens | Källa |
 | --- | --- | --- | --- |

@@ -158,19 +158,26 @@ class ProvenanceInTheBankTest(unittest.TestCase):
                          "recept med bild men utan image_license: "
                          + ", ".join(rid for rid, _ in missing))
 
+    def _production_image(self, row):
+        return (row["image_credit"] == "Matjakt"
+                and row["image_source"] == "Matjakt (AI-genererad illustration)"
+                and row["image_license"] == "Matjakt-producerad bild"
+                and row["image"] == f"assets/recipes/{row['id']}-matjakt.jpg")
+
     def test_a_licence_is_useless_without_a_source_to_check_it_against(self):
-        """CC BY och CC BY-SA kräver namngivning. Står bara licensen kvar är
-        raden ett påstående ingen kan kontrollera."""
+        """Externa bilder har källänk. Egna bilder identifieras i paketet."""
         thin = [row["id"] for row
                 in self._rows("WHERE image IS NOT NULL AND TRIM(image) <> ''")
-                if not (row["image_source_url"] or "").strip()
-                or not (row["image_credit"] or "").strip()]
+                if not self._production_image(row)
+                and (not (row["image_source_url"] or "").strip()
+                     or not (row["image_credit"] or "").strip())]
         self.assertEqual(thin, [])
 
     def test_a_stated_licence_is_one_we_may_actually_ship(self):
         refused = [(row["id"], row["image_license"]) for row
                    in self._rows("WHERE image IS NOT NULL AND TRIM(image) <> ''")
-                   if not COMMERCIAL_LICENCES.match(row["image_license"] or "")]
+                   if not self._production_image(row)
+                   and not COMMERCIAL_LICENCES.match(row["image_license"] or "")]
         self.assertEqual(refused, [])
 
     def test_a_row_without_an_image_is_marked_so_the_gap_can_be_found(self):

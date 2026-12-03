@@ -2,18 +2,18 @@
   {
     "id": "blodpudding-lingon",
     "name": "Blodpudding med bacon och lingon",
-    "description": "Stekt blodpudding med knaprigt bacon, lingonsylt och riven morot. Sveriges billigaste mättande middag.",
+    "description": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 5,
     "cookTime": 15,
     "difficulty": "lätt",
     "nutrition": {
-      "kcal": 520,
-      "protein": 18,
-      "carbs": 48,
-      "fat": 28,
-      "fiber": 4
+      "kcal": 625,
+      "protein": 29,
+      "carbs": 50,
+      "fat": 33,
+      "fiber": 6
     },
     "ingredients": [
       {
@@ -28,13 +28,13 @@
       },
       {
         "name": "Lingonsylt",
-        "amount": 150,
+        "amount": 120,
         "unit": "g"
       },
       {
         "name": "Morötter",
-        "amount": 3,
-        "unit": "st"
+        "amount": 300,
+        "unit": "g"
       },
       {
         "name": "Smör",
@@ -42,23 +42,22 @@
       }
     ],
     "instructions": [
-      "Skiva blodpuddingen och stek den knaprig i smör, några minuter per sida.",
-      "Stek baconet knaprigt.",
-      "Riv morötterna grovt.",
-      "Servera blodpuddingen med bacon, riven morot och lingonsylt."
+      "Skiva blodpuddingen och stek den i lite smör i några minuter per sida.",
+      "Stek baconet knaprigt och dela i bitar.",
+      "Riv morötterna grovt och servera med blodpudding, bacon och lingonsylt."
     ],
     "allergens": [
-      "gluten"
+      "gluten",
+      "laktos"
     ],
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/4637532/pexels-photo-4637532.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/raw-smoked-sausage-with-grapes-and-bacon-on-plate-4637532/",
-    "imageCredit": "Milan",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Blodpudding med bacon och lingon upplagd på tallrik",
+    "image": "assets/recipes/blodpudding-lingon-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
@@ -66,23 +65,24 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt"
   },
   {
     "id": "korvgryta-curry",
     "name": "Korvgryta med curry",
-    "description": "Snabb gryta på falukorv i mild currysås med ris - vardagsklassikern som räddat oräkneliga tisdagar.",
+    "description": "Strimlad falukorv i mild currysås med ris.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
     "cookTime": 20,
     "difficulty": "lätt",
     "nutrition": {
-      "kcal": 590,
-      "protein": 18,
-      "carbs": 56,
-      "fat": 33,
-      "fiber": 3
+      "kcal": 727,
+      "protein": 24,
+      "carbs": 70,
+      "fat": 39,
+      "fiber": 2
     },
     "ingredients": [
       {
@@ -92,31 +92,31 @@
       },
       {
         "name": "Ris",
-        "amount": 340,
+        "amount": 280,
         "unit": "g"
       },
       {
         "name": "Gul lök",
-        "amount": 1,
-        "unit": "st"
+        "amount": 150,
+        "unit": "g"
       },
       {
         "name": "Curry",
-        "amount": 1,
-        "unit": "msk"
+        "amount": 6,
+        "unit": "g"
       },
       {
-        "name": "Vispgrädde",
-        "amount": 2.5,
-        "unit": "dl"
+        "name": "Matlagningsgrädde",
+        "amount": 250,
+        "unit": "g"
       },
       {
         "name": "Tomatpuré",
-        "amount": 1,
-        "unit": "msk"
+        "amount": 15,
+        "unit": "g"
       },
       {
-        "name": "Smör",
+        "name": "Olja",
         "pantryStaple": true
       },
       {
@@ -130,23 +130,21 @@
     ],
     "instructions": [
       "Koka riset enligt paketet.",
-      "Strimla falukorven och hacka löken. Stek dem i smör tills korven fått färg.",
-      "Rör i curry och tomatpuré och låt fräsa en minut.",
-      "Häll på grädden och sjud grytan 5-10 minuter. Smaka av och servera med riset."
+      "Strimla falukorven och hacka löken. Fräs dem i olja tills korven fått färg.",
+      "Rör ner curry och tomatpuré och låt fräsa en minut.",
+      "Häll på matlagningsgrädden och sjud i 5–10 minuter. Smaka av och servera med riset."
     ],
     "allergens": [
       "laktos"
     ],
     "dietFlags": [
-      "blandkost",
-      "glutenfritt"
+      "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/5863612/pexels-photo-5863612.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/top-view-of-cooking-ingredients-5863612/",
-    "imageCredit": "Rachel Claire",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Korvgryta med curry upplagd på tallrik",
+    "image": "assets/recipes/korvgryta-curry-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Strimlad falukorv i mild currysås med vitt ris",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
@@ -154,7 +152,8 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Strimlad falukorv i mild currysås med vitt ris"
   },
   {
     "id": "skink-ostpaj",
