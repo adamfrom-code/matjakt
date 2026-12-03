@@ -156,6 +156,7 @@ export function initAppState({ storage = null, authToken = null, recipeBank = []
     butik: saved.butik || "auto",
     postnummer: saved.postnummer || "",
     position: null,
+    gpsPosition: null,
     sokning: "",
     kategori: "alla",
     maxTid: saved.maxTid || 0,

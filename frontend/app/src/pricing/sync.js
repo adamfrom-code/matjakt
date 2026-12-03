@@ -212,18 +212,27 @@ export function resetBranchesSync() {
   branchesRetry.reset();
 }
 
-export async function syncNearbyBranches() {
+function nearbyStoresQuery() {
+  const pos = state.gpsPosition;
+  if (pos) {
+    return new URLSearchParams({ lat: pos.lat.toFixed(3), lon: pos.lon.toFixed(3) }).toString();
+  }
   const zip = state.postnummer;
-  if (!/^\d{5}$/.test(zip) || branchesSync.key === zip) return;
+  return /^\d{5}$/.test(zip) ? new URLSearchParams({ zip }).toString() : null;
+}
+
+export async function syncNearbyBranches() {
+  const query = nearbyStoresQuery();
+  if (!query || branchesSync.key === query) return;
   // A fetch already in flight used to make this return outright, so a
   // postcode typed while the previous one was loading was dropped and never
   // retried - the old town's stores simply stayed on screen. Remember the
   // pending postcode instead and pick it up when the current fetch settles.
-  if (branchesSync.loading) { branchesSync.pending = zip; return; }
+  if (branchesSync.loading) { branchesSync.pending = query; return; }
   // Efter ett nätfel väntar vi ut backoffen. Utan den grinden hade det nya
   // försöket nedan blivit ett anrop per render i stället för ett per period.
   if (!branchesRetry.ready()) return;
-  branchesSync = { key: zip, loading: true, pending: null };
+  branchesSync = { key: query, loading: true, pending: null };
   // Här stod clearLocationDerivedState(), som också tömde butikslistan. Nu
   // rensas bara prisbilden: listan byts först när den nya faktiskt anlänt, och
   // under tiden säger butiksraden "(hämtar riktiga butiker nära dig...)" - det
@@ -236,10 +245,10 @@ export async function syncNearbyBranches() {
     // how a chain we just started carrying stays invisible). The server's own
     // cache still absorbs the cost - this only stops the CLIENT from holding
     // a stale copy.
-    const response = await fetch(storesApiUrl(zip), { cache: "no-cache", signal: AbortSignal.timeout(20000) });
+    const response = await fetch(storesApiUrl(query), { cache: "no-cache", signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (state.postnummer !== zip) return;
+    if (nearbyStoresQuery() !== query) return;
     // NU har den nya listan anlänt. Först här byts den gamla ut.
     state.branches = (data.butiker || []).map(store => ({ kedja: store.kedja, namn: store.namn, ort: store.ort || "", lat: store.lat, lon: store.lon, avstandKm: store.avstandKm, prisfaktor: 1, primatKey: store.primatKey || "",
       // Nationella butiksmodellen: butikens eget id + hur kedjan prissätter
@@ -260,13 +269,13 @@ export async function syncNearbyBranches() {
     // nästa försök inte hoppas över som "redan hämtat", och grinden håller
     // takten: 8 s, 16 s, ... max 2 min, EN väntande timer.
     branchesSync.key = null;
-    branchesRetry.failed();
+    if (nearbyStoresQuery() === query) branchesRetry.failed();
   }
   finally {
     branchesSync.loading = false;
     const pending = branchesSync.pending;
-    if (pending && pending !== state.postnummer) branchesSync.pending = null;
-    if (pending) { branchesSync.pending = null; syncNearbyBranches(); }
+    branchesSync.pending = null;
+    if (pending) syncNearbyBranches();
   }
 }
 

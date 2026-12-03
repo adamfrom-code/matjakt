@@ -420,3 +420,28 @@ test("T3: en ersatt hämtning nollar inte den nya hämtningens pending-flagga", 
     assert.equal(Object.keys(state.dbChainTotals).length, 3);
   } finally { restore(); grindar.forEach(slapp => slapp()); }
 });
+
+test("GPS hämtar butiker utan postnummer och ignorerar förra ortens svar", async () => {
+  initAppState({});
+  resetBranchesSync();
+  initPricingSync({ timers: fakeClock() });
+  const requests = [];
+  const restore = stubFetch(url => new Promise(resolve => requests.push({ url, resolve })));
+  try {
+    state.gpsPosition = { lat: 59.329, lon: 18.069 };
+    const stockholm = syncNearbyBranches();
+    assert.match(requests[0].url, /lat=59.329&lon=18.069/);
+    state.gpsPosition = { lat: 63.826, lon: 20.263 };
+    await syncNearbyBranches();
+    requests[0].resolve(jsonResponse({ butiker: [{ namn: "Stockholm" }] }));
+    await stockholm;
+    assert.equal(state.branches.length, 0);
+    assert.match(requests[1].url, /lat=63.826&lon=20.263/);
+    requests[1].resolve(jsonResponse({ butiker: [{ namn: "Umeå" }] }));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(state.branches.map(store => store.namn), ["Umeå"]);
+  } finally {
+    restore();
+    resetBranchesSync();
+  }
+});
