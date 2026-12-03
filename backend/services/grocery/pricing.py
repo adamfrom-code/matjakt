@@ -1628,7 +1628,8 @@ COMPARISON_NO_REAL_PRICES = "no_real_prices"
 
 
 def comparability_reasons(*, coverage_percent, real_price_items, age_seconds,
-                          min_coverage: float, max_age_seconds: float) -> list[str]:
+                          min_coverage: float, max_age_seconds: float,
+                          incomplete_basket: bool = False) -> list[str]:
     """Vad som hindrar den här kedjans total från att jämföras - tom lista
     betyder jämförbar. Flera skäl kan gälla samtidigt och redovisas då alla:
     en kedja kan vara både gammal och tunt täckt, och att bara nämna det ena
@@ -1636,7 +1637,7 @@ def comparability_reasons(*, coverage_percent, real_price_items, age_seconds,
     reasons = []
     if not real_price_items:
         reasons.append(COMPARISON_NO_REAL_PRICES)
-    elif (coverage_percent or 0) < min_coverage:
+    elif incomplete_basket or (coverage_percent or 0) < min_coverage:
         reasons.append(COMPARISON_LOW_COVERAGE)
     if age_seconds is not None and age_seconds > max_age_seconds:
         reasons.append(COMPARISON_TOO_OLD)
