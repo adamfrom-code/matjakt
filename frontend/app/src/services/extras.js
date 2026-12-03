@@ -1,10 +1,7 @@
 // Extra items on the shopping list: campaign finds and manually added goods.
 //
-// THE PRICE RULE, in code where tests can hold it down: an extra's price at
-// a chain comes from (1) a real product match AT THAT CHAIN, or (2) the
-// item's own stored campaign price ONLY when the item came from that very
-// chain. A Willys campaign price never travels to Hemköp, and a manual line
-// with no match has NO price - a plain row, never an invented figure.
+// En extravara får pris från databasen eller ett aktuellt erbjudande
+// i den valda butiken. Varan ligger kvar i listan om dess pris saknas.
 
 export function newExtraItem(fields) {
   return {
@@ -29,32 +26,33 @@ export function newExtraItem(fields) {
 /** Whether a stored campaign is still worth trusting. An expired offer's
  *  price is yesterday's truth - the item stays, its price does not. */
 export function campaignStillValid(extra, now = Date.now()) {
-  if (!extra.validUntil) return true; // ingen sluttid insamlad = lita på insamlingen
+  if (!extra.validUntil) return false;
   const until = new Date(extra.validUntil).getTime();
-  return Number.isFinite(until) ? until >= now : true;
+  return Number.isFinite(until) && until > now;
 }
 
 /** The price of ONE unit of this extra at `chain`, or null.
  *  `match` is the chain's own product match for the item (from the pricing
  *  API), shaped { unitPrice } - real data or absent. */
-export function extraUnitPrice(extra, chain, match, now = Date.now()) {
+export function extraUnitPrice(extra, chain, match, { now = Date.now(), storeId } = {}) {
   if (match && match.unitPrice != null) return match.unitPrice;
-  if (extra.chain === chain && extra.campaignPrice != null && campaignStillValid(extra, now)) {
+  if (extra.chain === chain && storeId && extra.storeId === storeId
+      && extra.campaignPrice > 0 && campaignStillValid(extra, now)) {
     return extra.campaignPrice;
   }
   return null;
 }
 
-export function extraLineTotal(extra, chain, match, now = Date.now()) {
-  const unit = extraUnitPrice(extra, chain, match, now);
+export function extraLineTotal(extra, chain, match, options) {
+  const unit = extraUnitPrice(extra, chain, match, options);
   return unit == null ? null : Math.round(unit * extra.qty * 100) / 100;
 }
 
 /** Sum of every PRICED extra at this chain. Unpriced lines contribute
  *  nothing - they are visible rows, not hidden costs. */
-export function extrasTotal(extras, chain, matches = {}, now = Date.now()) {
+export function extrasTotal(extras, chain, matches = {}, options) {
   return Math.round(extras.reduce((sum, extra) => {
-    const line = extraLineTotal(extra, chain, matches[extra.id], now);
+    const line = extraLineTotal(extra, chain, matches[extra.id], options);
     return sum + (line || 0);
   }, 0) * 100) / 100;
 }

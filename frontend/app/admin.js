@@ -436,7 +436,7 @@ function renderChains(providers, scheduler) {
       <td data-label="GTIN">${provider.gtinPercent}%</td>
       <td data-label="Bild">${provider.imagePercent}%</td>
       <td data-label="Kategori">${provider.categoryPercent}%</td>
-      <td data-label="Senaste lyckade">${success ? when(success.finishedAt) : "—"}</td>
+      <td data-label="Senaste lyckade">${success ? `${when(success.finishedAt)} · ${esc(success.pricesUpdated)} priser` : "—"}</td>
       <td data-label="Senaste försök">${last ? `${esc(last.status)} · ${when(last.finishedAt || last.startedAt)}` : "—"}</td>
       <td data-label="Nästa nattkörning">${nightly ? esc(nightly.time) : `<span style="color:var(--muted)">ingen</span>`}</td>
       <td data-label="Åtgärd">${action}</td>

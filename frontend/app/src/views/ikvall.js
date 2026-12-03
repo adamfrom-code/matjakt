@@ -177,7 +177,7 @@ export function fyndradMarkup(fynd, { receptNamn = () => "", money = String } = 
     ? `Byt in ${namn} — ${money(bäst.savesOnWeek)} billigare den här veckan`
     : kopplade.length
       ? `${namn} är billigare den här veckan`
-      : `${bäst.name} hos ${bäst.chain} — ${money(bäst.campaignPrice)} i stället för ${money(bäst.regularPrice)}`;
+      : `${bäst.name} hos ${bäst.storeName || bäst.chain} — ${money(bäst.campaignPrice)} i stället för ${money(bäst.regularPrice)}`;
 
   return `<div class="ikvall-rubrikrad">`
       + `<span class="ikvall-kap">Veckans fynd</span><span class="ikvall-linje"></span>`
