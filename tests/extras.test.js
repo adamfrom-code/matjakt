@@ -6,13 +6,20 @@ import { campaignStillValid, extraLineTotal, extraUnitPrice, extrasTotal,
 // =============================================================================
 // Regeln som aldrig får brytas: kampanjpriset följer sin kedja.
 // =============================================================================
+const storeId = "2132";
+const validUntil = "2099-12-31T23:59:59Z";
 const willysDeal = () => newExtraItem({
   name: "Kaffe Gevalia 450 g", source: "campaign", chain: "Willys",
-  campaignPrice: 39.9, regularPrice: 54.9, qty: 1,
+  campaignPrice: 39.9, regularPrice: 54.9, qty: 1, storeId, validUntil,
 });
 
-test("kampanjpriset gäller hos sin egen kedja", () => {
-  assert.equal(extraUnitPrice(willysDeal(), "Willys", undefined), 39.9);
+test("kampanjpriset gäller endast i samma butik med känt slutdatum", () => {
+  assert.equal(extraUnitPrice(willysDeal(), "Willys", undefined, { storeId }), 39.9);
+  assert.equal(extraUnitPrice(willysDeal(), "Willys", undefined, { storeId: "999" }), null);
+  assert.equal(extraUnitPrice(willysDeal(), "Willys", undefined), null);
+  for (const validUntil of [null, "ogiltigt datum"]) {
+    assert.equal(extraUnitPrice({ ...willysDeal(), validUntil }, "Willys", undefined, { storeId }), null);
+  }
 });
 
 test("kampanjpriset följer ALDRIG med till fel kedja", () => {
@@ -45,22 +52,22 @@ test("utgången kampanj prissätter inte längre raden", () => {
 
 test("antal 1 -> 2 dubblar radens totalsumma", () => {
   const deal = willysDeal();
-  assert.equal(extraLineTotal(deal, "Willys", undefined), 39.9);
+  assert.equal(extraLineTotal(deal, "Willys", undefined, { storeId }), 39.9);
   const doubled = setQty([deal], deal.id, 2)[0];
-  assert.equal(extraLineTotal(doubled, "Willys", undefined), 79.8);
+  assert.equal(extraLineTotal(doubled, "Willys", undefined, { storeId }), 79.8);
 });
 
 test("borttagning ändrar totalsumman", () => {
   const a = willysDeal();
-  const b = newExtraItem({ name: "Mjölk", source: "campaign", chain: "Willys", campaignPrice: 14.9 });
-  assert.equal(extrasTotal([a, b], "Willys"), 54.8);
-  assert.equal(extrasTotal(removeExtra([a, b], b.id), "Willys"), 39.9);
+  const b = newExtraItem({ name: "Mjölk", source: "campaign", chain: "Willys", campaignPrice: 14.9, storeId, validUntil });
+  assert.equal(extrasTotal([a, b], "Willys", {}, { storeId }), 54.8);
+  assert.equal(extrasTotal(removeExtra([a, b], b.id), "Willys", {}, { storeId }), 39.9);
 });
 
 test("oprissatta rader bidrar med noll, inte med gissningar", () => {
   const priced = willysDeal();
   const manual = newExtraItem({ name: "Tandkräm" });
-  assert.equal(extrasTotal([priced, manual], "Willys"), 39.9);
+  assert.equal(extrasTotal([priced, manual], "Willys", {}, { storeId }), 39.9);
 });
 
 test("antal går inte under 1", () => {

@@ -85,10 +85,10 @@ function monogram(namn, etikett) {
  *                två namn i samma rektangel är inte en design, det är ett
  *                misstag. Kapitälerna, linjen och monogrammet står kvar.
  */
-export function reservkortMarkup(recipe, { namn = true, klass = "" } = {}) {
+export function reservkortMarkup(recipe, { namn = true, klass = "", typ = kindFor(recipe) } = {}) {
   const rätt = String(recipe?.namn || "").trim();
   const extra = klass ? ` ${escapeHtml(klass)}` : "";
-  const etikett = RECIPE_FALLBACK_LABEL[kindFor(recipe)] || RECIPE_FALLBACK_LABEL.standard;
+  const etikett = RECIPE_FALLBACK_LABEL[typ] || RECIPE_FALLBACK_LABEL.standard;
   // Kapitälerna skrivs som vanlig text och versaliseras med text-transform:
   // versaler i HTML får skärmläsaren att stava dem bokstav för bokstav.
   const kapitäl = `<span class="reservkort-kap" aria-hidden="true">${escapeHtml(etikett)}</span>`;
@@ -121,5 +121,17 @@ export function receptbildMarkup(recipe, { namn = true, full = false, klass = ""
   // som visar något annat än rubriken ska en skärmläsare inte lova.
   const alt = String(recipe?.bildAlt || recipe?.namn || "");
   return `<img class="recipe-photo${extra}" src="${escapeHtml(url)}" `
-    + `alt="${escapeHtml(alt)}"${lat ? ' loading="lazy"' : ""} decoding="async">`;
+    + `alt="${escapeHtml(alt)}" data-recipe-name="${escapeHtml(recipe?.namn || "")}" `
+    + `data-recipe-kind="${kindFor(recipe)}"${namn ? "" : " data-recipe-hero"}`
+    + `${lat ? ' loading="lazy"' : ""} decoding="async">`;
+}
+
+export function ersattTrasigReceptbild(img) {
+  const klass = [...img.classList].filter(klass => klass !== "recipe-photo").join(" ");
+  img.outerHTML = reservkortMarkup({ namn: img.dataset.recipeName || "" }, {
+    klass,
+    namn: !img.hasAttribute("data-recipe-hero"),
+    typ: img.dataset.recipeKind,
+  });
+
 }

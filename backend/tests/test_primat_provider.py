@@ -90,6 +90,31 @@ class NormalizeProduct(unittest.TestCase):
         self.assertIsNone(raw.regular_price)
         self.assertEqual(raw.campaign_price, 32.9)
 
+    def test_two_for_79_does_not_make_one_package_cost_39_50(self):
+        from services.grocery.pricing import effective_price
+
+        row = _price_row(price=55.0, offer_price=39.5, offer_label="2 för 79 kr",
+                         multi_price=39.5, multi_count=2)
+        product = self.provider.normalize_product((row, None, "SE0128"))
+        self.assertEqual(effective_price(product), 55.0)
+        self.assertEqual(product.multibuy_price, 39.5)
+        self.assertIsNone(product.campaign_price)
+
+    def test_conditional_offer_without_public_price_is_not_a_shelf_price(self):
+        row = _price_row(price=None, offer_price=39.5, offer_label="2 för 79 kr")
+        self.assertIsNone(self.provider.normalize_product((row, None, "SE0128")))
+
+    def test_member_offer_from_product_detail_is_not_public(self):
+        from services.grocery.pricing import effective_price
+
+        detail = _detail(prices={"regular": 55.0, "effective": 39.5,
+                                 "member_multiprice": {"price": 39.5, "quantity": 2},
+                                 "offer": {"price": 39.5}})
+        row = self.provider._detail_to_price_row(detail)
+        product = self.provider.normalize_product((row, detail, "SE0128"))
+        self.assertEqual(effective_price(product), 55.0)
+        self.assertIsNone(product.campaign_price)
+
     def test_missing_detail_gives_no_package_never_a_guess(self):
         raw = self.provider.normalize_product((_price_row(), None, "SE0128"))
         self.assertIsNone(raw.size)

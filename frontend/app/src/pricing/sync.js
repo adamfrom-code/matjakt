@@ -175,7 +175,7 @@ export function clearLocationDerivedState() {
   clearPricesForNewBranches();
   // Ett nytt postnummer är en ny avsikt: den gamla väntetiden efter ett nätfel
   // ska inte hindra hämtningen för den stad användaren just skrev in.
-  branchesRetry.reset();
+  resetBranchesSync();
 }
 
 // Prisbilden, men INTE butikslistan.
@@ -202,24 +202,34 @@ function clearPricesForNewBranches() {
 let branchesSync = { key: null, loading: false, pending: null };
 const branchesRetry = createRetryGate(() => syncNearbyBranches(), clock);
 export const branchesLoading = () => branchesSync.loading;
-// Bara för tester: glöm vilket postnummer som senast hämtades.
+// Glöm den tidigare platsen och dess eventuella pågående hämtning.
 export function resetBranchesSync() {
   branchesSync = { key: null, loading: false, pending: null };
   branchesRetry.reset();
 }
 
-export async function syncNearbyBranches() {
+function nearbyStoresQuery() {
+  const pos = state.gpsPosition;
+  if (pos) {
+    return new URLSearchParams({ lat: pos.lat.toFixed(3), lon: pos.lon.toFixed(3) }).toString();
+  }
   const zip = state.postnummer;
-  if (!/^\d{5}$/.test(zip) || branchesSync.key === zip) return;
+  return /^\d{5}$/.test(zip) ? new URLSearchParams({ zip }).toString() : null;
+}
+
+export async function syncNearbyBranches() {
+  const query = nearbyStoresQuery();
+  if (!query || branchesSync.key === query) return;
   // A fetch already in flight used to make this return outright, so a
   // postcode typed while the previous one was loading was dropped and never
   // retried - the old town's stores simply stayed on screen. Remember the
   // pending postcode instead and pick it up when the current fetch settles.
-  if (branchesSync.loading) { branchesSync.pending = zip; return; }
+  if (branchesSync.loading) { branchesSync.pending = query; return; }
   // Efter ett nätfel väntar vi ut backoffen. Utan den grinden hade det nya
   // försöket nedan blivit ett anrop per render i stället för ett per period.
   if (!branchesRetry.ready()) return;
-  branchesSync = { key: zip, loading: true, pending: null };
+  const request = { key: query, loading: true, pending: null };
+  branchesSync = request;
   // Här stod clearLocationDerivedState(), som också tömde butikslistan. Nu
   // rensas bara prisbilden: listan byts först när den nya faktiskt anlänt, och
   // under tiden säger butiksraden "(hämtar riktiga butiker nära dig...)" - det
@@ -232,10 +242,10 @@ export async function syncNearbyBranches() {
     // how a chain we just started carrying stays invisible). The server's own
     // cache still absorbs the cost - this only stops the CLIENT from holding
     // a stale copy.
-    const response = await fetch(storesApiUrl(zip), { cache: "no-cache", signal: AbortSignal.timeout(20000) });
+    const response = await fetch(storesApiUrl(query), { cache: "no-cache", signal: AbortSignal.timeout(20000) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (state.postnummer !== zip) return;
+    if (branchesSync !== request || nearbyStoresQuery() !== query) return;
     // NU har den nya listan anlänt. Först här byts den gamla ut.
     state.branches = (data.butiker || []).map(store => ({ kedja: store.kedja, namn: store.namn, ort: store.ort || "", lat: store.lat, lon: store.lon, avstandKm: store.avstandKm, prisfaktor: 1, primatKey: store.primatKey || "",
       // Nationella butiksmodellen: butikens eget id + hur kedjan prissätter
@@ -255,14 +265,18 @@ export async function syncNearbyBranches() {
     // tills hon råkar redigera postnummerfältet igen (E13). Nyckeln nollas så
     // nästa försök inte hoppas över som "redan hämtat", och grinden håller
     // takten: 8 s, 16 s, ... max 2 min, EN väntande timer.
-    branchesSync.key = null;
-    branchesRetry.failed();
+    if (branchesSync === request) {
+      request.key = null;
+      if (nearbyStoresQuery() === query) branchesRetry.failed();
+    }
   }
   finally {
-    branchesSync.loading = false;
-    const pending = branchesSync.pending;
-    if (pending && pending !== state.postnummer) branchesSync.pending = null;
-    if (pending) { branchesSync.pending = null; syncNearbyBranches(); }
+    if (branchesSync === request) {
+      request.loading = false;
+      const pending = request.pending;
+      request.pending = null;
+      if (pending) syncNearbyBranches();
+    }
   }
 }
 
@@ -415,23 +429,27 @@ export async function syncDatabasePricing(shoppingItems) {
 // or nothing. state.extraMatches[chain][id] = { unitPrice, productName,
 // imageUrl } - fetched from the same pricing API as everything else.
 let extraMatchSync = {};
-export function resetExtraMatchSync() { extraMatchSync = {}; }
+export function resetExtraMatchSync() { extraMatchSync = {}; state.extraMatches = {}; }
 
 export async function syncExtraMatches(chain) {
   const extras = state.extraItems;
   if (!extras.length || !chain || chain === "alla") return;
-  const key = `${chain}|${extras.map(e => e.id + ":" + e.name).sort().join(",")}`;
-  if (extraMatchSync[chain] === key) return;
-  extraMatchSync[chain] = key;
+  const stores = storeSelectionForPricing();
+  const key = `${stores[chain] || ""}|${extras.map(e => e.id + ":" + e.name).sort().join(",")}`;
+  if (extraMatchSync[chain]?.key === key) return;
+  const request = { key };
+  extraMatchSync[chain] = request;
+  delete state.extraMatches[chain];
   try {
     const response = await fetch(pricingListApiUrl(), {
       method: "POST",
       headers: pricingHeaders(),
-      body: JSON.stringify({ chain, items: extras.map(e => ({ name: e.name, amount: 1, unit: "st" })) }),
+      body: JSON.stringify({ chain, stores, items: extras.map(e => ({ name: e.name, amount: 1, unit: "st" })) }),
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    if (extraMatchSync[chain] !== request) return;
     const byName = {};
     (data.items || []).forEach(item => {
       if (item.priceStatus !== "missing" && item.totalCost != null) byName[item.ingredient] = item;
@@ -446,7 +464,7 @@ export async function syncExtraMatches(chain) {
     });
     runtime.onPricesChanged();
   } catch {
-    extraMatchSync[chain] = null; // försök igen nästa render
+    if (extraMatchSync[chain] === request) delete extraMatchSync[chain];
   }
 }
 

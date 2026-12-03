@@ -13,6 +13,7 @@ import { aggregateShopping, chainListTotal, chainRowAmount, initShoppingView, pr
 import { watchOtherTabs } from "./src/state/tab-sync.js";
 import { aggregateIngredients, budgetRemaining, calculateShoppingTotal, clampBudget, portionFactor } from "./src/services/calculations.js";
 import { branchLiveKey, branchesLoading, clearLocationDerivedState, createRetryGate, initPricingSync, livePricesLoading, pricingHeaders, pricingIsPending, resetExtraMatchSync, resetPricingSync, syncBranchComparison, syncDatabasePricing, syncExtraMatches, syncLivePrices, syncNearbyBranches, storeSelectionForPricing, weekPricingBody } from "./src/pricing/sync.js";
+import { createStoreLocation, storeGeolocation } from "./src/services/store-location.js";
 import { createDebouncedSearch, mergeRecipeResults } from "./src/services/recipe-search.js";
 import { filterByNutritionGoals, hasActiveNutritionGoals } from "./src/services/nutrition.js";
 import { PANTRY_LOCATIONS, expiryStatus, matchLocalRecipesToPantry, pantryAmounts } from "./src/services/pantry.js";
@@ -34,10 +35,11 @@ import { kopplaSvepBort, kopplaTangentbordsBorttag } from "./src/utils/swipe-rem
 import { TAG_LABELS, hasTag, loadRecipe, loadRecipes, searchRecipes } from "./src/data/recipes.js";
 import { PACKAGE_INFO, PRODUCT_CATALOG, RECIPE_DETAILS, RECIPE_QUANTITIES } from "./src/data/legacy-catalog.js";
 import { dinnerCandidates } from "./src/data/meal-type.js";
-import { initRecipesView, mapApiRecipe, openRecipeTab, recipeFallbackMarkup, recipePhoto, renderRecipePage, renderRecipes } from "./src/views/recipes.js";
+import { initRecipesView, mapApiRecipe, openRecipeTab, recipePhoto, renderRecipePage, renderRecipes } from "./src/views/recipes.js";
 // L2: veckans dagar, dagraderna och summeringen bor i vymodulen. DAYS och
 // DAYS_LONG följde med dit - "vilka dagar har en vecka" är veckans fråga, och
 // app.js hade dem bara för att de råkade skrivas här först.
+import { ersattTrasigReceptbild } from "./src/views/receptbild.js";
 import { SAKNAS as PRIS_SAKNAS, prisTillstånd } from "./src/views/pris.js";
 import { DAYS, DAYS_LONG, initWeekView, todayIndex, veckoDagarMarkup, veckoIntervall,
   veckoUnderlag, veckofotMarkup, weekPlanDays } from "./src/views/week.js";
@@ -110,15 +112,8 @@ window.addEventListener("error", event => {
     if (holder.firstChild) img.replaceWith(holder.firstChild);
     return;
   }
-  if (img?.tagName === "IMG" && img.classList?.contains("recipe-photo") && !img.dataset.fell) {
-    img.dataset.fell = "1";
-    const holder = document.createElement("span");
-    // alt bär rättens namn (recipePhoto sätter det), så en bild som 404:ar
-    // får samma kategoriikon som ett recept helt utan foto - inte den
-    // generiska. Utan det såg ett trasigt fotolänk annorlunda ut än ett
-    // saknat, vilket är förvirrande på samma kort.
-    holder.innerHTML = recipeFallbackMarkup({ namn: img.alt || "" });
-    img.replaceWith(holder.firstChild);
+  if (img?.tagName === "IMG" && img.classList?.contains("recipe-photo")) {
+    ersattTrasigReceptbild(img);
   }
 }, true);
 const macroLine = recipe => recipe.kcal ? `${recipe.kcal} kcal · ${recipe.protein} g protein · ${recipe.kolhydrater} g kolhydrater · ${recipe.fett} g fett` : "";
@@ -1289,7 +1284,8 @@ function headerPricedChain() {
 }
 
 function extrasTotalForChain(chain) {
-  return extrasTotal(state.extraItems, chain, state.extraMatches[chain] || {});
+  return extrasTotal(state.extraItems, chain, state.extraMatches[chain] || {},
+    { storeId: storeSelectionForPricing()[chain] });
 }
 
 function addExtraItem(fields) {
@@ -1727,7 +1723,9 @@ function comparisonStoreRowMarkup(result, isCheapest, priciestCost) {
 // pricing API for that chain rather than reused from the week view's cached
 // per-chain totals, so the list can never show products that belong to a
 // different total than the one in its own header.
+let latestChainListRequest = 0;
 async function openChainShoppingList(chain, branch = null) {
+  const request = ++latestChainListRequest;
   const selected = plannedRecipes();
   const shoppingItems = aggregateShopping(selected);
   const body = $("chainListBody");
@@ -1742,7 +1740,9 @@ async function openChainShoppingList(chain, branch = null) {
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    body.innerHTML = chainShoppingListMarkup(await response.json(), branch);
+    const data = await response.json();
+    if (request !== latestChainListRequest) return;
+    body.innerHTML = chainShoppingListMarkup(data, branch);
     // Knappen skapas här och binds här - en nod, en lyssnare. Låg bindningen
     // kvar i veckoöversikten fick samma knapp en lyssnare till vid varje
     // omritning av Handla, och ett klick skickade N händelser i stället för en.
@@ -1757,6 +1757,7 @@ async function openChainShoppingList(chain, branch = null) {
       renderBasket();
     }));
   } catch {
+    if (request !== latestChainListRequest) return;
     body.innerHTML = `<p class="live-loading">Kunde inte hämta ${escapeHtml(chain)}s priser just nu.</p>`;
   }
 }
@@ -1815,7 +1816,9 @@ function chainShoppingListMarkup(data, branch = null) {
   // longer than the screen, and a shopper standing in one shop reading
   // another shop's prices is the worst outcome this screen can produce.
   const distance = branch?.avstandKm != null ? `${branch.avstandKm} km bort` : "";
-  const storeName = branch?.namn || data.store?.name || data.chain || "";
+  const storeName = data.pricingBasis === "REFERENCE"
+    ? data.priceLabel || `${data.chain} referenspris`
+    : data.store?.name || branch?.namn || data.chain || "";
   // Where the prices actually come from. Only worth saying when it is not
   // the shop whose name is at the top: for Willys and Hemköp the price is
   // verified national, so any branch pays it. For City Gross and ICA it is
@@ -1872,7 +1875,7 @@ function chainShoppingListMarkup(data, branch = null) {
       : `<strong>${money(chainRowAmount(item))}</strong>${perUnit}${onCampaign
           ? `<small class="chain-item-campaign">Kampanj ${money(item.campaignPrice)}/st</small><small class="chain-item-was">Ord. ${money(item.regularPrice)}/st</small>`
           : item.regularPrice != null ? `<small class="chain-item-compare">${money(item.regularPrice)}/st</small>` : ""}${
-          item.comparisonPrice != null ? `<small class="chain-item-compare">Jmf ${money(item.comparisonPrice)}</small>` : ""}`;
+          item.comparisonPrice != null && item.comparisonUnit ? `<small class="chain-item-compare">Jmf ${money(item.comparisonPrice)}/${escapeHtml(item.comparisonUnit)}</small>` : ""}`;
     const title = missing ? escapeHtml(item.ingredient) : escapeHtml(item.productName || item.ingredient);
     const sub = missing
       ? `Ingen produkt kunde matchas för "${escapeHtml(item.ingredient)}"`
@@ -2573,6 +2576,7 @@ initWeekView({
 });
 
 initShoppingView({
+  storeSelectionForPricing,
   $, money, plural,
   categoryIconMarkup, itemCategory, itemStatus, setItemStatus,
   databaseItemFor, pantryForPricing,
@@ -2980,9 +2984,28 @@ $("changePasswordForm")?.addEventListener("submit", async event => {
   }
 });
 
+const storeLocation = createStoreLocation(storeGeolocation(navigator, globalThis.Capacitor), position => {
+  const previous = state.gpsPosition;
+  if (!previous && !position) return;
+  if (previous?.lat === position?.lat && previous?.lon === position?.lon) return;
+  state.gpsPosition = position;
+  state.position = position;
+  clearLocationDerivedState();
+  syncNearbyBranches();
+  refreshAfterSettingsChange();
+});
+
+function useManualPostcode() {
+  storeLocation.usePostcode();
+  const hadGps = Boolean(state.gpsPosition);
+  state.gpsPosition = null;
+  state.position = null;
+  if (hadGps) clearLocationDerivedState();
+}
+
 $("postcodeInput").addEventListener("input", e => {
   const previous = state.postnummer;
-  state.position = null;
+  useManualPostcode();
   state.postnummer = e.target.value.replace(/\D/g, "");
   // Drop the old town's stores and prices the moment the postcode actually
   // changes, not when the new ones happen to arrive - otherwise the user
@@ -2993,32 +3016,10 @@ $("postcodeInput").addEventListener("input", e => {
   const zip = state.postnummer;
   syncNearbyBranches();
   debouncedGeocode(zip).then(place => {
-    if (state.postnummer !== zip) return;
+    if (state.postnummer !== zip || state.gpsPosition) return;
     state.position = { lat: place.lat, lon: place.lon, ort: place.ort };
     saveState(); refreshAfterSettingsChange();
   }).catch(() => { /* geokodning misslyckades - postnumret används ändå för exakt/ungefärlig matchning som innan */ });
-});
-// G9: samma tystnad som i onboardingen, i veckoarket. Saknade webbläsaren
-// geolocation hände INGENTING alls - knappen såg trasig ut. Och "Försök
-// igen" på en nekad platsdelning är fel råd: ett nytt försök ger samma nej.
-// Nu säger raden under fältet vad som hände och vad man gör i stället.
-$("locateBtn").addEventListener("click", () => {
-  const knapp = $("locateBtn");
-  const rad = $("locationHint");
-  if (!navigator.geolocation) {
-    rad.textContent = "Den här webbläsaren kan inte dela din plats. Skriv postnumret i stället.";
-    return;
-  }
-  knapp.textContent = "Hämtar…";
-  navigator.geolocation.getCurrentPosition(({ coords }) => {
-    state.position = { lat: coords.latitude, lon: coords.longitude };
-    knapp.textContent = "Hittad";
-    rad.textContent = "Vi jämför butiker nära dig.";
-    refreshAfterSettingsChange();
-  }, () => {
-    knapp.textContent = "Hitta mig";
-    rad.textContent = "Vi fick inte din plats. Skriv postnumret i stället - utan det visar vi riksgemensamma priser.";
-  });
 });
 $("storeInput").addEventListener("change", e => {
   // Via switchWeekStore, inte bara state.butik: livepriserna är nyckelsatta
@@ -3910,7 +3911,7 @@ function veckansNyckeltal() {
   };
 }
 function renderStats() {
-  renderSparat(sparatModell(state.savingsLog, { vecka: veckansNyckeltal() }));
+  const sparat = renderSparat(sparatModell(state.savingsLog, { vecka: veckansNyckeltal() }));
   renderVeckohistorik(veckohistorikModell(state.weekHistory));
   // The hero savings card only ever shows REAL arithmetic: the server's own
   // verdict for the CURRENT week (cheapest vs priciest comparable chain).
@@ -3921,12 +3922,17 @@ function renderStats() {
   const realSaving = comparison?.cheapestChain && comparison?.savings > 1 && !comparison.locked
     ? comparison.savings
     : comparison?.locked && comparison?.priceSpread > 1 ? comparison.priceSpread : null;
+  $("savingsCardLabel").textContent = realSaving == null && sparat.delbar ? "Sparat i månaden" : "Du sparar";
   if (realSaving != null) {
     $("openStatsBtn").hidden = false;
     $("savingsCardValue").textContent = money(realSaving);
     $("savingsCardSubtitle").textContent = comparison.locked
       ? "så mycket skiljer det mellan butikerna den här veckan"
       : `genom att handla veckan hos ${comparison.cheapestChain}`;
+  } else if (sparat.delbar) {
+    $("openStatsBtn").hidden = false;
+    $("savingsCardValue").textContent = money(sparat.delbarMånad.kronor);
+    $("savingsCardSubtitle").textContent = "Från dina verifierade kvitton";
   } else {
     // Ingen rad alls när det inte finns något sant att säga - en synlig
     // ursäkt ("kan inte beräknas ännu...") är bara brus på Hem.
@@ -3947,8 +3953,6 @@ initVeckohistorik({
   $,
   namnFör: id => [...RECEPT, ...state.apiRecipes].find(recipe => recipe.id === id)?.namn || null,
 });
-// "Dela din månad" delar tills vidare meningen som ren text. H4 gör samma
-// mening till en 1080x1080-bild; knappen byter väg då, inte plats.
 $("sparatShareBtn").addEventListener("click", () => { delaMånaden(); });
 
 // G11: kontoarket är långt, och Inställningar-skärmens rader pekar på olika
@@ -4097,7 +4101,7 @@ async function renderOwnCampaigns() {
       const addButton = added
         ? `<button type="button" class="campaign-deal-add added" disabled>✓ Tillagd</button>`
         : `<button type="button" class="campaign-deal-add" data-deal-add="${escapeHtml(String(deal.productId))}">+ Lägg i inköpslistan</button>`;
-      return `<div class="campaign-deal"><span class="campaign-deal-image">${photo}<span class="campaign-deal-badge">−${deal.discountPercent}%</span></span><span class="campaign-deal-info"><strong>${escapeHtml(deal.name)}</strong>${deal.brand || deal.size ? `<small class="campaign-deal-brand">${escapeHtml([deal.brand, deal.size].filter(Boolean).join(" · "))}</small>` : ""}<span class="campaign-deal-price-row"><strong class="campaign-deal-price">${money(deal.campaignPrice)}</strong><s>${money(deal.regularPrice)}</s></span>${deal.lowestSeen != null ? (deal.campaignPrice <= deal.lowestSeen ? `<small class="campaign-history good">Lägsta pris vi sett</small>` : `<small class="campaign-history">Har nyligen kostat ${money(deal.lowestSeen)}</small>`) : ""}<span class="campaign-deal-store" style="color:${storeColor}">${escapeHtml(deal.chain)}</span>${addButton}<button type="button" class="campaign-follow ${state.foljdaVaror.some(f => f.name === deal.name) ? "following" : ""}" data-deal-follow="${escapeHtml(deal.name)}" aria-label="Följ ${escapeHtml(deal.name)}">${state.foljdaVaror.some(f => f.name === deal.name) ? "♥ Följer" : "♡ Följ varan"}</button></span></div>`;
+      return `<div class="campaign-deal"><span class="campaign-deal-image">${photo}<span class="campaign-deal-badge">−${deal.discountPercent}%</span></span><span class="campaign-deal-info"><strong>${escapeHtml(deal.name)}</strong>${deal.brand || deal.size ? `<small class="campaign-deal-brand">${escapeHtml([deal.brand, deal.size].filter(Boolean).join(" · "))}</small>` : ""}<span class="campaign-deal-price-row"><strong class="campaign-deal-price">${money(deal.campaignPrice)}</strong><s>${money(deal.regularPrice)}</s></span>${deal.lowestSeen != null ? (deal.campaignPrice <= deal.lowestSeen ? `<small class="campaign-history good">Lägsta pris vi sett</small>` : `<small class="campaign-history">Har nyligen kostat ${money(deal.lowestSeen)}</small>`) : ""}<span class="campaign-deal-store" style="color:${storeColor}">${escapeHtml(deal.storeName || deal.chain)}</span>${addButton}<button type="button" class="campaign-follow ${state.foljdaVaror.some(f => f.name === deal.name) ? "following" : ""}" data-deal-follow="${escapeHtml(deal.name)}" aria-label="Följ ${escapeHtml(deal.name)}">${state.foljdaVaror.some(f => f.name === deal.name) ? "♥ Följer" : "♡ Följ varan"}</button></span></div>`;
     }).join("");
     ownCampaignDeals = all;
     // Fyndraden på Ikväll hade inga fynd att visa när skärmen ritades - den
@@ -4121,7 +4125,7 @@ async function renderOwnCampaigns() {
       const deal = ownCampaignDeals.find(d => String(d.productId) === button.dataset.dealAdd);
       if (!deal) return;
       trackEvent("fynd_tillagt"); addExtraItem({
-        name: deal.name, source: "campaign", chain: deal.chain,
+        name: deal.name, source: "campaign", chain: deal.chain, storeId: deal.externalStoreId,
         productId: deal.productId, gtin: deal.gtin, imageUrl: deal.imageUrl,
         packageSize: deal.size, campaignPrice: deal.campaignPrice,
         regularPrice: deal.regularPrice, validUntil: deal.validUntil,
@@ -4542,7 +4546,7 @@ initAccountView({
   // veckan skickad även om exakt samma lista redan gått iväg en gång.
   resetWeekPushKey: () => { lastWeekPushKey = null; },
   openAccountModal, openPlanComparison, chooseMenu, setView, syncWeeklyNotification,
-  syncNearbyBranches, clearLocationDerivedState, storeOptionsMarkup, openWeekSheet,
+  syncNearbyBranches, clearLocationDerivedState, useManualPostcode, storeOptionsMarkup, openWeekSheet,
   budgetScopeText, maxDinners, maxMeals: () => MAX_MEALS,
   isNativeApp, openExternal, plural, render, trackEvent,
 });
@@ -4556,6 +4560,7 @@ wireHouseholdUi();
 if (!state.valda.size) chooseMenu(false); else render();
 renderRecipePage();
 refreshUser();
+storeLocation.refresh();
 syncNearbyBranches();
 // En inbjudningslänk är det FÖRSTA som ska hända: personen kom hit för att
 // gå med i en familj, inte för att titta på appen.
@@ -4564,6 +4569,7 @@ handlePendingInvite();
 // Det här är vad som gör att Adam ser Saras avbockning "snart" (§25) utan
 // att vi bygger en WebSocket-infrastruktur för det.
 function onAppResumed() {
+  storeLocation.refresh();
   pullHousehold(); loadNotifications();
   // J4: och planen. Den som sagt upp sig på en annan enhet - eller vars kort
   // nekades i natt - ska inte fortsätta se Premium tills någon laddar om.

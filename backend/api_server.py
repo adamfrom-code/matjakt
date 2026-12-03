@@ -2997,7 +2997,24 @@ class ApiHandler(SimpleHTTPRequestHandler):
         if parsed.path == "/api/stores":
             if self._rate_limit("lookup"):
                 return
-            zip_code = clean_text(parse_qs(parsed.query).get("zip", [""])[0])
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            if "lat" in query or "lon" in query:
+                try:
+                    lat = float(query.get("lat", [""])[0])
+                    lon = float(query.get("lon", [""])[0])
+                    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                        raise ValueError("Coordinates out of range")
+                except ValueError:
+                    self.send_json(400, {"error": "Ange giltig latitud och longitud"})
+                    return
+                try:
+                    stores = _register_stores_response(grocery_api.stores_near(lat, lon))
+                    self.send_json(200, {"butiker": stores})
+                except Exception:
+                    logger.exception("Could not look up stores by coordinates")
+                    self.send_json(502, {"error": "Kunde inte hitta butiker just nu"})
+                return
+            zip_code = clean_text(query.get("zip", [""])[0])
             if not re.fullmatch(r"\d{5}", zip_code):
                 self.send_json(400, {"error": "Ange ett giltigt postnummer (5 siffror)"})
                 return

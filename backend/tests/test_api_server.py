@@ -1054,6 +1054,20 @@ class ApiServerHttpTest(unittest.TestCase):
             api_server.RECIPE_SERVICE.search_by_pantry = original
             api_server.PANTRY_RECIPE_CACHE.clear()
 
+    def test_stores_accepts_coordinates_without_a_postcode(self):
+        rows = [{"kedja": "Willys", "externalStoreId": "123", "namn": "Willys Umeå"}]
+        with mock.patch.object(api_server.grocery_api, "stores_near", return_value=rows) as stores:
+            status, payload = self.get("/api/stores?lat=63.825&lon=20.263")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["butiker"][0]["namn"], "Willys Umeå")
+        stores.assert_called_once_with(63.825, 20.263)
+
+    def test_stores_rejects_invalid_coordinates(self):
+        for query in ("lat=63.8", "lat=nan&lon=20", "lat=90.1&lon=20", "lat=63.8&lon=181"):
+            with self.subTest(query=query):
+                status, _ = self.get(f"/api/stores?{query}")
+                self.assertEqual(status, 400)
+
     def test_geocode_rejects_invalid_zip(self):
         status, payload = self.get("/api/geocode?zip=abc")
         self.assertEqual(status, 400)

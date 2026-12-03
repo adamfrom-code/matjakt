@@ -35,8 +35,8 @@ export function campaignsApiUrl(chain, zip) {
   return `${API_BASE_URL}/campaigns?${new URLSearchParams({ butik: chain, zip })}`;
 }
 
-export function storesApiUrl(zip) {
-  return `${API_BASE_URL}/stores?${new URLSearchParams({ zip })}`;
+export function storesApiUrl(query) {
+  return `${API_BASE_URL}/stores?${query}`;
 }
 
 export function recipesByPantryApiUrl(items) {

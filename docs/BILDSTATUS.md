@@ -5,9 +5,9 @@ Genererad av `backend/scripts/bildstatus.py`. Redigera inte för hand — kör s
 | status | antal | betyder |
 |---|---|---|
 | MISSING | 11 | ingen bild i källan |
-| REJECTED | 52 | källan säger att fotot visar något annat, eller ett generiskt foto, eller delas av rätter med olika protein |
-| EXACT-KANDIDAT | 62 | fotografens titel nämner rättens protein eller rättterm — bekräftas med ögat |
-| GOOD_VARIANT-KANDIDAT | 54 | delas av recept med samma rättyp; högst ett kan vara EXACT |
+| REJECTED | 51 | källan säger att fotot visar något annat, eller ett generiskt foto, eller delas av rätter med olika protein |
+| EXACT-KANDIDAT | 76 | fotografens titel nämner rättens protein eller rättterm — bekräftas med ögat |
+| GOOD_VARIANT-KANDIDAT | 53 | delas av recept med samma rättyp; högst ett kan vara EXACT |
 | NEEDS_REVIEW | 51 | titeln avgör inte |
 
 ## Alt-texten är inget bevis
@@ -65,7 +65,6 @@ Genererad av `backend/scripts/bildstatus.py`. Redigera inte för hand — kör s
 | `makaroner-kottbullar` | Makaroner och köttbullar | fotot visar nöt ("delicious macaroni and ground beef dish"), rätten är färs |
 | `kramig-kycklinggryta` | Krämig kycklinggryta med grönsaker | delas av 5 recept med olika huvudprotein (färs, kyckling) |
 | `kycklinggratang-broccoli` | Kycklinggratäng med broccoli | delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling) |
-| `korvgryta-curry` | Korvgryta med curry | generiskt matfoto ("top view of cooking ingredients") - visar ingen bestämd rätt |
 | `flaskgryta-paprika` | Fläskgryta med paprika | generiskt matfoto ("top view of cooking ingredients") - visar ingen bestämd rätt |
 | `kottfarsgratang-mos` | Köttfärsgratäng med potatismos | delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling) |
 | `broccoligratang-skinka` | Broccoligratäng med skinka | delas av 5 recept med olika huvudprotein (fisk, fläsk, korv) |

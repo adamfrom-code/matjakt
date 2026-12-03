@@ -434,6 +434,12 @@ class CanonicalCrossStoreRequirements(unittest.TestCase):
                 product_matches_ingredient(product, ingredient, None, category),
                 f"{product!r} får aldrig prissätta {ingredient!r}")
 
+    def test_apple_matches_the_fruit_when_category_is_missing(self):
+        for product in ("Äpple Kanel Vanilj Yoghurt 2%", "Äpple Juice", "Äpple Mos"):
+            with self.subTest(product=product):
+                self.assertFalse(product_matches_ingredient(product, "Äpple"))
+        self.assertTrue(product_matches_ingredient("Äpple Royal Gala", "Äpple"))
+
     def test_the_genuine_article_still_matches_everywhere(self):
         cases = [
             ("Lövbiff", "Lövbiff Skivad Sverige", self.MEAT),

@@ -98,10 +98,10 @@ class KallornaDeklarerarAliasen(unittest.TestCase):
         for alias in self.alias:
             self.assertRegex(alias, r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
-    def test_banken_har_230_kanoniska_recept(self):
-        # 240 före P04b, tio blev alias. Talet står här för att en oavsiktlig
+    def test_banken_har_242_kanoniska_recept(self):
+        # 240 före P04b, tio blev alias och M6 lade till tolv. Talet står här för att en oavsiktlig
         # radering (eller en återuppväckt dubblett) ska synas som ett tal.
-        self.assertEqual(len(self.recept), 230)
+        self.assertEqual(len(self.recept), 242)
 
 
 class LagretLoserAlias(unittest.TestCase):
@@ -212,10 +212,10 @@ class BankenUrKallorna(unittest.TestCase):
                 self.assertLessEqual(len({alias, kanoniskt} & kandidater), 1,
                                      "två id ur samma grupp bland kandidaterna")
 
-    def test_stats_raknar_tio_alias_och_230_recept(self):
+    def test_stats_raknar_tio_alias_och_242_recept(self):
         stats = self.store.stats()
         self.assertEqual(stats["aliases"], 10)
-        self.assertEqual(stats["total"], 230)
+        self.assertEqual(stats["total"], 242)
 
 
 class ServernSvararTransparent(unittest.TestCase):

@@ -1,5 +1,13 @@
 # Matjakt — master-roadmap, avstämd mot koden
 
+## Prisimport 2026-12-03
+
+- D11c stoppar prispubliceringen om källan avbryter eller om en kategori faller bort. Ett regressionsprov kontrollerar att gällande butikspriser, referenspriser och prishistorik bevaras och att nästa fullföljda körning kan publicera.
+- D11d buffrar mottagna produkter under hämtningen och sparar butik, produktidentiteter, paketmått och priser i samma SQLite-transaktion. Fel under prisvalidering eller skrivning lämnar den tidigare katalogen orörd.
+- C24 kan bara utse en billigaste butik bland minst två kompletta matkassar. Saknade varor och osäkra förpackningsantal visas som delsummor.
+- C25 håller färska äpplen åtskilda från smaksatta produkter även när kategorin saknas. Ett sparat butikssvar hade tidigare fått äppelyoghurt att prissätta äpple.
+- Nästa steg är att prova hela godkända kataloger i isolerad drift och kontrollera lokala priser mot respektive butik och postnummer. Återställning av produktionsdata väntar på åtkomst till diskinnehållet.
+
 ## Integrationsprov 2026-12-02
 
 Arbetsgrenen i [PR #247](https://github.com/adamfrom-code/matjakt/pull/247) samlar #243–246. Septemberuppgifterna nedan beskriver tidigare releaser.

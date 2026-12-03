@@ -76,20 +76,10 @@ test("steget erbjuder att hoppa över, med vad man avstår", () => {
 // ÅTERVÄNDSGRÄNDEN
 // ---------------------------------------------------------------------------
 
-test('"Hitta mig" är tyst på inget fel längre', () => {
-  // Två knappar, samma tystnad: onboardingens #obLocateBtn och veckoarkets
-  // #locateBtn. Båda gjorde INGENTING utan geolocation, och onboardingens
-  // svalde dessutom ett nej från användaren i en tom pilfunktion.
-  assert.ok(!/if \(!navigator\.geolocation\) return;/.test(konto + app),
-    "en Hitta mig-knapp gör fortfarande ingenting alls utan geolocation");
-  assert.ok(!/getCurrentPosition\([^;]*, \(\) => \{\}\)/.test(konto),
-    "onboardingens Hitta mig sväljer fortfarande ett nej i en tom funktion");
-  for (const [namn, källa] of [["onboardingen", konto], ["veckoarket", app]]) {
-    assert.match(källa, /kan inte dela din plats/,
-      `${namn}: ingen text när webbläsaren saknar geolocation`);
-    assert.match(källa, /Vi fick inte din plats/,
-      `${namn}: ingen text när platsdelningen nekas`);
-  }
+test("platsvalet kräver ingen extra knapp och postnummer är ett alternativ", () => {
+  assert.doesNotMatch(html + konto, /id="(?:obLocateBtn|locateBtn)"/);
+  assert.match(konto, /Du kan också skriva ett postnummer/);
+  assert.match(app, /refreshUser\(\);\s*storeLocation\.refresh\(\)/);
 });
 
 // ---------------------------------------------------------------------------

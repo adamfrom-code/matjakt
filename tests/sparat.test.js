@@ -227,14 +227,37 @@ test("L5: 'den här veckan' är de senaste sju dygnen", () => {
 // Dela din månad
 // ---------------------------------------------------------------------------
 
-test("L5: dela-knappen visas bara när det finns en månadssumma att dela", () => {
-  const utan = sparatModell([], { now: NU });
-  assert.equal(utan.delbar, false);
-  assert.equal(utan.delningstext, "");
+const verifierad = (date, savings, extra) =>
+  post(date, savings, { kvitto: true, exakt: true, ...extra });
 
-  const med = sparatModell([post("2026-09-07", 742)], { now: NU });
-  assert.equal(med.delbar, true);
-  assert.equal(med.delningstext, "Jag sparade 742 kr hittills i september · matjakt.store");
+test("H4: bara verifierade kvitton för den aktuella månaden får ingå i sparbilden", () => {
+  const logg = [
+    verifierad("2026-09-07", 742),
+    verifierad("2026-09-14", 500, { exakt: false }),
+    verifierad("2026-09-14", 400, { hasComparison: false }),
+    verifierad("2026-08-31", 300),
+    verifierad("2026-09-06", Infinity),
+    verifierad("2026-09-99", 300),
+    post("2026-09-14", 200),
+  ];
+  const modell = sparatModell(logg, { now: NU });
+  assert.equal(modell.delbar, true);
+  assert.equal(modell.delningstext, "Jag sparade 742 kr hittills i september · matjakt.store");
+  assert.deepEqual(modell.delbarMånad, { nyckel: "2026-09", kronor: 742, lång: "september", år: 2026 });
+});
+
+test("H4: tom månad, uppskattningar och avrundat nollbelopp kan inte delas", () => {
+  for (const logg of [
+    [],
+    [post("2026-09-07", 700), verifierad("2026-09-08", 500, { exakt: false })],
+    [verifierad("2026-09-07", 0), verifierad("2026-09-08", -10)],
+    [verifierad("2026-09-07", 0.1)],
+  ]) {
+    const modell = sparatModell(logg, { now: NU });
+    assert.equal(modell.delbar, false);
+    assert.equal(modell.delningstext, "");
+    assert.equal(modell.delbarMånad, null);
+  }
 });
 
 test("L5: en avslutad månad delas utan 'hittills'", () => {

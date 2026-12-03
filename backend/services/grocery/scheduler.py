@@ -9,8 +9,8 @@ is welcome. Only three chains have earned it:
   Hemköp      verified: same, on the same Axfood platform
   City Gross  verified, but it throttles by DROPPING CONNECTIONS rather than
               answering HTTP 429, so it runs conservatively (the provider's
-              own 3 s delay and retry) and a partial run is treated as
-              normal, not as a failure
+              own 3 s delay and retry). An incomplete run leaves the
+              last published catalogue in effect.
 
   ICA         Never fetched from ICA's own pages: repeated fetching trips an
               AWS WAF challenge, and we do not attempt to solve or evade it.
@@ -63,10 +63,8 @@ vårt eget står kvar bara som utgångsläge. Driftkollen varnar fortfarande vid
 85 % av det Primat själv rapporterar, och säger "Ej tillgängligt" hellre än
 ett antaget tal när svaret inte går att läsa.
 
-Ett tak som ändå nås är inte farligt: providern slutar hämta, behåller det
-den fått och märker körningen "blocked", vilket publish.py slår ihop i
-stället för att förkasta - täckningen byggs upp över flera nätter i stället
-för att en natt misslyckas helt.
+När en körning når radtaket avbryter providern och importen markeras
+"blocked". Publiceringen behåller den senaste godkända katalogen.
 
 Times are Europe/Stockholm, which is the point: a "03:00" job that silently
 means 03:00 UTC would drift an hour twice a year against the shelf prices it
@@ -113,10 +111,8 @@ DEFAULT_SCHEDULE = {
     #
     # KVOT: ICAs katalog är ensam ~11 000 rader. Hur många som ryms per dygn
     # avgörs av kontots nivå, som läses ur Primats /me - inte av något tal
-    # här. Slår en kedja i taket behålls det den hann hämta.
-    # Det är ofarligt - providern slutar hämta, behåller det den fått och
-    # märker körningen "blocked", vilket publiceringen slår ihop i stället
-    # för att förkasta. Driftkollen varnar vid 85 % av den kvot Primat
+    # här. Slår en kedja i taket blir körningen blockerad och den senast
+    # publicerade katalogen behålls. Driftkollen varnar vid 85 % av den kvot Primat
     # själv rapporterar, så taket syns innan det slår i.
     #
     # ICA LIGGER BLAND DE SLÄPPTA, INTE BLAND PRIMAT-KEDJORNA. Ordningen kom
@@ -680,14 +676,10 @@ class GroceryScheduler:
             # nightly job, instead of leaving a blank that reads as an
             # oversight.
             "notScheduled": {},
-            # ICA, Coop och Lidl HAR ett jobb men kan behöva flera körningar
-            # innan katalogen är hel: en körning som slår i kvottaket märks
-            # "blocked", behåller det den hann hämta och slås ihop nästa
-            # gång. Hur stor kvoten är står inte här - den läses ur Primats
-            # /me. Sagt rakt ut så adminvyn inte ser en halv katalog som ett
-            # fel.
+            # En full katalog kräver att körningen ryms under radtaket.
+            # Kvoten läses ur Primats /me.
             "partialUntilFullTier": {
-                "ICA": "Primat: full katalog kan kräva flera körningar om kvoten tar slut",
+                "ICA": "Primat: full katalog kräver att körningen ryms inom kvoten",
                 "Coop": "Primat: samma villkor som ICA",
                 "Lidl": "Primat: feedens verkliga storlek är inte uppmätt än",
             },

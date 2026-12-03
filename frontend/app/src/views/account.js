@@ -198,7 +198,7 @@ function renderHouseholdInvitePrompt() {
 function renderPostcodePrompt() {
   const row = $("basketPostcodePrompt");
   if (!row) return;
-  row.hidden = /^\d{5}$/.test(state.postnummer || "");
+  row.hidden = Boolean(state.gpsPosition && state.branches.length) || /^\d{5}$/.test(state.postnummer || "");
 }
 
 function wirePostcodePrompt() {
@@ -464,7 +464,7 @@ function renderObKost() {
 // men det är ett svar - och den skillnaden står nu i klartext på skärmen i
 // stället för bakom en spärr.
 function renderObButik() {
-  return `<label for="obPostcode">Postnummer (frivilligt)</label><div class="location-row"><input id="obPostcode" value="${escapeHtml(state.postnummer)}" inputmode="numeric" maxlength="5"><button type="button" id="obLocateBtn">Hitta mig</button></div><p class="location-hint" id="obPostcodeHint">Med postnummer jämför vi butikerna nära dig. Utan det visar vi riksgemensamma priser.</p><p class="ob-error" id="obPostcodeError"></p><button type="button" class="account-link-btn" id="obSkipPostcode">Hoppa över &ndash; vi visar riksgemensamma priser tills vidare</button><label for="obStore">Favoritbutik</label><select id="obStore">${app.storeOptionsMarkup(state.butik, "Välj åt mig")}</select>`;
+  return `<label for="obPostcode">Postnummer (frivilligt)</label><div class="location-row"><input id="obPostcode" value="${escapeHtml(state.postnummer)}" inputmode="numeric" maxlength="5"></div><p class="location-hint" id="obPostcodeHint">Vi använder din plats om du tillåter det. Du kan också skriva ett postnummer. Annars visar vi riksgemensamma priser.</p><p class="ob-error" id="obPostcodeError"></p><button type="button" class="account-link-btn" id="obSkipPostcode">Hoppa över &ndash; vi visar riksgemensamma priser tills vidare</button><label for="obStore">Favoritbutik</label><select id="obStore">${app.storeOptionsMarkup(state.butik, "Välj åt mig")}</select>`;
 }
 function wireOnboardingStep() {
   document.querySelectorAll("[data-ob-adj]").forEach(button => button.addEventListener("click", () => {
@@ -482,34 +482,13 @@ function wireOnboardingStep() {
   document.querySelectorAll("#obAllergenChips input").forEach(box => box.addEventListener("change", () => { state.kost.avoidAllergens = new Set([...document.querySelectorAll("#obAllergenChips input:checked")].map(b => b.value)); saveState(); }));
   $("obPostcode")?.addEventListener("input", e => {
     const previous = state.postnummer;
+    app.useManualPostcode();
     state.postnummer = e.target.value.replace(/\D/g, "").slice(0, 5);
     if (state.postnummer !== previous) app.clearLocationDerivedState();
     saveState();
     app.syncNearbyBranches();
   });
   $("obStore")?.addEventListener("change", e => { state.butik = e.target.value; saveState(); });
-  // G9: "Hitta mig" svalde ALLA fel tyst. Ingen geolocation i webbläsaren:
-  // knappen gjorde ingenting. Nekad platsdelning: knappen gjorde ingenting.
-  // En knapp som inte svarar är en återvändsgränd, och den låg mitt i det
-  // enda steg som förut var en grind.
-  $("obLocateBtn")?.addEventListener("click", () => {
-    const knapp = $("obLocateBtn");
-    const fel = $("obPostcodeError");
-    if (!navigator.geolocation) {
-      fel.textContent = "Den här webbläsaren kan inte dela din plats. Skriv postnumret i stället, eller hoppa över.";
-      return;
-    }
-    fel.textContent = "";
-    knapp.textContent = "Hämtar…";
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      state.position = { lat: coords.latitude, lon: coords.longitude };
-      saveState();
-      knapp.textContent = "Hittad";
-    }, () => {
-      knapp.textContent = "Hitta mig";
-      fel.textContent = "Vi fick inte din plats. Skriv postnumret i stället, eller hoppa över.";
-    });
-  });
   // Steget hoppas över, veckan byggs ändå. Samma väg som knappen "Skapa min
   // vecka" tar - skillnaden är bara att den här säger vad man avstår.
   $("obSkipPostcode")?.addEventListener("click", () => finishOnboarding());
