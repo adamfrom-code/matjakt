@@ -639,6 +639,7 @@ INGREDIENT_RULES = {
     "fläskfilé": {"exclude": ["korv", "pastej", "sås", "krydda", "bacon"]},
     "laxfilé": {"exclude": ["pastej", "sås", "krydda", "soppa", "rom", "gravad", "rökt"]},
     "citron": {"exclude": ["saft", "juice", "dryck", "kräm", "godis", "läsk", "peppar", "gräs", "melis", "syra", "levain", "bröd", "kaka", "paj", "sorbet", "yoghurt"]},
+    "äpple": {"exclude": ["yoghurt", "juice", "must", "mos", "dryck", "paj", "kräm", "torkad"]},
     "paprika": {"exclude": ["pulver", "krydda", "chips", "sås", "flingor", "pasta"]},
     "ris": {"require": ["ris"], "exclude": ["risotto", "grynsallad", "chips", "kaka", "risgryn", "gröt", "risifrutti", "hund", "katt", "active", "foder"]},
     "majs": {"exclude": ["stärkelse", "mjöl", "olja", "chips", "flingor", "sirap"]},
