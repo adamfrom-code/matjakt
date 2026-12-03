@@ -31,8 +31,10 @@
     "@capacitor/browser": "^8.0.4",
     "@capacitor/cli": "^8.5.1",
     "@capacitor/core": "^8.5.1",
+    "@capacitor/filesystem": "^8.1.6",
     "@capacitor/ios": "^8.5.1",
     "@capacitor/keyboard": "^8.0.5",
+    "@capacitor/share": "^8.0.3",
     "@capgo/native-purchases": "^8.7.0"
   },
   "devDependencies": {

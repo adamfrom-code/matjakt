@@ -310,6 +310,12 @@ test("vilar jämförelsen delvis på riktpriser står det, och beloppen blir upp
   assert.match(html, calapp);
 });
 
+test("två kassor måste båda ha verifierad prisgrund för ett verifierat kvitto", () => {
+  const underlag = totaler();
+  underlag.Hemköp = { ...underlag.Hemköp, pricingBasis: undefined };
+  assert.equal(modellen({ kedjeTotaler: underlag }).exakt, false);
+});
+
 test("vilar den helt på riktpriser sägs det utan reservation", () => {
   const referens = modellen({
     jämförelse: krönt({ cheapestChain: "ICA", priciestChain: "Hemköp", basis: "reference" }),

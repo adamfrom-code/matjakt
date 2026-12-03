@@ -3909,7 +3909,7 @@ function veckansNyckeltal() {
   };
 }
 function renderStats() {
-  renderSparat(sparatModell(state.savingsLog, { vecka: veckansNyckeltal() }));
+  const sparat = renderSparat(sparatModell(state.savingsLog, { vecka: veckansNyckeltal() }));
   renderVeckohistorik(veckohistorikModell(state.weekHistory));
   // The hero savings card only ever shows REAL arithmetic: the server's own
   // verdict for the CURRENT week (cheapest vs priciest comparable chain).
@@ -3920,12 +3920,17 @@ function renderStats() {
   const realSaving = comparison?.cheapestChain && comparison?.savings > 1 && !comparison.locked
     ? comparison.savings
     : comparison?.locked && comparison?.priceSpread > 1 ? comparison.priceSpread : null;
+  $("savingsCardLabel").textContent = realSaving == null && sparat.delbar ? "Sparat i månaden" : "Du sparar";
   if (realSaving != null) {
     $("openStatsBtn").hidden = false;
     $("savingsCardValue").textContent = money(realSaving);
     $("savingsCardSubtitle").textContent = comparison.locked
       ? "så mycket skiljer det mellan butikerna den här veckan"
       : `genom att handla veckan hos ${comparison.cheapestChain}`;
+  } else if (sparat.delbar) {
+    $("openStatsBtn").hidden = false;
+    $("savingsCardValue").textContent = money(sparat.delbarMånad.kronor);
+    $("savingsCardSubtitle").textContent = "Från dina verifierade kvitton";
   } else {
     // Ingen rad alls när det inte finns något sant att säga - en synlig
     // ursäkt ("kan inte beräknas ännu...") är bara brus på Hem.
@@ -3946,8 +3951,6 @@ initVeckohistorik({
   $,
   namnFör: id => [...RECEPT, ...state.apiRecipes].find(recipe => recipe.id === id)?.namn || null,
 });
-// "Dela din månad" delar tills vidare meningen som ren text. H4 gör samma
-// mening till en 1080x1080-bild; knappen byter väg då, inte plats.
 $("sparatShareBtn").addEventListener("click", () => { delaMånaden(); });
 
 // G11: kontoarket är långt, och Inställningar-skärmens rader pekar på olika
