@@ -80,3 +80,23 @@ Bilderna i tabellen är fritt licensierade bilder från Wikimedia Commons. JPEG-
 | varmkorv-gourmet.jpg | Evan Swigart from Chicago, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Hot_dog_on_a_plate_-_Evan_Swigart.jpg |
 | kycklingwraps-lunch.jpg | Miansari66 | CC0 | https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG |
 CC BY/BY-SA-licenserna kräver namngivning av upphovsperson vid vidare spridning av bilderna utanför appen.
+
+## Matjakt-producerade illustrationer
+
+| Fil | Upphov | Framställning |
+| --- | --- | --- |
+| bakad-potatis-tonfiskroran-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| bibimbap-med-notfars-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| blodpudding-lingon-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| citron-och-orzo-med-lax-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| fiskpanna-med-koljapotatis-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| kalkonbiffar-med-havre-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| korvgryta-curry-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| kyckling-med-kal-och-applen-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| lins-och-rodbetsbiffar-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| mojardara-med-linser-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| pasta-med-broccoli-vita-bonor-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| potatis-och-bonplatar-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| roding-med-potatis-artor-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| torsk-aggsas-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| tortilla-med-potatis-och-paprika-matjakt.jpg | Matjakt | AI-genererad för receptet |

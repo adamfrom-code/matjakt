@@ -81,7 +81,8 @@
       "fisk",
       "husmanskost",
       "vardagsmat"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "roding-med-potatis-artor",
@@ -168,7 +169,8 @@
       "fisk",
       "husmanskost",
       "vardagsmat"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "lins-och-rodbetsbiffar",
@@ -265,7 +267,8 @@
       "vegetariskt",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "pasta-med-broccoli-vita-bonor",
@@ -346,7 +349,8 @@
       "veganskt",
       "pasta",
       "snabbt-enkelt"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "kyckling-med-kal-och-applen",
@@ -429,7 +433,8 @@
       "kyckling",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "citron-och-orzo-med-lax",
@@ -511,7 +516,8 @@
       "fisk",
       "pasta",
       "snabbt-enkelt"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "potatis-och-bonplatar",
@@ -596,7 +602,8 @@
       "vegetariskt",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "bibimbap-med-notfars",
@@ -689,7 +696,8 @@
       "kott",
       "ris",
       "vardagsmat"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "tortilla-med-potatis-och-paprika",
@@ -779,7 +787,8 @@
       "vegetariskt",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "mojardara-med-linser",
@@ -868,7 +877,8 @@
       "vegetariskt",
       "ris",
       "vardagsmat"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "kalkonbiffar-med-havre",
@@ -960,7 +970,8 @@
       "kott",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   },
   {
     "id": "bakad-potatis-tonfiskroran",
@@ -1047,6 +1058,7 @@
       "fisk",
       "vardagsmat",
       "familj"
-    ]
+    ],
+    "imageSourceUrl": "assets/recipes/CREDITS.md"
   }
 ]
