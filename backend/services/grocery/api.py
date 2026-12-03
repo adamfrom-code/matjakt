@@ -591,16 +591,20 @@ def provider_status() -> list[dict]:
             found = {}
             for row in store.connection.execute(
                 f"""
-                SELECT chain, status, started_at, finished_at, products_found,
-                       prices_updated, error_message
-                FROM grocery_collector_runs
-                WHERE id IN (SELECT MAX(id) FROM grocery_collector_runs {where} GROUP BY chain)
+                SELECT run.chain, run.status, run.started_at, run.finished_at,
+                       run.products_found, run.prices_updated, run.error_message,
+                       store.external_store_id, store.name AS store_name
+                FROM grocery_collector_runs run
+                LEFT JOIN grocery_stores store ON store.id = run.store_id
+                WHERE run.id IN (SELECT MAX(id) FROM grocery_collector_runs {where} GROUP BY chain)
                 """
             ).fetchall():
                 found[row["chain"]] = {
                     "status": row["status"], "startedAt": row["started_at"],
                     "finishedAt": row["finished_at"], "productsFound": row["products_found"],
                     "pricesUpdated": row["prices_updated"],
+                    "externalStoreId": row["external_store_id"],
+                    "storeName": row["store_name"],
                     # Skrubbas ÄVEN vid utskick: rader som lagrades innan
                     # lager 1 fanns ligger kvar, och en ny kodväg som glömmer
                     # skrubba före lagring ska ändå inte kunna exponera något.

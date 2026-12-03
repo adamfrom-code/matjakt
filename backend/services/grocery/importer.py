@@ -219,9 +219,41 @@ class _CatalogueRejected(Exception):
     """Abort the catalogue transaction while keeping the result for the run log."""
 
 
-def _publish_catalogue(db, run_id, store, source, incoming, found, *, partial):
-    from .publish import publish_run
+def _save_store(db, store):
     from .register import CHAIN_PRICE_PROVIDER, CHAIN_PRICING_SCOPE
+
+    known = db.get_store(chain=store.chain, external_store_id=store.external_store_id)
+    return db.upsert_store(
+        chain=store.chain, external_store_id=store.external_store_id, name=store.name,
+        city=store.city or (known.city if known else None),
+        postal_code=store.postal_code or (known.postal_code if known else None),
+        address=store.address or (known.address if known else None),
+        latitude=store.latitude if store.latitude is not None else (known.latitude if known else None),
+        longitude=store.longitude if store.longitude is not None else (known.longitude if known else None),
+        active=store.active, provider=CHAIN_PRICE_PROVIDER.get(store.chain),
+        pricing_scope=CHAIN_PRICING_SCOPE.get(store.chain))
+
+
+def _save_direct_store_register(db, priced_store, stores):
+    # The source already returned these stores during the import. Reuse
+    # their geography when the national Primat register is unavailable.
+    registered = {" ".join(row.name.casefold().split()): row.external_store_id
+                  for row in db.list_stores(chain=priced_store.chain)}
+    for store in stores:
+        if store.chain != priced_store.chain or store.external_store_id == priced_store.external_store_id:
+            continue
+        if store.latitude is None or store.longitude is None or not store.name.strip():
+            continue
+        if not (55 <= store.latitude <= 70 and 10 <= store.longitude <= 25):
+            continue
+        name = " ".join(store.name.casefold().split())
+        if registered.get(name, store.external_store_id) == store.external_store_id:
+            _save_store(db, store)
+            registered[name] = store.external_store_id
+
+
+def _publish_catalogue(db, run_id, store, source, incoming, found, *, partial, stores):
+    from .publish import publish_run
 
     chain = store.chain
     try:
@@ -229,14 +261,15 @@ def _publish_catalogue(db, run_id, store, source, incoming, found, *, partial):
         # has finished, commit the product identities, prices and run
         # status in the same transaction.
         with db.bulk_transaction():
-            db_store = db.upsert_store(
-                chain=chain, external_store_id=store.external_store_id, name=store.name,
-                city=store.city, postal_code=store.postal_code, address=store.address,
-                latitude=store.latitude, longitude=store.longitude, active=store.active,
-                provider=CHAIN_PRICE_PROVIDER.get(chain),
-                pricing_scope=CHAIN_PRICING_SCOPE.get(chain))
+            db_store = _save_store(db, store)
+            if source.split(":", 1)[0].casefold() in {"willys", "hemköp", "citygross", "city gross"}:
+                _save_direct_store_register(db, store, stores)
+            db.connection.execute("UPDATE grocery_collector_runs SET store_id = ? WHERE id = ?",
+                                  (db_store.id, run_id))
             for line in incoming:
                 raw = RawProduct(**json.loads(line))
+                if raw.chain != chain or str(raw.store_id) != store.external_store_id:
+                    raise ValueError(f"Källans prisrad tillhör en annan butik än {chain} {store.external_store_id}")
                 product = db.find_or_create_product(raw)
                 db.stage_price(
                     run_id=run_id, store_id=db_store.id, product_id=product.id,
@@ -319,7 +352,7 @@ def _run(chain: str, store_id: str | None, limit_per_category: int | None):
 
                 incoming.seek(0)
                 outcome = _publish_catalogue(db, run_record.id, store, source, incoming, found,
-                                             partial=limit_per_category is not None)
+                                             partial=limit_per_category is not None, stores=stores)
 
             saved = outcome["published"]
             status_text = "done" if outcome["published_ok"] else "failed"
