@@ -51,6 +51,7 @@ någon RawProduct eller något felmeddelande.
 
 import logging
 import os
+import re
 import time
 from datetime import datetime
 
@@ -359,6 +360,7 @@ class PrimatProvider(GroceryProvider):
         prices = product.get("prices") or {}
         offer = prices.get("offer") or {}
         multi = prices.get("multiprice") or {}
+        member_multi = prices.get("member_multiprice") or {}
         return {
             "chain": product.get("chain"), "store_id": product.get("store_id"),
             "product_id": product.get("product_id"), "name": product.get("name"),
@@ -366,6 +368,7 @@ class PrimatProvider(GroceryProvider):
             "changed_at": product.get("changed_at"),
             "price": prices.get("regular"), "member_price": prices.get("member"),
             "multi_price": multi.get("price"), "multi_count": multi.get("quantity"),
+            "member_multi_price": member_multi.get("price"), "member_multi_count": member_multi.get("quantity"),
             "effective_price": prices.get("effective"),
             "offer_price": offer.get("price"), "offer_label": offer.get("label"),
             "offer_valid_until": offer.get("valid_until"),
@@ -387,12 +390,26 @@ class PrimatProvider(GroceryProvider):
         if regular is None and effective is None and offer_price is None:
             return None
 
-        # Kampanjpris bara när det faktiskt är LÄGRE än ordinarie (samma
-        # regel som City Gross-providern): "offer" med samma belopp är bara
-        # skyltning, och ett högre värde vore fel att kalla kampanj.
         campaign = None
         if offer_price is not None and (regular is None or offer_price < regular):
-            campaign = offer_price
+            # Offer prices can be per unit even when the offer requires two
+            # packages or membership. Such prices must stay out of checkout
+            # estimates for a single package.
+            label = (price_row.get("offer_label") or "").casefold()
+            conditional_label = re.search(r"\b(?:[2-9]|[1-9]\d+)\s*för\b|medlemspris|stammispris", label)
+            quantity_prices = (
+                ("multi_price", "multi_count"),
+                ("member_multi_price", "member_multi_count"),
+            )
+            conditional_price = offer_price == price_row.get("member_price") or any(
+                (price_row.get(count) or 0) > 1 and offer_price == price_row.get(price)
+                for price, count in quantity_prices
+            )
+            if conditional_label or conditional_price:
+                if regular is None:
+                    return None
+            else:
+                campaign = offer_price
 
         comparison = (detail.get("prices") or {}).get("comparison") or {}
         urls = detail.get("urls") or {}
