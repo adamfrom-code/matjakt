@@ -642,8 +642,15 @@ class GroceryStore:
 
     def _find_product_by_normalized_key(self, raw: RawProduct) -> Product | None:
         rows = self._connection.execute(
-            "SELECT * FROM grocery_products WHERE normalized_key = ?",
-            (_normalized_key(raw.brand, raw.name, raw.size),),
+            """
+            SELECT p.*, EXISTS (
+                SELECT 1 FROM grocery_product_external_ids e
+                WHERE e.chain = ? AND e.product_id = p.id AND e.external_product_id != ?
+            ) AS has_other_chain_article
+            FROM grocery_products p
+            WHERE p.normalized_key = ?
+            """,
+            (raw.chain, raw.external_product_id, _normalized_key(raw.brand, raw.name, raw.size)),
         )
         barcode = _barcode(raw)
         candidates = []
@@ -652,7 +659,9 @@ class GroceryStore:
             found = _barcode(candidate)
             if barcode and found == barcode:
                 return candidate
-            if not barcode or not found:
+            # Equal names and sizes are weak evidence. Distinct article IDs
+            # from the same chain need a shared barcode before they can merge.
+            if not row["has_other_chain_article"] and (not barcode or not found):
                 candidates.append(candidate)
         # Bara en entydig textträff får ersätta saknad streckkod.
         return candidates[0] if len(candidates) == 1 else None
