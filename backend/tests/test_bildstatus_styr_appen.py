@@ -55,7 +55,13 @@ class KartanArGenererad(unittest.TestCase):
                 # rättens namn ("Pannkakor.jpg") är däremot ett bevis, inte
                 # en gissning - den får stå.
                 self.assertNotIn("upplagd på tallrik", alt)
-                self.assertIn("foto", alt.lower())
+                if r["bevis"].get("kalla") == "Matjakt (AI-genererad illustration)":
+                    self.assertIn("AI-genererad illustration: Matjakt", alt, r["id"])
+                    self.assertNotIn("foto:", alt.lower(), r["id"])
+                else:
+                    self.assertIn("foto", alt.lower(), r["id"])
+                # Kartan ska bära samma källbeskrivning som auditens bevis.
+                self.assertEqual(alt, self.m.alt_text(r), r["id"])
             else:
                 self.assertIsNone(alt, r["id"])
 

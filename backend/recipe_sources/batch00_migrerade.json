@@ -1812,12 +1812,12 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/32039641/pexels-photo-32039641.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
-    "imageCredit": "Sylwester Ficek",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Korvgratäng med pasta upplagd på tallrik",
+    "image": "assets/recipes/korvgratang-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Pasta och falukorv i tomatsås med gratinerad ost",
     "imageStatus": "ok",
     "labels": [
       "familjefavorit",
@@ -1826,7 +1826,8 @@
       "husmanskost",
       "kott",
       "mealprep"
-    ]
+    ],
+    "imageTitle": "Pasta och falukorv i tomatsås med gratinerad ost"
   },
   {
     "id": "korvstroganoff",
@@ -4035,3 +4036,4 @@
     ]
   }
 ]
+

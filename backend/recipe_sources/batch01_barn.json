@@ -81,13 +81,13 @@
     "dietFlags": [
       "blandkost"
     ],
-    "imageAlt": "Köttbullar med potatismos och lingon upplagd på tallrik",
+    "imageAlt": "Stekta köttbullar med potatismos och lingonsylt",
     "imageStatus": "ok",
-    "image": "https://images.pexels.com/photos/4210847/pexels-photo-4210847.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/fried-meat-cutlet-served-with-boiled-potatoes-and-salad-4210847/",
-    "imageCredit": "https://kaboompics.com/",
-    "imageLicense": "Pexels License",
+    "image": "assets/recipes/kottbullar-potatismos-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
     "labels": [
       "familj",
       "husmanskost",
@@ -95,7 +95,8 @@
       "kott",
       "proteinrikt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Stekta köttbullar med potatismos och lingonsylt"
   },
   {
     "id": "spaghetti-kottfarssas",
@@ -281,12 +282,12 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/28895976/pexels-photo-28895976.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/close-up-of-tacos-with-assorted-fillings-and-sauce-28895976/",
-    "imageCredit": "Nano Erdozain",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Tacos med köttfärs och krispiga grönsaker upplagd på tallrik",
+    "image": "assets/recipes/tacos-kottfars-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Mjuka tortillas med stekt färs, gurka, tomat, paprika, majs, ost och crème fraiche",
     "imageStatus": "ok",
     "labels": [
       "familj",
@@ -295,7 +296,8 @@
       "kott",
       "proteinrikt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Mjuka tortillas med stekt färs, gurka, tomat, paprika, majs, ost och crème fraiche"
   },
   {
     "id": "pannkakor",
@@ -456,12 +458,12 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/31673752/pexels-photo-31673752.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/delicious-meatloaf-with-egg-and-zesty-potatoes-31673752/",
-    "imageCredit": "Zoltan Istella",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Köttfärslimpa med gräddsås upplagd på tallrik",
+    "image": "assets/recipes/kottfarslimpa-graddsas-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Baconlindad köttfärslimpa med kokt potatis och gräddsås",
     "imageStatus": "ok",
     "labels": [
       "familj",
@@ -469,7 +471,8 @@
       "barn",
       "kott",
       "proteinrikt"
-    ]
+    ],
+    "imageTitle": "Baconlindad köttfärslimpa med kokt potatis och gräddsås"
   },
   {
     "id": "lasagne-klassisk",
@@ -742,3 +745,4 @@
     ]
   }
 ]
+

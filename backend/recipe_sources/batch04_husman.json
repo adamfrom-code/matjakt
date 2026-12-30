@@ -260,7 +260,15 @@
       "grytor",
       "husmanskost",
       "mealprep"
-    ]
+    ],
+    "image": "assets/recipes/dillkott-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Mört nötkött och morötter i ljus dillsås med kokt potatis",
+    "imageStatus": "ok",
+    "imageTitle": "Mört nötkött och morötter i ljus dillsås med kokt potatis"
   },
   {
     "id": "kalops",
@@ -518,17 +526,18 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/10895779/pexels-photo-10895779.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/fresh-salmon-on-white-ceramic-plate-10895779/",
-    "imageCredit": "Nadin Sh",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Raggmunk med fläsk och lingon upplagd på tallrik",
+    "image": "assets/recipes/raggmunk-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Gyllenbruna raggmunkar av riven potatis med stekt sidfläsk och lingonsylt",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
       "billigt"
-    ]
+    ],
+    "imageTitle": "Gyllenbruna raggmunkar av riven potatis med stekt sidfläsk och lingonsylt"
   },
   {
     "id": "fiskgratang-dill",
@@ -1992,3 +2001,4 @@
     ]
   }
 ]
+

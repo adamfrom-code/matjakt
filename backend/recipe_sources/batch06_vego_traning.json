@@ -878,7 +878,15 @@
       "vegetariskt",
       "barn",
       "billigt"
-    ]
+    ],
+    "image": "assets/recipes/morotsbiffar-tzatziki-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Gyllene morots- och halloumibiffar med klyftpotatis och tzatziki",
+    "imageStatus": "ok",
+    "imageTitle": "Gyllene morots- och halloumibiffar med klyftpotatis och tzatziki"
   },
   {
     "id": "gronsakslasagne",
@@ -2363,3 +2371,4 @@
     ]
   }
 ]
+

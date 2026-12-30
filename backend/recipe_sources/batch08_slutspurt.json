@@ -177,18 +177,19 @@
       "laktosfritt",
       "pescetariskt"
     ],
-    "image": "https://images.pexels.com/photos/8108069/pexels-photo-8108069.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/close-up-of-variety-of-rice-in-bowls-8108069/",
-    "imageCredit": "MART  PRODUCTION",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Pokébowl med lax och ris upplagd på tallrik",
+    "image": "assets/recipes/laxpoke-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Pokébowl med lax, ris, avokado, gurka, edamamebönor och dressing",
     "imageStatus": "ok",
     "labels": [
       "fisk",
       "helgmiddag",
       "lunch"
-    ]
+    ],
+    "imageTitle": "Pokébowl med lax, ris, avokado, gurka, edamamebönor och dressing"
   },
   {
     "id": "kikartscurry-snabb",
@@ -531,12 +532,12 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/36627079/pexels-photo-36627079.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/delicious-macaroni-and-ground-beef-dish-36627079/",
-    "imageCredit": "Valeria Boltneva",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Stuvade makaroner med falukorv upplagd på tallrik",
+    "image": "assets/recipes/krogarens-makaroner-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Mjölkstuvade makaroner med stekt falukorv och ketchup",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
@@ -546,7 +547,8 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Mjölkstuvade makaroner med stekt falukorv och ketchup"
   },
   {
     "id": "vegansk-chili-sin-carne",
@@ -1956,3 +1958,4 @@
     ]
   }
 ]
+

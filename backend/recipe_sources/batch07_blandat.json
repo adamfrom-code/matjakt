@@ -766,7 +766,15 @@
       "fisk",
       "helgmiddag",
       "snabbt"
-    ]
+    ],
+    "image": "assets/recipes/lax-i-ugn-fetaost-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Ugnsbakad lax med fetaost, körsbärstomater, spenat, ris och citron",
+    "imageStatus": "ok",
+    "imageTitle": "Ugnsbakad lax med fetaost, körsbärstomater, spenat, ris och citron"
   },
   {
     "id": "bankebiff",
@@ -1498,7 +1506,15 @@
       "fisk",
       "helgmiddag",
       "proteinrikt"
-    ]
+    ],
+    "image": "assets/recipes/torskrygg-ortstekt-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Örtbakad vit torsk med dill, gräslök, citron, kokt potatis och krämig sås",
+    "imageStatus": "ok",
+    "imageTitle": "Örtbakad vit torsk med dill, gräslök, citron, kokt potatis och krämig sås"
   },
   {
     "id": "halloumiburgare",
@@ -1681,7 +1697,15 @@
       "vegetariskt",
       "lunch",
       "mealprep"
-    ]
+    ],
+    "image": "assets/recipes/krispiga-kikartor-bowl-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Rostade kikärtor, matvete, sötpotatis och broccoli med tahinidressing",
+    "imageStatus": "ok",
+    "imageTitle": "Rostade kikärtor, matvete, sötpotatis och broccoli med tahinidressing"
   },
   {
     "id": "korv-med-rostad-potatis",
@@ -1932,18 +1956,19 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "https://images.pexels.com/photos/4210847/pexels-photo-4210847.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/fried-meat-cutlet-served-with-boiled-potatoes-and-salad-4210847/",
-    "imageCredit": "https://kaboompics.com/",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Wallenbergare med potatismos och ärtor upplagd på tallrik",
+    "image": "assets/recipes/wallenbergare-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Panerad kalvfärsbiff med potatismos, gröna ärtor och lingonsylt",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
       "kott",
       "helgmiddag"
-    ]
+    ],
+    "imageTitle": "Panerad kalvfärsbiff med potatismos, gröna ärtor och lingonsylt"
   },
   {
     "id": "aggwok-ris",
@@ -2128,3 +2153,4 @@
     ]
   }
 ]
+

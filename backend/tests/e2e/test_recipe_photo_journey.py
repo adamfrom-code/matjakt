@@ -71,6 +71,38 @@ class RecipePhotoDelivery(unittest.TestCase):
                 """, image)
                 self.assertGreaterEqual(width, 800)
 
+    def test_matjakt_illustrations_are_delivered_with_provenance(self):
+        page, url = self.visit()
+        page.goto(url)
+        ids = ("flaskpannkaka", "kaldolmar", "korvsoppa", "bonsoppa-tomat",
+               "dillkott", "morotsbiffar-tzatziki", "lax-i-ugn-fetaost",
+               "torskrygg-ortstekt", "krispiga-kikartor-bowl", "stekt-flask-loksas",
+               "bruna-bonor-flask", "flaskkotlett-artor", "kycklingklubbor-klyftpotatis",
+               "fiskbullar-dillsas", "pitepalt", "kottbullar-potatismos",
+               "makaroner-kottbullar", "raggmunk", "krogarens-makaroner", "laxpoke",
+                    "wallenbergare", "tacos-kottfars", "kottfarslimpa-graddsas", "korvgratang")
+        for rid in ids:
+            with self.subTest(recipe=rid):
+                response = page.request.get(f"{self.server.base}/api/recipes/{rid}")
+                self.assertTrue(response.ok)
+                recipe = response.json()["recipe"]
+                path = f"assets/recipes/{rid}-matjakt.jpg"
+                self.assertEqual(recipe["image"], path)
+                self.assertEqual(recipe["imageStatus"], "ok")
+                self.assertIn("AI-genererad illustration: Matjakt", recipe["imageAlt"])
+                file_response = page.request.get(f"{url}{path}")
+                self.assertTrue(file_response.ok)
+                self.assertIn("image/jpeg", file_response.headers["content-type"])
+                width = page.evaluate("""
+                    async url => {
+                      const image = new Image();
+                      image.src = url;
+                      await image.decode();
+                      return image.naturalWidth;
+                    }
+                """, path)
+                self.assertGreaterEqual(width, 640)
+
     def test_new_recipe_visible_in_card_detail_and_week(self):
         page, url = self.visit()
         page.goto(url)
@@ -109,7 +141,14 @@ class RecipePhotoDelivery(unittest.TestCase):
                             if row.get("id") == recipe_without_image:
                                 row.update(image=None, imageAlt=None, imageStatus="needs_image")
                         route.fulfill(response=upstream, json=data)
-                    page.route(re.compile(r"/api/(?:v1/)?recipes(?:[/?]|$)"), without_image)
+                    # Bara katalogen och receptet i det här provet behöver
+                    # manipuleras. Låt övriga detaljer passera utan fetch.
+                    pattern = re.compile(
+                        rf"/api/(?:v1/)?recipes(?:/{re.escape(recipe_without_image)})?(?:\?.*)?$")
+                    page.route(pattern, without_image)
+                    # Vänta på aktiva route-callbacks innan context.close.
+                    # Annars kan ett korrekt prov falla i teardown.
+                    self.addCleanup(page.unroute_all, behavior="wait")
                 page.goto(url)
                 recipe = page.request.get(f"{self.server.base}/api/recipes/{recipe_id}").json()["recipe"]
                 expect(page.locator("#recipePage h1")).to_have_text(recipe["name"])

@@ -65,8 +65,7 @@
    "tacobonor",
    "kvargbowl-kyckling",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -183,8 +182,7 @@
    "tacobonor",
    "kvargbowl-kyckling",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -282,19 +280,15 @@
  {
   "id": "korvgratang",
   "namn": "Korvgratäng med pasta",
-  "status": "REJECTED",
-  "skal": "delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling)",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
-   "fotografens_titel": "cheesy vegetable baked casserole in white dish"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/korvgratang-matjakt.jpg",
+   "beskrivning": "Pasta och falukorv i tomatsås med gratinerad ost"
   },
-  "delas_med": [
-   "tacogratang",
-   "kycklinggratang-broccoli",
-   "kottfarsgratang-mos",
-   "kassler-ananas-gratang"
-  ]
+  "delas_med": []
  },
  {
   "id": "korvstroganoff",
@@ -338,8 +332,7 @@
    "tacobonor",
    "kvargbowl-kyckling",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -509,8 +502,7 @@
    "tacobonor",
    "kvargbowl-kyckling",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -530,8 +522,7 @@
    "svartbonsbowl",
    "kvargbowl-kyckling",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -676,16 +667,15 @@
  {
   "id": "kottbullar-potatismos",
   "namn": "Köttbullar med potatismos och lingon",
-  "status": "REJECTED",
-  "skal": "fotot visar en köttbit (\"fried meat cutlet served with boiled potatoes and salad\"), rätten är färs",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/fried-meat-cutlet-served-with-boiled-potatoes-and-salad-4210847/",
-   "fotografens_titel": "fried meat cutlet served with boiled potatoes and salad"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kottbullar-potatismos-matjakt.jpg",
+   "beskrivning": "Stekta köttbullar med potatismos och lingonsylt"
   },
-  "delas_med": [
-   "wallenbergare"
-  ]
+  "delas_med": []
  },
  {
   "id": "spaghetti-kottfarssas",
@@ -702,16 +692,15 @@
  {
   "id": "tacos-kottfars",
   "namn": "Tacos med köttfärs och krispiga grönsaker",
-  "status": "REJECTED",
-  "skal": "generiskt matfoto (\"close up of tacos with assorted fillings and sauce\") - visar ingen bestämd rätt",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/close-up-of-tacos-with-assorted-fillings-and-sauce-28895976/",
-   "fotografens_titel": "close up of tacos with assorted fillings and sauce"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/tacos-kottfars-matjakt.jpg",
+   "beskrivning": "Mjuka tortillas med stekt färs, gurka, tomat, paprika, majs, ost och crème fraiche"
   },
-  "delas_med": [
-   "svarta-bonor-tacos"
-  ]
+  "delas_med": []
  },
  {
   "id": "pannkakor",
@@ -728,12 +717,13 @@
  {
   "id": "kottfarslimpa-graddsas",
   "namn": "Köttfärslimpa med gräddsås",
-  "status": "REJECTED",
-  "skal": "fotot visar ägg (\"delicious meatloaf with egg and zesty potatoes\"), rätten är färs",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/delicious-meatloaf-with-egg-and-zesty-potatoes-31673752/",
-   "fotografens_titel": "delicious meatloaf with egg and zesty potatoes"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kottfarslimpa-graddsas-matjakt.jpg",
+   "beskrivning": "Baconlindad köttfärslimpa med kokt potatis och gräddsås"
   },
   "delas_med": []
  },
@@ -837,8 +827,7 @@
    "svartbonsbowl",
    "tacobonor",
    "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -1083,11 +1072,13 @@
  {
   "id": "dillkott",
   "namn": "Dillkött med kokt potatis",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/dillkott-matjakt.jpg",
+   "beskrivning": "Mört nötkött och morötter i ljus dillsås med kokt potatis"
   },
   "delas_med": []
  },
@@ -1119,12 +1110,13 @@
  {
   "id": "raggmunk",
   "namn": "Raggmunk med fläsk och lingon",
-  "status": "REJECTED",
-  "skal": "fotot visar fisk (\"fresh salmon on white ceramic plate\"), rätten är fläsk",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/fresh-salmon-on-white-ceramic-plate-10895779/",
-   "fotografens_titel": "fresh salmon on white ceramic plate"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/raggmunk-matjakt.jpg",
+   "beskrivning": "Gyllenbruna raggmunkar av riven potatis med stekt sidfläsk och lingonsylt"
   },
   "delas_med": []
  },
@@ -1486,8 +1478,7 @@
    "svartbonsbowl",
    "tacobonor",
    "kvargbowl-kyckling",
-   "biffbowl-teriyaki",
-   "laxpoke"
+   "biffbowl-teriyaki"
   ]
  },
  {
@@ -1741,9 +1732,7 @@
    "kallankning": "https://www.pexels.com/photo/close-up-of-tacos-with-assorted-fillings-and-sauce-28895976/",
    "fotografens_titel": "close up of tacos with assorted fillings and sauce"
   },
-  "delas_med": [
-   "tacos-kottfars"
-  ]
+  "delas_med": []
  },
  {
   "id": "blomkalscurry",
@@ -1786,11 +1775,13 @@
  {
   "id": "morotsbiffar-tzatziki",
   "namn": "Morots- och halloumibiffar med tzatziki",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/morotsbiffar-tzatziki-matjakt.jpg",
+   "beskrivning": "Gyllene morots- och halloumibiffar med klyftpotatis och tzatziki"
   },
   "delas_med": []
  },
@@ -1823,8 +1814,7 @@
    "svartbonsbowl",
    "tacobonor",
    "kvargbowl-kyckling",
-   "kyckling-shawarma-bowl",
-   "laxpoke"
+   "kyckling-shawarma-bowl"
   ]
  },
  {
@@ -2018,14 +2008,13 @@
   "id": "tacogratang",
   "namn": "Tacogratäng med tortillachips",
   "status": "REJECTED",
-  "skal": "delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling)",
+  "skal": "delas av 4 recept med olika huvudprotein (fläsk, färs, kyckling)",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
    "fotografens_titel": "cheesy vegetable baked casserole in white dish"
   },
   "delas_med": [
-   "korvgratang",
    "kycklinggratang-broccoli",
    "kottfarsgratang-mos",
    "kassler-ananas-gratang"
@@ -2120,11 +2109,13 @@
  {
   "id": "lax-i-ugn-fetaost",
   "namn": "Laxform med fetaost och körsbärstomater",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/lax-i-ugn-fetaost-matjakt.jpg",
+   "beskrivning": "Ugnsbakad lax med fetaost, körsbärstomater, spenat, ris och citron"
   },
   "delas_med": []
  },
@@ -2218,11 +2209,13 @@
  {
   "id": "torskrygg-ortstekt",
   "namn": "Örtbakad torskrygg",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/torskrygg-ortstekt-matjakt.jpg",
+   "beskrivning": "Örtbakad vit torsk med dill, gräslök, citron, kokt potatis och krämig sås"
   },
   "delas_med": []
  },
@@ -2241,11 +2234,13 @@
  {
   "id": "krispiga-kikartor-bowl",
   "namn": "Bowl med krispiga kikärtor och tahinidressing",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/krispiga-kikartor-bowl-matjakt.jpg",
+   "beskrivning": "Rostade kikärtor, matvete, sötpotatis och broccoli med tahinidressing"
   },
   "delas_med": []
  },
@@ -2276,16 +2271,15 @@
  {
   "id": "wallenbergare",
   "namn": "Wallenbergare med potatismos och ärtor",
-  "status": "GOOD_VARIANT-KANDIDAT",
-  "skal": "delas av 2 recept med samma rättyp; högst ett kan vara EXACT",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/fried-meat-cutlet-served-with-boiled-potatoes-and-salad-4210847/",
-   "fotografens_titel": "fried meat cutlet served with boiled potatoes and salad"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/wallenbergare-matjakt.jpg",
+   "beskrivning": "Panerad kalvfärsbiff med potatismos, gröna ärtor och lingonsylt"
   },
-  "delas_med": [
-   "kottbullar-potatismos"
-  ]
+  "delas_med": []
  },
  {
   "id": "aggwok-ris",
@@ -2329,23 +2323,15 @@
  {
   "id": "laxpoke",
   "namn": "Pokébowl med lax och ris",
-  "status": "REJECTED",
-  "skal": "generiskt matfoto (\"close up of variety of rice in bowls\") - visar ingen bestämd rätt",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/close-up-of-variety-of-rice-in-bowls-8108069/",
-   "fotografens_titel": "close up of variety of rice in bowls"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/laxpoke-matjakt.jpg",
+   "beskrivning": "Pokébowl med lax, ris, avokado, gurka, edamamebönor och dressing"
   },
-  "delas_med": [
-   "bonbowlmatvete",
-   "halloumibowl",
-   "kycklingmatvete",
-   "svartbonsbowl",
-   "tacobonor",
-   "kvargbowl-kyckling",
-   "kyckling-shawarma-bowl",
-   "biffbowl-teriyaki"
-  ]
+  "delas_med": []
  },
  {
   "id": "kikartscurry-snabb",
@@ -2390,16 +2376,15 @@
  {
   "id": "krogarens-makaroner",
   "namn": "Stuvade makaroner med falukorv",
-  "status": "REJECTED",
-  "skal": "fotot visar nöt (\"delicious macaroni and ground beef dish\"), rätten är korv",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/delicious-macaroni-and-ground-beef-dish-36627079/",
-   "fotografens_titel": "delicious macaroni and ground beef dish"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/krogarens-makaroner-matjakt.jpg",
+   "beskrivning": "Mjölkstuvade makaroner med stekt falukorv och ketchup"
   },
-  "delas_med": [
-   "makaroner-kottbullar"
-  ]
+  "delas_med": []
  },
  {
   "id": "vegansk-chili-sin-carne",
@@ -2766,11 +2751,13 @@
  {
   "id": "stekt-flask-loksas",
   "namn": "Stekt fläsk med löksås och potatis",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/stekt-flask-loksas-matjakt.jpg",
+   "beskrivning": "Stekta skivor sidfläsk med kokt potatis och krämig löksås"
   },
   "delas_med": []
  },
@@ -2789,16 +2776,15 @@
  {
   "id": "makaroner-kottbullar",
   "namn": "Makaroner och köttbullar",
-  "status": "REJECTED",
-  "skal": "fotot visar nöt (\"delicious macaroni and ground beef dish\"), rätten är färs",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/delicious-macaroni-and-ground-beef-dish-36627079/",
-   "fotografens_titel": "delicious macaroni and ground beef dish"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/makaroner-kottbullar-matjakt.jpg",
+   "beskrivning": "Kokta makaroner och stekta köttbullar med ketchup och gurkskivor"
   },
-  "delas_med": [
-   "krogarens-makaroner"
-  ]
+  "delas_med": []
  },
  {
   "id": "kramig-kycklinggryta",
@@ -2847,14 +2833,13 @@
   "id": "kycklinggratang-broccoli",
   "namn": "Kycklinggratäng med broccoli",
   "status": "REJECTED",
-  "skal": "delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling)",
+  "skal": "delas av 4 recept med olika huvudprotein (fläsk, färs, kyckling)",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
    "fotografens_titel": "cheesy vegetable baked casserole in white dish"
   },
   "delas_med": [
-   "korvgratang",
    "tacogratang",
    "kottfarsgratang-mos",
    "kassler-ananas-gratang"
@@ -2888,33 +2873,39 @@
  {
   "id": "bruna-bonor-flask",
   "namn": "Bruna bönor med stekt fläsk",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/bruna-bonor-flask-matjakt.jpg",
+   "beskrivning": "Bruna bönor med stekt sidfläsk och kokt potatis"
   },
   "delas_med": []
  },
  {
   "id": "flaskkotlett-artor",
   "namn": "Stekt fläskkotlett med potatis och ärtor",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/flaskkotlett-artor-matjakt.jpg",
+   "beskrivning": "Stekt fläskkotlett med kokt potatis, gröna ärtor och steksky"
   },
   "delas_med": []
  },
  {
   "id": "kycklingklubbor-klyftpotatis",
   "namn": "Kycklingklubbor i ugn med klyftpotatis",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kycklingklubbor-klyftpotatis-matjakt.jpg",
+   "beskrivning": "Ugnsstekta kycklingklubbor med klyftpotatis och gräslöksdipp"
   },
   "delas_med": []
  },
@@ -2962,11 +2953,13 @@
  {
   "id": "fiskbullar-dillsas",
   "namn": "Fiskbullar i dillsås med potatis",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/fiskbullar-dillsas-matjakt.jpg",
+   "beskrivning": "Ljusa fiskbullar i dillsås med kokt potatis och gröna ärtor"
   },
   "delas_med": []
  },
@@ -3070,14 +3063,13 @@
   "id": "kottfarsgratang-mos",
   "namn": "Köttfärsgratäng med potatismos",
   "status": "REJECTED",
-  "skal": "delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling)",
+  "skal": "delas av 4 recept med olika huvudprotein (fläsk, färs, kyckling)",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
    "fotografens_titel": "cheesy vegetable baked casserole in white dish"
   },
   "delas_med": [
-   "korvgratang",
    "tacogratang",
    "kycklinggratang-broccoli",
    "kassler-ananas-gratang"
@@ -3086,11 +3078,13 @@
  {
   "id": "pitepalt",
   "namn": "Pitepalt med fläsk",
-  "status": "MISSING",
-  "skal": "ingen bild i källan",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": null,
-   "kallankning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/pitepalt-matjakt.jpg",
+   "beskrivning": "Pitepalt med synlig fläskfyllning, smör och lingonsylt"
   },
   "delas_med": []
  },
@@ -3129,14 +3123,13 @@
   "id": "kassler-ananas-gratang",
   "namn": "Kasslergratäng med ananas och ris",
   "status": "REJECTED",
-  "skal": "delas av 5 recept med olika huvudprotein (fläsk, färs, korv, kyckling)",
+  "skal": "delas av 4 recept med olika huvudprotein (fläsk, färs, kyckling)",
   "bevis": {
    "kalla": "Pexels",
    "kallankning": "https://www.pexels.com/photo/cheesy-vegetable-baked-casserole-in-white-dish-32039641/",
    "fotografens_titel": "cheesy vegetable baked casserole in white dish"
   },
   "delas_med": [
-   "korvgratang",
    "tacogratang",
    "kycklinggratang-broccoli",
    "kottfarsgratang-mos"
