@@ -55,7 +55,7 @@ import { ritaPlanval, synkaValet } from "./src/views/premiumskarmen.js";
 // hur StoreKits pris läggs ovanpå serverns) bor i modulen och prövas i node;
 // här nedanför finns bara tillstånd och anropen mot pluginet.
 import { MANAGE_SUBSCRIPTIONS_URL, PENDING_TEXT, PLUGIN_NAME as STOREKIT_PLUGIN, isPending, isUserCancelled, overlayStoreKitPrices, planForProduct, productIdentifiers, purchaseOptions, restorableTransactions, storeKitActive as storeKitActiveFor } from "./src/services/apple-iap.js";
-import { adjustInventory, fetchHousehold, fetchNotifications, forgetPushSubscription, joinHousehold, markAtHome, markPurchased, previewInvite, removeInventoryItem, replaceWeekItems, savePushSubscription, setShoppingStatus, syncHousehold, undoShoppingAction, upsertInventoryItem, upsertShoppingItem } from "./src/api/household.js";
+import { adjustInventory, fetchHousehold, fetchNotifications, forgetPushSubscription, joinHousehold, markAtHome, markPurchased, previewInvite, removeInventoryItem, replaceWeekItems, saveHouseholdDoc, savePushSubscription, setShoppingStatus, syncHousehold, undoShoppingAction, upsertInventoryItem, upsertShoppingItem } from "./src/api/household.js";
 import { ALREADY_HAVE, NEED_TO_BUY, PURCHASED, REMOVED, applyLocalRow, applySync, emptyHouseholdState, foldName, householdDietary, inventoryNames, inventoryRows, pantryAmountsFor, pantryEntriesFor, shoppingKey, shoppingRows } from "./src/services/household-state.js";
 import { categoryFor } from "./src/services/categories.js";
 import { SWAP_INTENTS, pantryOverlap, rankSwapOptions, recentlyEatenPenalty, swapCostText, swapReasonText, weekCostAlert } from "./src/services/swap.js";
@@ -63,6 +63,7 @@ import { recordWeekSaving, weekKeyFor } from "./src/services/savings-log.js";
 import { budgetScopeText as budgetScopeFor } from "./src/services/budget-scope.js";
 import { planWarning } from "./src/services/plan-warning.js";
 import { calendarWeekKey, createLocalMatmotet } from "./src/services/matmotet-panel.js";
+import { createSharedMatmotet, mayPushSharedShopping, canApplySharedPlan } from "./src/services/matmotet-shared.js";
 import { ASSUMED_STATE, assumedHomeItems, assumedState } from "./src/services/assumed-home.js";
 import { takeUrlTokens } from "./src/services/url-tokens.js";
 import { notificationIntent, syncWeeklyPush } from "./src/services/weekly-push.js";
@@ -533,16 +534,23 @@ function removePantryItem(entry) {
 const HOUSEHOLD_POLL_MS = 20000;
 let householdPollTimer = null;
 let householdPullInFlight = false;
+let sharedWeekReadyHousehold = null;
 
 async function pullHousehold(force = false) {
   if (!state.authToken || !householdActive()) return;
   if (householdPullInFlight && !force) return;
   householdPullInFlight = true;
   try {
-    const payload = await syncHousehold(state.authToken, state.household.revision);
+    const householdId = state.household.id;
+    const shared = sharedMatmotetEnabled();
+    const payload = await syncHousehold(state.authToken, shared ? 0 : state.household.revision);
+    if (state.household.id !== householdId) return;
     const before = state.household.revision;
+    const beforeWeek = state.household.docs?.week?.revision;
+    const wasReady = sharedWeekReadyHousehold === householdId;
     state.household = applySync(state.household, payload);
-    if (state.household.revision !== before) render();
+    if (shared) sharedWeekReadyHousehold = householdId;
+    if (state.household.revision !== before || (shared && (!wasReady || state.household.docs?.week?.revision !== beforeWeek))) render();
   } catch (error) {
     // 404 = kontot är inte längre med i hushållet (utkastad, eller lämnade
     // från en annan enhet). Appen faller tillbaka till enhetens egen data
@@ -570,6 +578,7 @@ function startHouseholdSync() {
 
 async function loadHousehold() {
   if (!state.authToken) { state.household = emptyHouseholdState(); startHouseholdSync(); return; }
+  sharedWeekReadyHousehold = null;
   try {
     const { household } = await fetchHousehold(state.authToken);
     if (household) {
@@ -595,6 +604,8 @@ let weekPushTimer = null;
 let lastWeekPushKey = null;
 function pushWeekToHousehold({ onlyIfEmpty = false } = {}) {
   if (!householdActive()) return;
+  if (!mayPushMeetingShopping()) { clearTimeout(weekPushTimer); return; }
+  const scope = state.household.id;
   const items = aggregateShopping(plannedRecipes()).map(item => ({
     name: item.namn, amount: item.total, unit: item.unit,
     category: categoryFor(item.namn, databaseItemFor(item.namn)?.category),
@@ -610,6 +621,12 @@ function pushWeekToHousehold({ onlyIfEmpty = false } = {}) {
   if (key === lastWeekPushKey) return;
   clearTimeout(weekPushTimer);
   weekPushTimer = setTimeout(() => {
+    if (state.household.id !== scope || !mayPushMeetingShopping()) return;
+    // En redan köad lista får inte vinna mot ett senare receptbyte.
+    if (sharedMatmotetEnabled() && JSON.stringify(aggregateShopping(plannedRecipes()).map(item => ({
+      name: item.namn, amount: item.total, unit: item.unit,
+      category: categoryFor(item.namn, databaseItemFor(item.namn)?.category),
+    }))) !== key) return;
     lastWeekPushKey = key;
     replaceWeekItems(state.authToken, items)
       .then(payload => { state.household = applySync(state.household, payload); render(); })
@@ -2210,25 +2227,36 @@ function renderWeekSummary(selected, shoppingItems, total) {
     + (facts.total != null ? `<p class="week-summary-total">Beräknad matkasse ${money(facts.total)}</p>` : "");
 }
 
-// V1c: endast en lokal, uttrycklig pilot tills synk av Matmötets utkast och
-// gemensam veckomeny är verifierad. Kandidater hämtas ur samma planerare.
+// V1e: separat avstängd delningspilot. Den kräver serverns versionsvillkor
+// (#280) och behåller den lokala piloten (#277) oförändrad som reserv.
+function sharedMatmotetEnabled() { return flagga("hushall.matmotet") && flagga("hushall.matmotet.synk"); }
 function matmotetContext() {
   const me = state.household?.members?.find(member => member.isMe);
-  if (!flagga("hushall.matmotet") || !householdActive() || state.household.role !== "admin" || !me?.userId) return null;
+  if (!flagga("hushall.matmotet") || !householdActive() || !me?.userId) return null;
+  const shared = sharedMatmotetEnabled();
+  const canManage = state.household.role === "admin";
+  if (!shared && !canManage) return null;
   const { candidates } = weekPlanCandidates();
   return {
     scope: `${state.household.id}:${me.userId}`,
-    currentMemberId: me.userId,
-    canManage: true,
-    weekKey: calendarWeekKey(),
-    currentPlan: state.weekPlan,
+    currentMemberId: me.userId, canManage,
+    weekKey: calendarWeekKey(), currentPlan: state.weekPlan,
     maxDinners: Math.min(maxDinners(), state.middagar),
-    members: state.household.members,
-    candidates,
+    members: state.household.members, candidates,
     eligibleRecipeIds: candidates.map(recipe => recipe.id),
+    entry: state.household.docs?.week,
+    entryKnown: sharedWeekReadyHousehold === state.household.id,
   };
 }
-const matmotetPanel = createLocalMatmotet({ onApprove: plan => {
+function mayPushMeetingShopping() {
+  if (!sharedMatmotetEnabled()) return true;
+  if (state.household.role !== "admin" || sharedWeekReadyHousehold !== state.household.id) return false;
+  return mayPushSharedShopping(state.household.docs?.week, {
+    canManage: state.household.role === "admin", weekKey: calendarWeekKey(),
+    currentPlan: state.weekPlan,
+  });
+}
+function applyMeetingPlan(plan) {
   // Behåll uppgifterna för dagarna och inköpslistans markeringar: det här
   // är redigering av en befintlig vecka, inte "Skapa ny vecka".
   if (state.weekPlan.join() === plan.join()) return;
@@ -2239,22 +2267,54 @@ const matmotetPanel = createLocalMatmotet({ onApprove: plan => {
   clearPriceSnapshots();
   saveState();
   render();
-}});
+}
+const matmotetPanel = createLocalMatmotet({ onApprove: applyMeetingPlan });
+const sharedMatmotetPanel = createSharedMatmotet({
+  save: (context, body, expectedRevision) => {
+    if (matmotetContext()?.scope !== context.scope) throw new Error("Hushållet har ändrats");
+    return saveHouseholdDoc(state.authToken, "week", body, {
+      expectedRevision, ready: body.kind === "approved", subject: "Matmötet",
+    });
+  },
+  refresh: async context => {
+    // Hämta alla dokument: en annan rads senare revision får inte dölja
+    // veckodokumentet när en konflikt ska lösas.
+    const payload = await syncHousehold(state.authToken, 0);
+    if (matmotetContext()?.scope !== context.scope) throw new Error("Hushållet har ändrats");
+    state.household = applySync(state.household, payload);
+    sharedWeekReadyHousehold = state.household.id;
+    render();
+  },
+  onSaved: (context, entry) => {
+    if (matmotetContext()?.scope !== context.scope) return;
+    // Kvittot gäller dokumentet, inte hela hushållet. Flytta därför inte
+    // hushållets synkmarkör förbi andra medlemmars ändringar.
+    state.household = applySync(state.household, {docs:{week:entry}});
+    render();
+  },
+  onApply: (context, plan) => {
+    const current = matmotetContext();
+    if (current?.scope !== context.scope || current.entry?.revision !== context.entry?.revision || !canApplySharedPlan(plan,current)) return;
+    applyMeetingPlan(plan);
+  },
+  onChange: () => renderMatmotetPanel(),
+});
+const activeMatmotetPanel = () => sharedMatmotetEnabled() ? sharedMatmotetPanel : matmotetPanel;
 function renderMatmotetPanel() {
   const summary = $("weekSummary");
   if (!summary) return;
   let panel = $("matmotetLocalPanel");
-  const content = matmotetPanel.markup(matmotetContext());
+  const content = activeMatmotetPanel().markup(matmotetContext());
   if (!panel && !content) return;
   if (!panel) {
     panel = document.createElement("section");
     panel.id = "matmotetLocalPanel";
-    panel.setAttribute("aria-label", "Matmötet på samma skärm");
+    panel.setAttribute("aria-label", "Matmötet");
     summary.after(panel);
     panel.onclick = event => {
       const button = event.target.closest("[data-matmote-action]");
       if (!button || !panel.contains(button)) return;
-      matmotetPanel.act(matmotetContext(), button.dataset);
+      activeMatmotetPanel().act(matmotetContext(), button.dataset);
       renderMatmotetPanel();
     };
   }
@@ -3530,6 +3590,7 @@ function openDeeplink(deeplink) {
 // låg familjens vecka, lista och skafferi kvar på skärmen efter utloggning -
 // och nästa person som loggade in på enheten såg dem.
 function clearHouseholdSession() {
+  sharedWeekReadyHousehold = null;
   state.household = emptyHouseholdState();
   state.notisInstallningar = null;
   state.pushPublicKey = "";
