@@ -9,7 +9,8 @@
 // med test, i ett eget paket.
 
 export const FLAGGOR = Object.freeze({
-  "hushall.matmotet": false,    // V1c: lokal pilot av Matmötet, ännu inte hushållssynk
+  "hushall.matmotet": false,    // V1c: lokal pilot av Matmötet
+  "hushall.matmotet.synk": false, // V1e: kräver #280 och verkligt tvåenhetstest
   "hushall.medlemmar": false,   // S: personer härleds ur medlemmarna (kind + portionsfaktor)
   "vecka.narvaro": false,       // T: vem äter hemma, per dag
   "vecka.rester": false,        // AA: rester som middag

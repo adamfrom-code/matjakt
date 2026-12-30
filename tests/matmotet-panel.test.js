@@ -87,6 +87,6 @@ test("V1c: piloten är av som standard och Vecka-vyn använder panelens faktiska
   assert.match(app, /createLocalMatmotet\(/);
   assert.match(app, /renderMatmotetPanel\(\);/);
   assert.match(app, /flagga\("hushall.matmotet"\)/);
-  assert.match(app, /matmotetPanel\.act\(matmotetContext\(\), button\.dataset\)/);
+  assert.match(app, /activeMatmotetPanel\(\)\.act\(matmotetContext\(\), button\.dataset\)/);
   assert.match(app, /setWeekPlan\(plan\)/);
 });
