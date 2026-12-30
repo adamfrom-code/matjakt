@@ -11,6 +11,8 @@ veckoförslag tas fram. Ett gammalt möte får inte ersätta en ändrad vecka.
 Vid tillämpning behöver planerarens aktuella recepturval kontrolleras igen.
 Veckans omfattning bevaras. Dagar utan tilldelning behåller befintliga rätter.
 
-17 riktade Node-tester gröna samt syntaxkontroll. Detta paket är inte
+21 riktade Node-tester gröna samt syntaxkontroll. Även UI-handlingarnas
+adapter finns; separat lokalt kombinationsprov använde den riktiga vyns
+knappattribut och gick igenom sju handlingar fram till veckoförslaget. Detta paket är inte
 kopplat till hushållsservern, pushnotiser eller vyn och utgör inte ett färdigt
 Matmöte. Full CI och mobilflöde återstår. Ingen produktionsändring.
