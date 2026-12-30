@@ -62,6 +62,7 @@ import { SWAP_INTENTS, pantryOverlap, rankSwapOptions, recentlyEatenPenalty, swa
 import { recordWeekSaving, weekKeyFor } from "./src/services/savings-log.js";
 import { budgetScopeText as budgetScopeFor } from "./src/services/budget-scope.js";
 import { planWarning } from "./src/services/plan-warning.js";
+import { calendarWeekKey, createLocalMatmotet } from "./src/services/matmotet-panel.js";
 import { ASSUMED_STATE, assumedHomeItems, assumedState } from "./src/services/assumed-home.js";
 import { takeUrlTokens } from "./src/services/url-tokens.js";
 import { notificationIntent, syncWeeklyPush } from "./src/services/weekly-push.js";
@@ -2209,8 +2210,66 @@ function renderWeekSummary(selected, shoppingItems, total) {
     + (facts.total != null ? `<p class="week-summary-total">Beräknad matkasse ${money(facts.total)}</p>` : "");
 }
 
+// V1c: endast en lokal, uttrycklig pilot tills synk av Matmötets utkast och
+// gemensam veckomeny är verifierad. Kandidater hämtas ur samma planerare.
+function matmotetContext() {
+  const me = state.household?.members?.find(member => member.isMe);
+  if (!flagga("hushall.matmotet") || !householdActive() || state.household.role !== "admin" || !me?.userId) return null;
+  const { candidates } = weekPlanCandidates();
+  return {
+    scope: `${state.household.id}:${me.userId}`,
+    currentMemberId: me.userId,
+    canManage: true,
+    weekKey: calendarWeekKey(),
+    currentPlan: state.weekPlan,
+    maxDinners: Math.min(maxDinners(), state.middagar),
+    members: state.household.members,
+    candidates,
+    eligibleRecipeIds: candidates.map(recipe => recipe.id),
+  };
+}
+const matmotetPanel = createLocalMatmotet({ onApprove: plan => {
+  // Behåll uppgifterna för dagarna och inköpslistans markeringar: det här
+  // är redigering av en befintlig vecka, inte "Skapa ny vecka".
+  if (state.weekPlan.join() === plan.join()) return;
+  const narvaro = [...state.narvaro];
+  setWeekPlan(plan);
+  state.narvaro = narvaro;
+  state.valda = new Set(plan.filter(Boolean));
+  clearPriceSnapshots();
+  saveState();
+  render();
+}});
+function renderMatmotetPanel() {
+  const summary = $("weekSummary");
+  if (!summary) return;
+  let panel = $("matmotetLocalPanel");
+  const content = matmotetPanel.markup(matmotetContext());
+  if (!panel && !content) return;
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "matmotetLocalPanel";
+    panel.setAttribute("aria-label", "Matmötet på samma skärm");
+    summary.after(panel);
+    panel.onclick = event => {
+      const button = event.target.closest("[data-matmote-action]");
+      if (!button || !panel.contains(button)) return;
+      matmotetPanel.act(matmotetContext(), button.dataset);
+      renderMatmotetPanel();
+    };
+  }
+  panel.hidden = !content;
+  // Pollning/prissynk får inte stänga en öppen tilldelningsmeny eller
+  // flytta tangentbordsfokus om Matmötets data faktiskt är oförändrade.
+  if (panel.dataset.markup !== content) {
+    panel.dataset.markup = content;
+    panel.innerHTML = content;
+  }
+}
+
 function renderWeekOverview(selected, shoppingItems, total) {
   renderWeekSummary(selected, shoppingItems, total);
+  renderMatmotetPanel();
   // L2 · VECKAN ÄR SJU RADER OCH EN SUMMERING (design D, telefon 2).
   //
   // Ögonbrynet säger vilken vecka det är. "Mån" är sant varje vecka; ett

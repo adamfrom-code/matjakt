@@ -125,7 +125,7 @@ export function approvedPlan(meeting, { weekKey, currentPlan, eligibleRecipeIds,
 }
 
 /** Presentationsmodell utan e-post, priser eller privata profilfält. */
-export function meetingViewModel(meeting, { currentMemberId, canManage = false } = {}) {
+export function meetingViewModel(meeting, { currentMemberId, canManage = false, localFamilyTable = false } = {}) {
   if (!meeting) return { active: false, canStart: Boolean(canManage), days: [], memberOptions: [], canApproveWeek: false, completedCount: 0, assignedCount: 0 };
   const id = idOf(currentMemberId);
   const assigned = meeting.days.filter(row => row.assignedMemberId !== null);
@@ -140,7 +140,9 @@ export function meetingViewModel(meeting, { currentMemberId, canManage = false }
       ...row,
       options: row.options.map(option => ({ ...option })),
       assignedName: meeting.memberOptions.find(member => member.id === row.assignedMemberId)?.name || "",
-      canChoose: id !== null && id === row.assignedMemberId,
+      // Lokalt familjebord: vuxen håller i en gemensam skärm och
+      // samlar alla önskemål. Det här används inte som en kontoroll.
+      canChoose: Boolean(row.assignedMemberId && ((id !== null && id === row.assignedMemberId) || (localFamilyTable && canManage))),
       canAssign: Boolean(canManage && row.options.length && (row.assignedMemberId || meeting.basePlan[row.dayIndex] || usedSlots(meeting) < meeting.maxDinners)),
       canReview: Boolean(canManage && row.status === "submitted"),
     })),
