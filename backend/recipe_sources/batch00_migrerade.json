@@ -1800,10 +1800,10 @@
       }
     ],
     "instructions": [
-      "Sätt ugnen på 225 grader. Koka pastan två minuter kortare än paketet säger.",
-      "Tärna korven och stek den med färg.",
-      "Blanda pasta, korv och krossade tomater i en ugnsform. Salta.",
-      "Toppa med riven ost och gratinera i 15 minuter tills osten fått färg."
+      "Sätt ugnen på 225 grader. Koka pastan två minuter kortare än förpackningen anger.",
+      "Tärna falukorven och stek den i olja tills den fått färg.",
+      "Blanda avrunnen pasta, korv och krossade tomater i en ugnsform. Smaka av med salt och kryddor från skafferiet.",
+      "Strö över den rivna osten och gratinera i cirka 15 minuter tills osten fått färg."
     ],
     "allergens": [
       "gluten",
@@ -1882,11 +1882,11 @@
       }
     ],
     "instructions": [
-      "Koka riset enligt anvisningen.",
-      "Strimla korven och stek den gyllene i smör.",
+      "Koka riset enligt anvisningen på förpackningen.",
+      "Strimla falukorven och stek den i en panna med släpplätt beläggning tills den får färg; använd korvens eget fett.",
       "Rör ner tomatpurén och låt fräsa en minut.",
-      "Häll i grädden och sjud i fem minuter tills såsen tjocknat.",
-      "Smaka av med salt och peppar och servera med riset."
+      "Häll i grädden och låt såsen sjuda i cirka fem minuter. Smaka av med salt och peppar.",
+      "Servera korvstroganoffen med riset."
     ],
     "allergens": [
       "laktos"
@@ -1970,14 +1970,15 @@
       }
     ],
     "instructions": [
-      "Koka riset enligt anvisningen.",
-      "Pressa tofun torr, tärna den och stek den krispig i het olja. Lägg åt sidan.",
-      "Woka grönsakerna ett par minuter.",
-      "Vänd tillbaka tofun, häll i sojan och låt allt glaseras.",
-      "Servera över riset, gärna med sesamfrön."
+      "Koka riset enligt förpackningen.",
+      "Pressa tofun torr, tärna den och stek den krispig i olja. Lyft över tofun på en tallrik.",
+      "Skala och finhacka vitlöken. Woka grönsakerna och tillsätt vitlöken mot slutet.",
+      "Vänd ner tofun igen, tillsätt sojan och låt allt bli varmt.",
+      "Strö över sesamfröna och servera med riset."
     ],
     "allergens": [
-      "soja"
+      "soja",
+      "sesam"
     ],
     "dietFlags": [
       "veganskt"
@@ -2085,7 +2086,7 @@
     "id": "fiskpasta",
     "slug": "kramig-fiskpasta",
     "name": "Krämig fiskpasta",
-    "description": "Krämig pasta med torsk, crème fraiche och citron. Fiskmiddag som även fiskskeptiker äter.",
+    "description": "Krämig pasta med torsk, crème fraiche och citron. Tina fisken enligt förpackningen före tillagning; eventuell upptiningstid ingår inte i receptets angivna tid.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -2135,11 +2136,11 @@
       }
     ],
     "instructions": [
-      "Koka pastan al dente.",
-      "Skär den tinade torsken i bitar och salta.",
-      "Värm crème fraichen i en djup panna med rivet citronskal.",
-      "Lägg i fisken och sjud i 3-4 minuter tills den precis går isär.",
-      "Vänd försiktigt ner pastan och smaka av med citronsaft och salt."
+      "Tina torsken enligt förpackningen före tillagningen. Koka pastan enligt förpackningen.",
+      "Skär den tinade torsken i jämnstora bitar och salta.",
+      "Värm crème fraichen i en djup panna med finrivet citronskal.",
+      "Lägg i fisken och låt den sjuda försiktigt tills den är genomlagad och lätt går isär.",
+      "Vänd försiktigt ner den avrunna pastan. Smaka av med citronsaft, salt och peppar."
     ],
     "allergens": [
       "fisk",
@@ -2335,7 +2336,7 @@
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
-    "cookTime": 15,
+    "cookTime": 20,
     "totalTime": 30,
     "nutrition": {
       "kcal": 498.0,
@@ -2398,10 +2399,11 @@
       }
     ],
     "instructions": [
-      "Bryn färsen ordentligt i olja.",
-      "Häll i krossade tomater och sjud i 15 minuter.",
-      "Smaka av med salt, peppar och basilika.",
-      "Koka pastan och servera med såsen."
+      "Koka pastan enligt förpackningen medan du gör såsen.",
+      "Skala och finhacka löken och vitlöken. Stek löken i olja tills den mjuknat; rör ner vitlöken sista minuten.",
+      "Tillsätt köttfärsen och bryn den ordentligt. Dela färsen med stekspaden så att den blir smulig.",
+      "Häll i krossade tomater, krydda med salt, peppar och hackad basilika. Låt puttra i 10–15 minuter.",
+      "Häll av pastan och servera med köttfärssåsen."
     ],
     "allergens": [
       "gluten"
@@ -2644,10 +2646,10 @@
       }
     ],
     "instructions": [
-      "Sätt ugnen på 225 grader. Koka pastan två minuter kortare än paketet säger.",
-      "Skiva purjolöken och fräs den mjuk i smör.",
-      "Blanda pasta, purjolök och grädde i en ugnsform. Salta.",
-      "Toppa med riven ost och gratinera i 15-20 minuter tills ytan fått färg."
+      "Sätt ugnen på 225 grader. Koka pastan två minuter kortare än förpackningen anger.",
+      "Skölj purjolöken noga och skär den i tunna skivor. Låt den sjuda i grädden några minuter tills den börjar mjukna.",
+      "Blanda avrunnen pasta med purjolök och grädde i en ugnsform. Smaka av med salt och peppar.",
+      "Toppa med all den rivna osten och gratinera i 15–20 minuter tills osttäcket är gyllene."
     ],
     "allergens": [
       "gluten",
@@ -3919,11 +3921,10 @@
       }
     ],
     "instructions": [
-      "Koka riset enligt anvisningen.",
-      "Fräs vegofärsen i olja.",
-      "Lägg i strimlad paprika och stek ett par minuter.",
-      "Häll i krossade tomater och sjud i 10 minuter.",
-      "Smaka av med salt och servera över riset."
+      "Koka riset enligt förpackningen.",
+      "Strimla paprikan och fräs vegofärsen i olja enligt förpackningens anvisning.",
+      "Tillsätt paprikan och de kryddor du vill använda från skafferiet. Stek ett par minuter.",
+      "Rör ner krossade tomater och sjud grytan i cirka tio minuter. Smaka av med salt och servera med riset."
     ],
     "allergens": [
       "soja"
