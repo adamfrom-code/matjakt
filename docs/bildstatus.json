@@ -995,16 +995,15 @@
  {
   "id": "bonsoppa-tomat",
   "namn": "Bönsoppa med tomat och vitlök",
-  "status": "REJECTED",
-  "skal": "delas av 2 recept med olika huvudprotein (korv, vego)",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/traditional-solyanka-soup-with-sliced-bread-and-garnish-30852890/",
-   "fotografens_titel": "traditional solyanka soup with sliced bread and garnish"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/bonsoppa-tomat-matjakt.jpg",
+   "beskrivning": "Halvslät tomat- och vitbönssoppa med morotsbitar och hela vita bönor"
   },
-  "delas_med": [
-   "korvsoppa"
-  ]
+  "delas_med": []
  },
  {
   "id": "potatisgratang-skinka",
@@ -2604,25 +2603,26 @@
  {
   "id": "flaskpannkaka",
   "namn": "Fläskpannkaka i ugn",
-  "status": "NEEDS_REVIEW",
-  "skal": "titeln avgör inte (\"Fläskpannkaka (15593125202)\")",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Wikimedia Commons",
-   "kallankning": "https://commons.wikimedia.org/wiki/File:Fl%C3%A4skpannkaka_(15593125202).jpg",
-   "fil": "File:Fläskpannkaka_(15593125202).jpg",
-   "beskrivning": null
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/flaskpannkaka-matjakt.jpg",
+   "beskrivning": "Gyllenbrun ugnspannkaka med bitar av rimmat sidfläsk och lingonsylt"
   },
   "delas_med": []
  },
  {
   "id": "kaldolmar",
   "namn": "Kåldolmar med gräddsås och potatis",
-  "status": "NEEDS_REVIEW",
-  "skal": "titeln avgör inte (\"close up shot of vegetables\")",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/close-up-shot-of-vegetables-12072441/",
-   "fotografens_titel": "close up shot of vegetables"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/kaldolmar-matjakt.jpg",
+   "beskrivning": "Två brynta kåldolmar med kokt potatis, gräddsås och lingonsylt"
   },
   "delas_med": []
  },
@@ -2709,16 +2709,15 @@
  {
   "id": "korvsoppa",
   "namn": "Korvsoppa med rotfrukter",
-  "status": "REJECTED",
-  "skal": "delas av 2 recept med olika huvudprotein (korv, vego)",
+  "status": "EXACT-KANDIDAT",
+  "skal": "Matjakts bild granskad mot receptet",
   "bevis": {
-   "kalla": "Pexels",
-   "kallankning": "https://www.pexels.com/photo/traditional-solyanka-soup-with-sliced-bread-and-garnish-30852890/",
-   "fotografens_titel": "traditional solyanka soup with sliced bread and garnish"
+   "kalla": "Matjakt (AI-genererad illustration)",
+   "kallankning": "assets/recipes/CREDITS.md",
+   "lokal_fil": "assets/recipes/korvsoppa-matjakt.jpg",
+   "beskrivning": "Falukorv, potatis, morot, lök och purjolök i ljus buljong"
   },
-  "delas_med": [
-   "bonsoppa-tomat"
-  ]
+  "delas_med": []
  },
  {
   "id": "hamburgare-klyftpotatis",

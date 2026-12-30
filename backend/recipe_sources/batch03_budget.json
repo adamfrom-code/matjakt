@@ -575,12 +575,12 @@
     "dietFlags": [
       "veganskt"
     ],
-    "image": "https://images.pexels.com/photos/30852890/pexels-photo-30852890.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/traditional-solyanka-soup-with-sliced-bread-and-garnish-30852890/",
-    "imageCredit": "Gundula Vogel",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Bönsoppa med tomat och vitlök upplagd på tallrik",
+    "image": "assets/recipes/bonsoppa-tomat-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Halvslät tomat- och vitbönssoppa med morotsbitar och hela vita bönor",
     "imageStatus": "ok",
     "labels": [
       "soppor",
@@ -590,7 +590,8 @@
       "proteinrikt",
       "vardagsmat",
       "veganskt"
-    ]
+    ],
+    "imageTitle": "Halvslät tomat- och vitbönssoppa med morotsbitar och hela vita bönor"
   },
   {
     "id": "potatisgratang-skinka",

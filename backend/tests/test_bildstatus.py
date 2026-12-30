@@ -66,6 +66,16 @@ class Bildstatus(unittest.TestCase):
         self.assertEqual(d["pitepalt"]["status"], "MISSING")
         self.assertNotEqual(d["biffmatvetesallad"]["status"], "EXACT-KANDIDAT")  # "sallad" ensamt räcker inte
 
+    def test_matjakts_illustrationer_ar_unika_och_markerade(self):
+        for rid in ("flaskpannkaka", "kaldolmar", "korvsoppa", "bonsoppa-tomat"):
+            row = next(r for r in self.rader if r["id"] == rid)
+            self.assertEqual(row["status"], "EXACT-KANDIDAT", rid)
+            self.assertFalse(row["delas_med"], rid)
+            self.assertTrue((ROOT / "frontend" / "app" / row["bevis"]["lokal_fil"]).is_file(), rid)
+            alt = self.m.alt_text(row)
+            self.assertIn("AI-genererad illustration: Matjakt", alt, rid)
+            self.assertNotIn("(foto:", alt, rid)
+
     def test_alt_texten_anvands_inte_som_bevis(self):
         src = SKRIPT.read_text(encoding="utf-8")
         self.assertNotIn('r.get("imageAlt")', src.split("def klassificera")[1])

@@ -235,6 +235,8 @@ def alt_text(rad: dict) -> str | None:
     if not titel and b.get("beskrivning"):
         titel = str(b["beskrivning"]).strip()[:120]
     kalla = b.get("kalla") or "okänd källa"
+    if kalla == "Matjakt (AI-genererad illustration)":
+        return f"{titel} (AI-genererad illustration: Matjakt)" if titel else "AI-genererad illustration: Matjakt"
     return f"{titel} (foto: {kalla})" if titel else f"Foto: {kalla}"
 
 
