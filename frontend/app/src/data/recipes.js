@@ -142,6 +142,9 @@ function fromApi(recipe) {
     bild: recipe.image ?? recipe.bild,
     // P09c: alt-texten är bevisets (P09b), aldrig receptnamnets.
     bildAlt: recipe.imageAlt ?? recipe.bildAlt ?? "",
+    // Reservbanken och detaljsvaret innehåller instruktionerna i API-form.
+    // Vyerna läser steg; behåll dem även när servern inte kan kontaktas.
+    steg: Array.isArray(recipe.instructions) ? recipe.instructions : recipe.steg ?? [],
     tid: recipe.totalTime ?? recipe.tid,
     portioner: recipe.servings ?? recipe.portioner,
     kcal: recipe.nutrition?.kcal ?? recipe.kcal,
@@ -208,3 +211,4 @@ export function hasTag(recipe, tag) {
 export function matchesAllTags(recipe, tags) {
   return !tags?.length || tags.every(tag => hasTag(recipe, tag));
 }
+
