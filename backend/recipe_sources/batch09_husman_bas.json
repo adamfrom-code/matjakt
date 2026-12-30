@@ -64,19 +64,20 @@
     "dietFlags": [
       "blandkost"
     ],
-    "image": "assets/recipes/flaskpannkaka.jpg",
-    "imageSource": "Wikimedia Commons",
-    "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Fl%C3%A4skpannkaka_(15593125202).jpg",
-    "imageCredit": "Håkan Dahlström from Malmö, Sweden",
-    "imageLicense": "CC BY 2.0",
-    "imageAlt": "Gyllenbrun fläskpannkaka med bitar av rimmat sidfläsk",
+    "image": "assets/recipes/flaskpannkaka-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Gyllenbrun ugnspannkaka med bitar av rimmat sidfläsk och lingonsylt",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
       "barn",
       "billigt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Gyllenbrun ugnspannkaka med bitar av rimmat sidfläsk och lingonsylt"
   },
   {
     "id": "kaldolmar",
@@ -168,18 +169,19 @@
       "blandkost",
       "glutenfritt"
     ],
-    "image": "https://images.pexels.com/photos/12072441/pexels-photo-12072441.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/close-up-shot-of-vegetables-12072441/",
-    "imageCredit": "Boryslav Shoot",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Kåldolmar med gräddsås och potatis upplagd på tallrik",
+    "image": "assets/recipes/kaldolmar-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Två brynta kåldolmar med kokt potatis, gräddsås och lingonsylt",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
       "helgmiddag",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Två brynta kåldolmar med kokt potatis, gräddsås och lingonsylt"
   },
   {
     "id": "sjomansbiff",
@@ -789,12 +791,12 @@
       "glutenfritt",
       "laktosfritt"
     ],
-    "image": "https://images.pexels.com/photos/30852890/pexels-photo-30852890.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    "imageSource": "Pexels",
-    "imageSourceUrl": "https://www.pexels.com/photo/traditional-solyanka-soup-with-sliced-bread-and-garnish-30852890/",
-    "imageCredit": "Gundula Vogel",
-    "imageLicense": "Pexels License",
-    "imageAlt": "Korvsoppa med rotfrukter upplagd på tallrik",
+    "image": "assets/recipes/korvsoppa-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Falukorv, potatis, morot, lök och purjolök i ljus buljong",
     "imageStatus": "ok",
     "labels": [
       "husmanskost",
@@ -803,7 +805,8 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "imageTitle": "Falukorv, potatis, morot, lök och purjolök i ljus buljong"
   },
   {
     "id": "hamburgare-klyftpotatis",

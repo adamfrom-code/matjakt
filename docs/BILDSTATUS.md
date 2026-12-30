@@ -5,10 +5,10 @@ Genererad av `backend/scripts/bildstatus.py`. Redigera inte för hand — kör s
 | status | antal | betyder |
 |---|---|---|
 | MISSING | 11 | ingen bild i källan |
-| REJECTED | 51 | källan säger att fotot visar något annat, eller ett generiskt foto, eller delas av rätter med olika protein |
-| EXACT-KANDIDAT | 76 | fotografens titel nämner rättens protein eller rättterm — bekräftas med ögat |
+| REJECTED | 49 | källan säger att fotot visar något annat, eller ett generiskt foto, eller delas av rätter med olika protein |
+| EXACT-KANDIDAT | 80 | fotografens titel nämner rättens protein eller rättterm — bekräftas med ögat |
 | GOOD_VARIANT-KANDIDAT | 53 | delas av recept med samma rättyp; högst ett kan vara EXACT |
-| NEEDS_REVIEW | 51 | titeln avgör inte |
+| NEEDS_REVIEW | 49 | titeln avgör inte |
 
 ## Alt-texten är inget bevis
 
@@ -35,7 +35,6 @@ Genererad av `backend/scripts/bildstatus.py`. Redigera inte för hand — kör s
 | `kvargbowl-kyckling` | Kycklingbowl med kvarg och matvete | generiskt matfoto ("close up of variety of rice in bowls") - visar ingen bestämd rätt |
 | `aggrora-bacon-bonor` | Äggröra med bacon och vita bönor | fotot visar ägg ("egg omelet on blue and white ceramic plate"), rätten är fläsk |
 | `korvgryta-potatis` | Korvgryta med potatis och paprika | generiskt matfoto ("top view of cooking ingredients") - visar ingen bestämd rätt |
-| `bonsoppa-tomat` | Bönsoppa med tomat och vitlök | delas av 2 recept med olika huvudprotein (korv, vego) |
 | `potatisgratang-skinka` | Potatisgratäng med skinka | delas av 5 recept med olika huvudprotein (fisk, fläsk, korv) |
 | `raggmunk` | Raggmunk med fläsk och lingon | fotot visar fisk ("fresh salmon on white ceramic plate"), rätten är fläsk |
 | `fiskgratang-dill` | Fiskgratäng med dill och räkor | delas av 5 recept med olika huvudprotein (fisk, fläsk, korv) |
@@ -60,7 +59,6 @@ Genererad av `backend/scripts/bildstatus.py`. Redigera inte för hand — kör s
 | `krogarens-makaroner` | Stuvade makaroner med falukorv | fotot visar nöt ("delicious macaroni and ground beef dish"), rätten är korv |
 | `torskgratang-vasterbotten` | Torskgratäng med ostsås och purjolök | delas av 5 recept med olika huvudprotein (fisk, fläsk, korv) |
 | `sotpotatis-bulk-bowl` | Bulkbowl med färsbiffar och sötpotatis | fotot visar vego ("grains and beans on bowls"), rätten är nöt |
-| `korvsoppa` | Korvsoppa med rotfrukter | delas av 2 recept med olika huvudprotein (korv, vego) |
 | `kebabgryta` | Kebabgryta med ris | generiskt matfoto ("top view of cooking ingredients") - visar ingen bestämd rätt |
 | `makaroner-kottbullar` | Makaroner och köttbullar | fotot visar nöt ("delicious macaroni and ground beef dish"), rätten är färs |
 | `kramig-kycklinggryta` | Krämig kycklinggryta med grönsaker | delas av 5 recept med olika huvudprotein (färs, kyckling) |

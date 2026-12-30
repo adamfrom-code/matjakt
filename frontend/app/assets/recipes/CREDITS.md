@@ -100,3 +100,7 @@ CC BY/BY-SA-licenserna kräver namngivning av upphovsperson vid vidare spridning
 | roding-med-potatis-artor-matjakt.jpg | Matjakt | AI-genererad för receptet |
 | torsk-aggsas-matjakt.jpg | Matjakt | AI-genererad för receptet |
 | tortilla-med-potatis-och-paprika-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| flaskpannkaka-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| kaldolmar-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| korvsoppa-matjakt.jpg | Matjakt | AI-genererad för receptet |
+| bonsoppa-tomat-matjakt.jpg | Matjakt | AI-genererad för receptet |

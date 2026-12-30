@@ -16,7 +16,7 @@
   "status": "EXACT-KANDIDAT"
  },
  "bakad-potatis-tonfiskroran": {
-  "alt": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Bakpotatis med tonfisk, majs och gräslök samt skivad gurka (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "bankebiff": {
@@ -24,7 +24,7 @@
   "status": "GOOD_VARIANT-KANDIDAT"
  },
  "bibimbap-med-notfars": {
-  "alt": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Ris, nötfärs, stekt ägg, morot, kål och spenat i skål (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "biff-a-la-lindstrom": {
@@ -68,7 +68,7 @@
   "status": "NEEDS_REVIEW"
  },
  "blodpudding-lingon": {
-  "alt": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Stekt blodpudding med knaprigt bacon, riven morot och lingonsylt (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "blomkalscurry": {
@@ -84,8 +84,8 @@
   "status": "REJECTED"
  },
  "bonsoppa-tomat": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Halvslät tomat- och vitbönssoppa med morotsbitar och hela vita bönor (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "broccoligratang-skinka": {
   "alt": null,
@@ -128,7 +128,7 @@
   "status": "GOOD_VARIANT-KANDIDAT"
  },
  "citron-och-orzo-med-lax": {
-  "alt": "Orzo med lax, spenat och rivet citronskal (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Orzo med lax, spenat och rivet citronskal (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "citronflaskfile": {
@@ -176,7 +176,7 @@
   "status": "REJECTED"
  },
  "fiskpanna-med-koljapotatis": {
-  "alt": "Kolja och potatisskivor i ljus dillsås med ärtor (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Kolja och potatisskivor i ljus dillsås med ärtor (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "fiskpasta": {
@@ -216,8 +216,8 @@
   "status": "MISSING"
  },
  "flaskpannkaka": {
-  "alt": null,
-  "status": "NEEDS_REVIEW"
+  "alt": "Gyllenbrun ugnspannkaka med bitar av rimmat sidfläsk och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "flasktomatpasta": {
   "alt": "04666 Polish spaghetti pasta with sauce made of pork meat, tomatoes, garlic and olive (foto: Wikimedia Commons)",
@@ -300,11 +300,11 @@
   "status": "EXACT-KANDIDAT"
  },
  "kaldolmar": {
-  "alt": null,
-  "status": "NEEDS_REVIEW"
+  "alt": "Två brynta kåldolmar med kokt potatis, gräddsås och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "kalkonbiffar-med-havre": {
-  "alt": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Kalkonbiffar med rostad potatis, gröna ärtor och citronyoghurt (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "kalops": {
@@ -368,7 +368,7 @@
   "status": "REJECTED"
  },
  "korvgryta-curry": {
-  "alt": "Strimlad falukorv i mild currysås med vitt ris (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Strimlad falukorv i mild currysås med vitt ris (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "korvgryta-krossade-tomater": {
@@ -380,8 +380,8 @@
   "status": "REJECTED"
  },
  "korvsoppa": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Falukorv, potatis, morot, lök och purjolök i ljus buljong (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "korvstroganoff": {
   "alt": "Korvstroganoff with rice 4 (foto: Wikimedia Commons)",
@@ -476,7 +476,7 @@
   "status": "EXACT-KANDIDAT"
  },
  "kyckling-med-kal-och-applen": {
-  "alt": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Ugnskyckling med vitkål, äppelklyftor och kokt potatis (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "kyckling-parmesan-pasta-bulk": {
@@ -620,7 +620,7 @@
   "status": "REJECTED"
  },
  "lins-och-rodbetsbiffar": {
-  "alt": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Rödbetsröda linsbiffar med klyftpotatis, vitkål och yoghurt (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "linsbolognese": {
@@ -644,7 +644,7 @@
   "status": "NEEDS_REVIEW"
  },
  "mojardara-med-linser": {
-  "alt": "Gröna linser och ris med brynt lök samt gurkyoghurt (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Gröna linser och ris med brynt lök samt gurkyoghurt (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "morotsbiffar-tzatziki": {
@@ -684,7 +684,7 @@
   "status": "NEEDS_REVIEW"
  },
  "pasta-med-broccoli-vita-bonor": {
-  "alt": "Kort pasta med broccoli, vita bönor och rostade solrosfrön (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Kort pasta med broccoli, vita bönor och rostade solrosfrön (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "pasta-skinksas": {
@@ -708,7 +708,7 @@
   "status": "MISSING"
  },
  "potatis-och-bonplatar": {
-  "alt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "potatisgratang-skinka": {
@@ -752,7 +752,7 @@
   "status": "NEEDS_REVIEW"
  },
  "roding-med-potatis-artor": {
-  "alt": "Stekt röding med kokt potatis, ärtor och kall dillsås (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Stekt röding med kokt potatis, ärtor och kall dillsås (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "rostbiff-potatissallad": {
@@ -888,7 +888,7 @@
   "status": "EXACT-KANDIDAT"
  },
  "torsk-aggsas": {
-  "alt": "Pocherad torsk med äggsås, persilja och kokt potatis (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Pocherad torsk med äggsås, persilja och kokt potatis (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "torsk-brynt-smor-agg": {
@@ -912,7 +912,7 @@
   "status": "MISSING"
  },
  "tortilla-med-potatis-och-paprika": {
-  "alt": "Potatisomelett i klyftor med röd paprika och bönsallad (foto: Matjakt (AI-genererad illustration))",
+  "alt": "Potatisomelett i klyftor med röd paprika och bönsallad (AI-genererad illustration: Matjakt)",
   "status": "EXACT-KANDIDAT"
  },
  "ugnskorv-potatismos-appel": {
