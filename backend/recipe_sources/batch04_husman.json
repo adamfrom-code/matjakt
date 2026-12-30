@@ -63,7 +63,7 @@
       "Koka potatisen mjuk i saltat vatten.",
       "Låt ströbröd svälla i mjölken. Blanda med färs, salt och peppar och forma fyra platta biffar.",
       "Skiva löken och stek den gyllene och mjuk i smör. Lägg åt sidan.",
-      "Stek biffarna 3-4 minuter per sida i samma panna.",
+      "Stek biffarna i samma panna, 3–4 minuter per sida som riktmärke. Fortsätt tills biffarna är helt genomstekta.",
       "Häll grädden i pannan runt biffarna och låt puttra en minut till en enkel sky.",
       "Servera biffarna med potatis, stekt lök och skyn över."
     ],
@@ -243,11 +243,11 @@
     "instructions": [
       "Skär köttet i kuber och lägg i en gryta. Täck med vatten, salta och koka upp. Skumma av.",
       "Lägg i lök i klyftor och morötter i bitar. Sjud under lock 60-75 minuter tills köttet är mört.",
-      "Sila av buljongen och spara den. Koka potatisen under tiden.",
-      "Smält smör i grytan, vispa i mjölet och späd med 4 dl av buljongen till en slät sås.",
+      "Sila av buljongen och spara både den och det kokta köttet och grönsakerna. Koka potatisen under tiden.",
+      "Vispa ut mjölet i lite kallt vatten till en klumpfri redning. Koka upp 4 dl av buljongen, vispa ner redningen och sjud till en slät sås.",
       "Smaksätt med hackad dill, en matsked ättika och en tesked socker. Låt sjuda 5 minuter.",
-      "Rör ner grädden och köttet, värm igenom och smaka av sting och sälta.",
-      "Servera med den kokta potatisen och extra dill över."
+      "Rör ner grädden, köttet och grönsakerna, värm igenom och smaka av sting och sälta.",
+      "Servera med den kokta potatisen."
     ],
     "allergens": [
       "gluten",
@@ -269,7 +269,7 @@
     "servings": 6,
     "mealType": "middag",
     "prepTime": 20,
-    "cookTime": 120,
+    "cookTime": 135,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 510,
@@ -593,11 +593,11 @@
     ],
     "instructions": [
       "Sätt ugnen på 200 grader och koka potatisen.",
-      "Lägg fiskfiléerna i en smord ugnsform, salta och peppra.",
+      "Lägg fiskfiléerna i en ugnsform, salta och peppra.",
       "Rör ihop grädde, crème fraiche, hackad dill och rivet citronskal. Bred över fisken.",
       "Gratinera i 20-25 minuter tills fisken är genomkokt och såsen fått färg.",
       "Strö över räkorna de sista fem minuterna så de bara blir varma.",
-      "Servera med potatis och en citronklyfta."
+      "Servera med potatis och en klyfta av resten av citronen."
     ],
     "allergens": [
       "laktos",
@@ -790,7 +790,7 @@
       "Lägg i hackad lök, vitlök och paprika i bitar och fräs några minuter.",
       "Pudra över paprikapulvret, häll i krossade tomater och sjud under lock i 20 minuter.",
       "Koka riset under tiden.",
-      "Rör ner crème fraiche, låt grytan puttra ihop fem minuter och smaka av.",
+      "Rör ner crème fraiche och låt grytan puttra ihop fem minuter. Kontrollera att kycklingen är helt genomstekt och smaka av.",
       "Servera grytan över riset."
     ],
     "allergens": [
@@ -817,11 +817,11 @@
   {
     "id": "gulaschgryta",
     "name": "Gulaschgryta med potatis",
-    "description": "Ungersk-inspirerad gryta på högrev, paprika och kummin som får sjuda tills köttet faller isär.",
+    "description": "Ungersk-inspirerad gryta på högrev, paprika och spiskummin som får sjuda tills köttet är mört.",
     "servings": 6,
     "mealType": "middag",
     "prepTime": 20,
-    "cookTime": 120,
+    "cookTime": 135,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 490,
@@ -880,12 +880,12 @@
       }
     ],
     "instructions": [
-      "Skär köttet i kuber och bryn i omgångar i en stor gryta.",
+      "Skär köttet i kuber och bryn i omgångar i olja i en stor gryta. Lyft upp köttet.",
       "Fräs hackad lök och vitlök mjuka, rör ner tomatpuré och paprikapulver.",
       "Lägg tillbaka köttet, täck med vatten och salta. Sjud under lock i 1,5 timme.",
       "Lägg i potatis i bitar och paprika i strimlor och sjud 30 minuter till.",
-      "Smaka av med spiskummin, salt och gärna en nypa socker.",
-      "Servera i djupa tallrikar med bröd till."
+      "Smaka av med spiskummin och salt.",
+      "Servera i djupa tallrikar."
     ],
     "allergens": [],
     "dietFlags": [
@@ -987,7 +987,7 @@
       "Rör ner tomatpuré, paprikapulver, spiskummin och chilipulver.",
       "Häll i krossade tomater och en skvätt vatten. Sjud utan lock i 30 minuter.",
       "Skölj bönorna och rör ner dem. Sjud tio minuter till och smaka av.",
-      "Koka riset och servera grytan över, gärna med en klick syrad grädde."
+      "Koka riset under grytans sista koktid och servera grytan över riset."
     ],
     "allergens": [],
     "dietFlags": [
@@ -1075,8 +1075,8 @@
       "Skär potatis och morötter i tärningar och skiva purjolöken. Lägg i kastrullen.",
       "Häll på 1 liter vatten, krossade tomater och buljongtärningarna.",
       "Sjud i 20 minuter tills rotfrukterna är mjuka.",
-      "Smaka av med timjan, salt och peppar.",
-      "Servera med en bit bröd till."
+      "Smaka av med timjan och salt.",
+      "Servera soppan varm."
     ],
     "allergens": [],
     "dietFlags": [
@@ -1172,7 +1172,7 @@
       "Häll i grädden och koka upp.",
       "Skär laxen i kuber och lägg i soppan. Sjud i 3-4 minuter, precis tills laxen är genomkokt.",
       "Rör ner räkor och hackad dill, dra av från värmen och smaka av.",
-      "Servera med bröd eller aioli."
+      "Servera soppan varm."
     ],
     "allergens": [
       "laktos",
@@ -1260,7 +1260,7 @@
       "Lägg i broccolin i buketter och koka 5 minuter till - inte längre, då tappar den färgen.",
       "Mixa soppan slät, rör ner grädden och smaka av med salt.",
       "Rosta fröna gyllene i en torr panna.",
-      "Servera soppan med fröna över och bröd till."
+      "Servera soppan med fröna över."
     ],
     "allergens": [
       "laktos"
@@ -1287,7 +1287,7 @@
   {
     "id": "artsoppa-vegetarisk",
     "name": "Gul ärtsoppa på grönsaksbuljong",
-    "description": "Torsdagsklassikern helt utan fläsk - gula ärtor, timjan och en rejäl klick senap. Proteinrik och nästan gratis.",
+    "description": "Torsdagsklassikern utan fläsk: gula ärtor, grönsaksbuljong, timjan och senap. Blötläggning över natten tillkommer.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -1338,7 +1338,7 @@
     ],
     "instructions": [
       "Blötlägg ärtorna över natten och häll av vattnet.",
-      "Koka upp ärtorna i 1,5 liter vatten med buljongtärningarna. Skumma av.",
+      "Koka upp ärtorna i 1,5 liter vatten med buljongtärningarna. Välj grönsaksbuljong och kontrollera förpackningen. Skumma av.",
       "Lägg i hackad lök, morötter i bitar och timjan.",
       "Sjud under lock i 75-90 minuter tills ärtorna kokat sönder till en tjock soppa.",
       "Smaka av med salt och servera med senap vid sidan."
@@ -1878,10 +1878,10 @@
     "instructions": [
       "Koka potatisen mjuk i saltat vatten.",
       "Finhacka rödbetor, kapris och en halv lök. Blanda med färs, ägg och salt.",
-      "Forma fyra biffar och stek dem i smör, 4 minuter per sida.",
+      "Forma fyra biffar och stek dem i smör, cirka 4 minuter per sida eller tills de är helt genomstekta.",
       "Skiva resten av löken och stek gyllene i samma panna.",
       "Mosa potatisen med mjölk och smör.",
-      "Servera biffarna med mos, stekt lök och gärna en klick senap."
+      "Servera biffarna med mos och stekt lök."
     ],
     "allergens": [
       "laktos",

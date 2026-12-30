@@ -6,7 +6,7 @@
     "servings": 6,
     "mealType": "middag",
     "prepTime": 30,
-    "cookTime": 35,
+    "cookTime": 45,
     "difficulty": "medel",
     "nutrition": {
       "kcal": 590,
@@ -77,7 +77,7 @@
     "instructions": [
       "Sätt ugnen på 200 grader. Bryn färsen med hackad lök och vitlök.",
       "Tillsätt tomatpuré och krossade tomater och låt köttfärssåsen sjuda 15 minuter. Smaka av.",
-      "Smält smör, vispa i mjöl och späd med mjölk till en slät vit sås. Rör i hälften av osten.",
+      "Smält smör, vispa i mjöl och späd med mjölk till en slät vit sås. Låt sjuda några minuter under omrörning och smaka av med salt och peppar. Rör i hälften av osten.",
       "Varva köttfärssås, lasagneplattor och ostsås i en form. Avsluta med ostsås och resten av osten.",
       "Grädda cirka 35 minuter tills ytan är gyllene och plattorna mjuka. Låt vila 10 minuter före servering."
     ],
@@ -163,7 +163,7 @@
     "instructions": [
       "Skala och koka potatisen mjuk i saltat vatten.",
       "Mosa potatisen med smör och varm mjölk till ett fluffigt mos. Smaka av med salt.",
-      "Stek korvarna runt om i lite smör tills de fått fin färg.",
+      "Stek korvarna runt om i lite smör tills de fått fin färg och är genomvarma.",
       "Servera korven på moset med rostad lök, senap och ketchup."
     ],
     "allergens": [
@@ -192,7 +192,7 @@
   {
     "id": "bruna-bonor-flask",
     "name": "Bruna bönor med stekt fläsk",
-    "description": "Söta och syrliga bruna bönor med knaperstekt rimmat fläsk. En riktig klassiker som kostar väldigt lite.",
+    "description": "Söta och syrliga färdigkokta bruna bönor med knaperstekt fläsk och kokt potatis. Tiden gäller färdigkokta bönor, inte torkade.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -236,7 +236,7 @@
       }
     ],
     "instructions": [
-      "Värm de bruna bönorna i en kastrull och smaka av med sirap och ättika till en söt-syrlig balans.",
+      "Använd färdigkokta bruna bönor. Värm dem i en kastrull och smaka av med sirap och ättika till en söt-syrlig balans.",
       "Koka potatisen mjuk.",
       "Skiva fläsket och stek det knaprigt i en torr panna.",
       "Servera bönorna med fläsket och potatisen."
@@ -469,11 +469,11 @@
       }
     ],
     "instructions": [
-      "Koka spaghettin al dente i saltat vatten.",
+      "Koka spaghettin al dente i saltat vatten. Spara lite kokvatten innan du häller av.",
       "Strimla och stek baconet knaprigt. Tillsätt pressad vitlök sista minuten.",
       "Sänk värmen, häll i grädden och låt sjuda ihop någon minut.",
-      "Ta pannan från värmen. Vänd ner pastan, äggulorna och riven parmesan och rör snabbt till en krämig sås.",
-      "Toppa med rikligt av svartpeppar och mer parmesan."
+      "Ta pannan från värmen. Vänd ner pastan, äggen, det mesta av den rivna parmesanen och en skvätt kokvatten och rör snabbt till en krämig sås.",
+      "Toppa med rikligt av svartpeppar och resten av parmesanen."
     ],
     "allergens": [
       "gluten",
@@ -733,8 +733,8 @@
     ],
     "instructions": [
       "Koka potatisen mjuk i saltat vatten.",
-      "Värm fiskbullarna i sin sås i en kastrull, rör i grädden och låt sjuda försiktigt.",
-      "Koka upp ärtorna.",
+      "Värm fiskbullarna i en kastrull med lite av vätskan från förpackningen eller vatten, rör i grädden och låt sjuda försiktigt.",
+      "Koka upp ärtorna och vänd dem i lite smör.",
       "Smaka av såsen med hackad dill, salt och vitpeppar och servera med potatis och ärtor."
     ],
     "allergens": [
@@ -819,7 +819,7 @@
       "Tärna kycklingen och skär morötter och purjolök i skivor.",
       "Fräs grönsakerna mjuka i olja i en stor kastrull.",
       "Häll på buljongen, tillsätt riset och koka 10 minuter.",
-      "Lägg i kycklingen och sjud ytterligare 8-10 minuter tills allt är klart.",
+      "Lägg i kycklingen och sjud ytterligare 8-10 minuter tills riset är mjukt och kycklingen är helt genomstekt.",
       "Smaka av med salt och peppar och toppa med hackad persilja."
     ],
     "allergens": [],

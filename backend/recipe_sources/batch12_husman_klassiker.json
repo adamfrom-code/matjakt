@@ -313,10 +313,10 @@
     ],
     "instructions": [
       "Sätt ugnen på 200 grader. Koka potatisen nästan mjuk, låt svalna och skiva den.",
-      "Skiva löken och fräs den mjuk. Skär laxen i bitar.",
-      "Varva potatis, lax, lök och rikligt med dill i en smord form. Salta och peppra mellan varven.",
+      "Skiva löken och fräs den mjuk i smör. Skär laxen i bitar.",
+      "Varva potatis, lax, lök och det mesta av dillen i en smord form. Salta och peppra mellan varven.",
       "Vispa ihop ägg och mjölk och häll över.",
-      "Grädda cirka 40 minuter tills stanningen stannat. Servera med smält smör och mer dill."
+      "Grädda cirka 40 minuter tills äggstanningen har stelnat och laxen är genomstekt. Servera med smält smör och resten av dillen."
     ],
     "allergens": [
       "fisk",
@@ -408,7 +408,7 @@
     ],
     "instructions": [
       "Tärna brödet, vänd med olja och salt och rosta det gyllene i ugn eller panna.",
-      "Krydda och stek kycklingen genomstekt, låt vila och skiva den.",
+      "Salta, peppra och stek kycklingen i olja tills den är genomstekt. Låt vila och skiva den.",
       "Rör ihop majonnäs, pressad vitlök, citronsaft och hälften av parmesanen till dressing.",
       "Blanda grovt skuren romansallad med dressingen.",
       "Toppa med kyckling, krutonger och resten av parmesanen."
@@ -506,7 +506,7 @@
       "Tillsätt strimlad lök och paprika och fräs några minuter. Rör i paprikapulvret.",
       "Häll på krossade tomater och låt grytan sjuda under lock cirka 30 minuter.",
       "Koka riset under tiden.",
-      "Rör i grädden, låt koka ihop och smaka av. Servera med riset."
+      "Rör i grädden, låt koka ihop och smaka av med salt och peppar. Servera med riset."
     ],
     "allergens": [
       "laktos"
@@ -840,7 +840,7 @@
       "Tärna högreven och lägg den i en stor gryta med buljongen. Koka upp och skumma av.",
       "Tillsätt hela kryddpepparkorn och låt köttet sjuda under lock cirka 1 timme.",
       "Tärna rotfrukterna och löken, lägg i dem och sjud ytterligare 20-30 minuter tills allt är mjukt.",
-      "Smaka av med salt och toppa med hackad persilja. Servera med bröd."
+      "Smaka av med salt och toppa med hackad persilja."
     ],
     "allergens": [],
     "dietFlags": [

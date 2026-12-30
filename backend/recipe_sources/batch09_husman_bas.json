@@ -158,7 +158,7 @@
       "Skär ur kålhuvudets stock och koka huvudet i saltat vatten tills bladen släpper, cirka 10 minuter. Lossa 12 fina blad.",
       "Blanda färs, kokt ris, finhackad lök, mjölk, salt och peppar.",
       "Lägg en klick fyllning på varje kålblad, vik in kanterna och rulla ihop. Lägg rullarna med skarven nedåt i en smord form.",
-      "Ringla över sirap, klicka på smör och stek i ugnen cirka 40 minuter tills dolmarna fått fin färg.",
+      "Ringla över sirap, klicka på smör och stek i ugnen cirka 40 minuter tills dolmarna fått fin färg och köttfärsen är genomstekt.",
       "Koka potatisen. Koka ihop grädden med skyn från formen till en enkel sås. Servera med lingon."
     ],
     "allergens": [
@@ -267,11 +267,11 @@
   {
     "id": "sondagsstek",
     "name": "Söndagsstek med gräddsås",
-    "description": "Långstekt nötstek med klassisk gräddsås, kokt potatis och gelé. Tar sin tid i ugnen men sköter sig själv.",
+    "description": "Långstekt nötstek med klassisk gräddsås och kokt potatis. Räkna med att stek- och vilotiden varierar med köttbitens tjocklek.",
     "servings": 6,
     "mealType": "middag",
     "prepTime": 20,
-    "cookTime": 90,
+    "cookTime": 115,
     "difficulty": "medel",
     "nutrition": {
       "kcal": 570,
@@ -333,9 +333,9 @@
       "Sätt ugnen på 150 grader. Salta och peppra steken runt om.",
       "Bryn steken i smör i en gryta tills den fått fin yta på alla sidor.",
       "Lägg i grovt hackad lök och morot, häll på buljongen och sätt in grytan med lock i ugnen.",
-      "Stek cirka 1,5 timme tills steken är mör. Låt vila 15 minuter innan den skivas.",
+      "Börja kontrollera steken efter cirka 1,5 timme; tiden beror på stekens form och tjocklek. Kontrollera innertemperaturen med kötttermometer. Låt vila 15 minuter innan den skivas.",
       "Sila skyn, koka upp med grädde och soja och låt såsen tjockna några minuter.",
-      "Koka potatisen och servera med tunt skivad stek, sås och gärna gelé."
+      "Koka potatisen mot slutet av stektiden. Servera den tunt skivade steken med potatis och sås."
     ],
     "allergens": [
       "laktos",
@@ -600,8 +600,8 @@
     ],
     "instructions": [
       "Koka potatisen mjuk. Mosa med smör och varm mjölk och smaka av med salt.",
-      "Torka av torskbitarna och salta lätt. Vänd dem i mjöl, sedan uppvispat ägg och sist ströbröd.",
-      "Stek fisken gyllene i rikligt med smör, cirka 3 minuter per sida beroende på tjocklek.",
+      "Torka av torskbitarna och salta och peppra lätt. Vänd dem i mjöl, sedan uppvispat ägg och sist ströbröd.",
+      "Stek fisken gyllene i rikligt med smör, cirka 3 minuter per sida beroende på tjocklek, tills fisken är genomstekt och lätt går att dela med en gaffel.",
       "Koka upp ärtorna i lättsaltat vatten.",
       "Servera den panerade torsken med mos, ärtor och en citronklyfta."
     ],
@@ -778,10 +778,10 @@
     ],
     "instructions": [
       "Skala och tärna potatis och morötter. Hacka löken och skiva purjolöken.",
-      "Fräs lök och purjolök mjuka i en stor kastrull.",
+      "Lägg lök och purjolök i en stor kastrull med lite av buljongen och låt dem mjukna under omrörning.",
       "Tillsätt potatis, morötter och buljong. Koka cirka 12 minuter tills rotfrukterna är mjuka.",
       "Tärna falukorven och låt den sjuda med de sista 5 minuterna.",
-      "Smaka av med salt och peppar. Servera med bröd."
+      "Smaka av med salt och peppar."
     ],
     "allergens": [],
     "dietFlags": [
@@ -883,7 +883,7 @@
     "instructions": [
       "Sätt ugnen på 225 grader. Klyfta potatisen, vänd med olja och salt och rosta cirka 30 minuter.",
       "Forma färsen till fyra burgare, tryck en grop i mitten och krydda med salt och peppar.",
-      "Stek eller grilla burgarna 3-4 minuter per sida. Lägg ost på mot slutet så den smälter.",
+      "Stek eller grilla burgarna 3–4 minuter per sida som riktmärke, och fortsätt tills färsen är genomstekt även i mitten. Lägg ost på mot slutet så den smälter.",
       "Rosta bröden snabbt i pannan.",
       "Montera burgarna med sallad, tomat, rödlök, ketchup och majonnäs. Servera med klyftpotatisen."
     ],
@@ -917,8 +917,8 @@
     "description": "Enkel pizzadeg på jäst, tomatsås, skinka och massor av ost. Låt hela familjen toppa sin egen bit.",
     "servings": 4,
     "mealType": "middag",
-    "prepTime": 25,
-    "cookTime": 15,
+    "prepTime": 40,
+    "cookTime": 20,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 650,
@@ -968,11 +968,11 @@
       }
     ],
     "instructions": [
-      "Lös jästen i 2,5 dl fingervarmt vatten. Arbeta in mjöl, salt och en skvätt olja till en smidig deg. Jäs 30 minuter.",
+      "Lös jästen i 2,5 dl fingervarmt vatten. Arbeta in mjöl, salt och en skvätt olja till en smidig deg. Täck bunken och jäs 30 minuter.",
       "Sätt ugnen på högsta värme med en plåt inne.",
       "Koka under tiden ihop krossade tomater med oregano och salt till en enkel pizzasås.",
       "Kavla ut degen tunt till två pizzor. Bred på sås, strö över ost och fördela skinkan.",
-      "Grädda en pizza i taget på den heta plåten 8-10 minuter tills kanterna fått färg och osten bubblar."
+      "Grädda en pizza i taget på den heta plåten 8–10 minuter per pizza tills kanterna fått färg och osten bubblar."
     ],
     "allergens": [
       "gluten",

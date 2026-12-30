@@ -2,7 +2,7 @@
   {
     "id": "artsoppa-klassisk",
     "name": "Ärtsoppa med fläsk",
-    "description": "Torsdagens klassiker. Gula ärtor som kokas mjuka med rimmat fläsk, timjan och senap vid sidan.",
+    "description": "Torsdagens klassiker. Gula ärtor som kokas mjuka med rimmat fläsk, timjan och senap vid sidan. Blötläggning över natten tillkommer.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -484,7 +484,7 @@
       "Stek kålen i smör på medelvärme tills den mjuknat och fått färg, cirka 15 minuter. Tillsätt sirapen mot slutet.",
       "Koka riset mjukt och blanda det med färs, mjölk och salt.",
       "Varva färsblandning och kål i en ugnsform och avsluta med kål.",
-      "Baka mitt i ugnen i 40-45 minuter tills ytan fått färg.",
+      "Baka mitt i ugnen i 40-45 minuter tills ytan fått färg och färsen är helt genomstekt.",
       "Servera med lingonsylt."
     ],
     "allergens": [
@@ -599,7 +599,7 @@
     "servings": 4,
     "mealType": "middag",
     "prepTime": 15,
-    "cookTime": 50,
+    "cookTime": 60,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 610,

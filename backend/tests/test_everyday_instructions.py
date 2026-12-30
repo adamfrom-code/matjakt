@@ -54,8 +54,10 @@ class EverydayInstructionsTest(unittest.TestCase):
         for recipe_id in TARGETS:
             with self.subTest(recipe=recipe_id):
                 source, client = self.source[recipe_id], self.client[recipe_id]
-                for field in ("description", "instructions", "allergens", "prepTime", "cookTime", "nutrition"):
+                for field in ("description", "instructions", "prepTime", "cookTime", "nutrition"):
                     self.assertEqual(source[field], client[field])
+                # Importören sorterar allergener; samma multiset ska bestå.
+                self.assertCountEqual(source["allergens"], client["allergens"])
                 self.assertEqual(client["totalTime"], source["prepTime"] + source["cookTime"])
                 self.assertTrue(all(i["canonicalId"] in canonical for i in client["ingredients"]))
                 self.assertEqual(len(client["ingredients"]), len(source["ingredients"]))
