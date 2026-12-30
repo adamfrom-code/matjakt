@@ -138,9 +138,9 @@ export function budgetremsaText({ budget, använt, harVecka = true, money = Stri
     return { belopp: money(budget), efter: "veckobudget", andel: 0, not: "", etikett: "" };
   }
   if (använt == null) {
-    // "Priset hämtas" är inte "veckan kostar 0 kr". Mätaren står stilla och
-    // säger det i ord i stället för att rita en tom stapel som fakta.
-    return { belopp: "–", efter: `kvar av ${money(budget)}`, andel: 0, not: "hämtas…", etikett: "" };
+    // Null betyder att vi ännu inte har ett verifierat pris, inte att
+    // en hämtning pågår. Det gäller även offline eller efter ett serverfel.
+    return { belopp: "–", efter: `kvar av ${money(budget)}`, andel: 0, not: "Pris saknas", etikett: "Veckan är planerad, pris saknas" };
   }
   const kvar = budget - använt;
   const andel = budget > 0 ? Math.min(100, Math.max(0, Math.round((använt / budget) * 100))) : 0;
@@ -194,3 +194,4 @@ function kronorAv(fynd) {
   const kampanj = Number(fynd?.campaignPrice);
   return Number.isFinite(ordinarie) && Number.isFinite(kampanj) ? ordinarie - kampanj : 0;
 }
+
