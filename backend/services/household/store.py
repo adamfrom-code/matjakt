@@ -79,6 +79,17 @@ class HouseholdError(Exception):
     """Fel som får visas för användaren (fel indata, fullt hushåll, ...)."""
 
 
+class DocumentConflictError(HouseholdError):
+    """Ett annat familjeval sparades sedan klienten läste dokumentet."""
+
+    def __init__(self, current_revision: int):
+        super().__init__("Familjen har ändrat dokumentet. Hämta senaste versionen och försök igen.")
+        self.current_revision = current_revision
+
+
+_UNVERSIONED_DOC = object()
+
+
 class HouseholdFullError(HouseholdError):
     """Hushållet rymmer ingen till. Bär taket som gällde.
 
@@ -980,23 +991,39 @@ class HouseholdStore:
 
     DOCS = ("week", "settings", "staples", "history")
 
-    def set_doc(self, household_id, user_id, doc: str, body) -> dict:
+    def set_doc(self, household_id, user_id, doc: str, body, *, expected_revision=_UNVERSIONED_DOC) -> dict:
         if doc not in self.DOCS:
             raise HouseholdError("Okänt dokument")
         payload = json.dumps(body, ensure_ascii=False)
         if len(payload.encode("utf-8")) > MAX_DOC_BYTES:
             raise HouseholdError("Datat är för stort för att sparas")
+        check_revision = expected_revision is not _UNVERSIONED_DOC
+        if check_revision and (type(expected_revision) is not int or expected_revision < 0):
+            raise HouseholdError("Dokumentets revision ska vara ett heltal som är minst 0")
         with self._lock:
             self._require_member(household_id, user_id)
-            revision = self._bump(household_id)
-            self._connection.execute(
-                """INSERT INTO household_docs (household_id, doc, body, updated_at, updated_by, revision)
-                   VALUES (?, ?, ?, ?, ?, ?)
-                   ON CONFLICT(household_id, doc) DO UPDATE SET
-                       body = excluded.body, updated_at = excluded.updated_at,
-                       updated_by = excluded.updated_by, revision = excluded.revision""",
-                (int(household_id), doc, payload, _now(), int(user_id), revision))
-            self._connection.commit()
+            # Villkorad skrivning av ett dokument, inte hela hushållets
+            # revision: en inköpsrad eller inställning får ändras parallellt.
+            # BEGIN IMMEDIATE låser SQLite-skrivningen innan jämförelsen,
+            # även om två anslutningar till samma databas hanterar valen.
+            # Konflikt lämnar varken ny revision eller halvskrivet dokument.
+            with self._connection:
+                if check_revision:
+                    self._connection.execute("BEGIN IMMEDIATE")
+                    row = self._connection.execute(
+                        "SELECT revision FROM household_docs WHERE household_id = ? AND doc = ?",
+                        (int(household_id), doc)).fetchone()
+                    actual = row["revision"] if row else 0
+                    if actual != expected_revision:
+                        raise DocumentConflictError(actual)
+                revision = self._bump(household_id)
+                self._connection.execute(
+                    """INSERT INTO household_docs (household_id, doc, body, updated_at, updated_by, revision)
+                       VALUES (?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(household_id, doc) DO UPDATE SET
+                           body = excluded.body, updated_at = excluded.updated_at,
+                           updated_by = excluded.updated_by, revision = excluded.revision""",
+                    (int(household_id), doc, payload, _now(), int(user_id), revision))
         return {"doc": doc, "revision": revision}
 
     def get_doc(self, household_id, user_id, doc: str):
