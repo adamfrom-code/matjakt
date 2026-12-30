@@ -320,7 +320,7 @@
    "Proteinrikt"
   ],
   "cookTime": 90,
-  "description": "Torsdagens klassiker. Gula ärtor som kokas mjuka med rimmat fläsk, timjan och senap vid sidan.",
+  "description": "Torsdagens klassiker. Gula ärtor som kokas mjuka med rimmat fläsk, timjan och senap vid sidan. Blötläggning över natten tillkommer.",
   "dietFlags": [
    "blandkost"
   ],
@@ -469,7 +469,7 @@
    "Proteinrikt"
   ],
   "cookTime": 90,
-  "description": "Torsdagsklassikern helt utan fläsk - gula ärtor, timjan och en rejäl klick senap. Proteinrik och nästan gratis.",
+  "description": "Torsdagsklassikern utan fläsk: gula ärtor, grönsaksbuljong, timjan och senap. Blötläggning över natten tillkommer.",
   "dietFlags": [
    "glutenfritt",
    "laktosfritt",
@@ -559,7 +559,7 @@
   ],
   "instructions": [
    "Blötlägg ärtorna över natten och häll av vattnet.",
-   "Koka upp ärtorna i 1,5 liter vatten med buljongtärningarna. Skumma av.",
+   "Koka upp ärtorna i 1,5 liter vatten med buljongtärningarna. Välj grönsaksbuljong och kontrollera förpackningen. Skumma av.",
    "Lägg i hackad lök, morötter i bitar och timjan.",
    "Sjud under lock i 75-90 minuter tills ärtorna kokat sönder till en tjock soppa.",
    "Smaka av med salt och servera med senap vid sidan."
@@ -1215,10 +1215,10 @@
   "instructions": [
    "Koka potatisen mjuk i saltat vatten.",
    "Finhacka rödbetor, kapris och en halv lök. Blanda med färs, ägg och salt.",
-   "Forma fyra biffar och stek dem i smör, 4 minuter per sida.",
+   "Forma fyra biffar och stek dem i smör, cirka 4 minuter per sida eller tills de är helt genomstekta.",
    "Skiva resten av löken och stek gyllene i samma panna.",
    "Mosa potatisen med mjölk och smör.",
-   "Servera biffarna med mos, stekt lök och gärna en klick senap."
+   "Servera biffarna med mos och stekt lök."
   ],
   "labels": [
    {
@@ -3752,7 +3752,7 @@
    "Lägg i broccolin i buketter och koka 5 minuter till - inte längre, då tappar den färgen.",
    "Mixa soppan slät, rör ner grädden och smaka av med salt.",
    "Rosta fröna gyllene i en torr panna.",
-   "Servera soppan med fröna över och bröd till."
+   "Servera soppan med fröna över."
   ],
   "labels": [
    {
@@ -3807,7 +3807,7 @@
    "Vardagsmat"
   ],
   "cookTime": 30,
-  "description": "Söta och syrliga bruna bönor med knaperstekt rimmat fläsk. En riktig klassiker som kostar väldigt lite.",
+  "description": "Söta och syrliga färdigkokta bruna bönor med knaperstekt fläsk och kokt potatis. Tiden gäller färdigkokta bönor, inte torkade.",
   "dietFlags": [
    "blandkost",
    "glutenfritt",
@@ -3885,7 +3885,7 @@
    }
   ],
   "instructions": [
-   "Värm de bruna bönorna i en kastrull och smaka av med sirap och ättika till en söt-syrlig balans.",
+   "Använd färdigkokta bruna bönor. Värm dem i en kastrull och smaka av med sirap och ättika till en söt-syrlig balans.",
    "Koka potatisen mjuk.",
    "Skiva fläsket och stek det knaprigt i en torr panna.",
    "Servera bönorna med fläsket och potatisen."
@@ -4893,7 +4893,7 @@
    "Rör ner tomatpuré, paprikapulver, spiskummin och chilipulver.",
    "Häll i krossade tomater och en skvätt vatten. Sjud utan lock i 30 minuter.",
    "Skölj bönorna och rör ner dem. Sjud tio minuter till och smaka av.",
-   "Koka riset och servera grytan över, gärna med en klick syrad grädde."
+   "Koka riset under grytans sista koktid och servera grytan över riset."
   ],
   "labels": [
    {
@@ -5814,11 +5814,11 @@
   "instructions": [
    "Skär köttet i kuber och lägg i en gryta. Täck med vatten, salta och koka upp. Skumma av.",
    "Lägg i lök i klyftor och morötter i bitar. Sjud under lock 60-75 minuter tills köttet är mört.",
-   "Sila av buljongen och spara den. Koka potatisen under tiden.",
-   "Smält smör i grytan, vispa i mjölet och späd med 4 dl av buljongen till en slät sås.",
+   "Sila av buljongen och spara både den och det kokta köttet och grönsakerna. Koka potatisen under tiden.",
+   "Vispa ut mjölet i lite kallt vatten till en klumpfri redning. Koka upp 4 dl av buljongen, vispa ner redningen och sjud till en slät sås.",
    "Smaksätt med hackad dill, en matsked ättika och en tesked socker. Låt sjuda 5 minuter.",
-   "Rör ner grädden och köttet, värm igenom och smaka av sting och sälta.",
-   "Servera med den kokta potatisen och extra dill över."
+   "Rör ner grädden, köttet och grönsakerna, värm igenom och smaka av sting och sälta.",
+   "Servera med den kokta potatisen."
   ],
   "labels": [
    {
@@ -6789,8 +6789,8 @@
   ],
   "instructions": [
    "Koka potatisen mjuk i saltat vatten.",
-   "Värm fiskbullarna i sin sås i en kastrull, rör i grädden och låt sjuda försiktigt.",
-   "Koka upp ärtorna.",
+   "Värm fiskbullarna i en kastrull med lite av vätskan från förpackningen eller vatten, rör i grädden och låt sjuda försiktigt.",
+   "Koka upp ärtorna och vänd dem i lite smör.",
    "Smaka av såsen med hackad dill, salt och vitpeppar och servera med potatis och ärtor."
   ],
   "labels": [
@@ -6963,11 +6963,11 @@
   ],
   "instructions": [
    "Sätt ugnen på 200 grader och koka potatisen.",
-   "Lägg fiskfiléerna i en smord ugnsform, salta och peppra.",
+   "Lägg fiskfiléerna i en ugnsform, salta och peppra.",
    "Rör ihop grädde, crème fraiche, hackad dill och rivet citronskal. Bred över fisken.",
    "Gratinera i 20-25 minuter tills fisken är genomkokt och såsen fått färg.",
    "Strö över räkorna de sista fem minuterna så de bara blir varma.",
-   "Servera med potatis och en citronklyfta."
+   "Servera med potatis och en klyfta av resten av citronen."
   ],
   "labels": [
    {
@@ -7575,7 +7575,7 @@
    "Häll i grädden och koka upp.",
    "Skär laxen i kuber och lägg i soppan. Sjud i 3-4 minuter, precis tills laxen är genomkokt.",
    "Rör ner räkor och hackad dill, dra av från värmen och smaka av.",
-   "Servera med bröd eller aioli."
+   "Servera soppan varm."
   ],
   "labels": [
    {
@@ -8210,7 +8210,7 @@
    "Tillsätt strimlad lök och paprika och fräs några minuter. Rör i paprikapulvret.",
    "Häll på krossade tomater och låt grytan sjuda under lock cirka 30 minuter.",
    "Koka riset under tiden.",
-   "Rör i grädden, låt koka ihop och smaka av. Servera med riset."
+   "Rör i grädden, låt koka ihop och smaka av med salt och peppar. Servera med riset."
   ],
   "labels": [
    {
@@ -10067,8 +10067,8 @@
    "Husmanskost",
    "Mealprep"
   ],
-  "cookTime": 120,
-  "description": "Ungersk-inspirerad gryta på högrev, paprika och kummin som får sjuda tills köttet faller isär.",
+  "cookTime": 135,
+  "description": "Ungersk-inspirerad gryta på högrev, paprika och spiskummin som får sjuda tills köttet är mört.",
   "dietFlags": [
    "blandkost",
    "glutenfritt",
@@ -10186,12 +10186,12 @@
    }
   ],
   "instructions": [
-   "Skär köttet i kuber och bryn i omgångar i en stor gryta.",
+   "Skär köttet i kuber och bryn i omgångar i olja i en stor gryta. Lyft upp köttet.",
    "Fräs hackad lök och vitlök mjuka, rör ner tomatpuré och paprikapulver.",
    "Lägg tillbaka köttet, täck med vatten och salta. Sjud under lock i 1,5 timme.",
    "Lägg i potatis i bitar och paprika i strimlor och sjud 30 minuter till.",
-   "Smaka av med spiskummin, salt och gärna en nypa socker.",
-   "Servera i djupa tallrikar med bröd till."
+   "Smaka av med spiskummin och salt.",
+   "Servera i djupa tallrikar."
   ],
   "labels": [
    {
@@ -10229,7 +10229,7 @@
    "husmanskost",
    "mealprep"
   ],
-  "totalTime": 140
+  "totalTime": 155
  },
  {
   "aliases": [],
@@ -11300,7 +11300,7 @@
   "instructions": [
    "Sätt ugnen på 225 grader. Klyfta potatisen, vänd med olja och salt och rosta cirka 30 minuter.",
    "Forma färsen till fyra burgare, tryck en grop i mitten och krydda med salt och peppar.",
-   "Stek eller grilla burgarna 3-4 minuter per sida. Lägg ost på mot slutet så den smälter.",
+   "Stek eller grilla burgarna 3–4 minuter per sida som riktmärke, och fortsätt tills färsen är genomstekt även i mitten. Lägg ost på mot slutet så den smälter.",
    "Rosta bröden snabbt i pannan.",
    "Montera burgarna med sallad, tomat, rödlök, ketchup och majonnäs. Servera med klyftpotatisen."
   ],
@@ -11536,7 +11536,7 @@
    "Helgmiddag",
    "Vardagsmat"
   ],
-  "cookTime": 15,
+  "cookTime": 20,
   "description": "Enkel pizzadeg på jäst, tomatsås, skinka och massor av ost. Låt hela familjen toppa sin egen bit.",
   "dietFlags": [
    "blandkost"
@@ -11633,11 +11633,11 @@
    }
   ],
   "instructions": [
-   "Lös jästen i 2,5 dl fingervarmt vatten. Arbeta in mjöl, salt och en skvätt olja till en smidig deg. Jäs 30 minuter.",
+   "Lös jästen i 2,5 dl fingervarmt vatten. Arbeta in mjöl, salt och en skvätt olja till en smidig deg. Täck bunken och jäs 30 minuter.",
    "Sätt ugnen på högsta värme med en plåt inne.",
    "Koka under tiden ihop krossade tomater med oregano och salt till en enkel pizzasås.",
    "Kavla ut degen tunt till två pizzor. Bred på sås, strö över ost och fördela skinkan.",
-   "Grädda en pizza i taget på den heta plåten 8-10 minuter tills kanterna fått färg och osten bubblar."
+   "Grädda en pizza i taget på den heta plåten 8–10 minuter per pizza tills kanterna fått färg och osten bubblar."
   ],
   "labels": [
    {
@@ -11674,7 +11674,7 @@
    "kcal": 650.0,
    "protein": 30.0
   },
-  "prepTime": 25,
+  "prepTime": 40,
   "servings": 4,
   "slug": "hemmagjord-pizza-med-skinka-och-ost",
   "tags": [
@@ -11685,7 +11685,7 @@
    "helgmiddag",
    "vardagsmat"
   ],
-  "totalTime": 40
+  "totalTime": 60
  },
  {
   "aliases": [],
@@ -12167,7 +12167,7 @@
    "Skär ur kålhuvudets stock och koka huvudet i saltat vatten tills bladen släpper, cirka 10 minuter. Lossa 12 fina blad.",
    "Blanda färs, kokt ris, finhackad lök, mjölk, salt och peppar.",
    "Lägg en klick fyllning på varje kålblad, vik in kanterna och rulla ihop. Lägg rullarna med skarven nedåt i en smord form.",
-   "Ringla över sirap, klicka på smör och stek i ugnen cirka 40 minuter tills dolmarna fått fin färg.",
+   "Ringla över sirap, klicka på smör och stek i ugnen cirka 40 minuter tills dolmarna fått fin färg och köttfärsen är genomstekt.",
    "Koka potatisen. Koka ihop grädden med skyn från formen till en enkel sås. Servera med lingon."
   ],
   "labels": [
@@ -12384,7 +12384,7 @@
    "Billigt",
    "Mealprep"
   ],
-  "cookTime": 120,
+  "cookTime": 135,
   "description": "Långkokt gryta på högrev med kryddpeppar och lagerblad. Blir bara bättre dagen efter.",
   "dietFlags": [
    "blandkost"
@@ -12545,7 +12545,7 @@
    "billigt",
    "mealprep"
   ],
-  "totalTime": 140
+  "totalTime": 155
  },
  {
   "aliases": [],
@@ -12660,7 +12660,7 @@
    "Stek kålen i smör på medelvärme tills den mjuknat och fått färg, cirka 15 minuter. Tillsätt sirapen mot slutet.",
    "Koka riset mjukt och blanda det med färs, mjölk och salt.",
    "Varva färsblandning och kål i en ugnsform och avsluta med kål.",
-   "Baka mitt i ugnen i 40-45 minuter tills ytan fått färg.",
+   "Baka mitt i ugnen i 40-45 minuter tills ytan fått färg och färsen är helt genomstekt.",
    "Servera med lingonsylt."
   ],
   "labels": [
@@ -14258,7 +14258,7 @@
   "instructions": [
    "Skala och koka potatisen mjuk i saltat vatten.",
    "Mosa potatisen med smör och varm mjölk till ett fluffigt mos. Smaka av med salt.",
-   "Stek korvarna runt om i lite smör tills de fått fin färg.",
+   "Stek korvarna runt om i lite smör tills de fått fin färg och är genomvarma.",
    "Servera korven på moset med rostad lök, senap och ketchup."
   ],
   "labels": [
@@ -15436,10 +15436,10 @@
   ],
   "instructions": [
    "Skala och tärna potatis och morötter. Hacka löken och skiva purjolöken.",
-   "Fräs lök och purjolök mjuka i en stor kastrull.",
+   "Lägg lök och purjolök i en stor kastrull med lite av buljongen och låt dem mjukna under omrörning.",
    "Tillsätt potatis, morötter och buljong. Koka cirka 12 minuter tills rotfrukterna är mjuka.",
    "Tärna falukorven och låt den sjuda med de sista 5 minuterna.",
-   "Smaka av med salt och peppar. Servera med bröd."
+   "Smaka av med salt och peppar."
   ],
   "labels": [
    {
@@ -15644,7 +15644,7 @@
    "Proteinrikt",
    "Vardagsmat"
   ],
-  "cookTime": 25,
+  "cookTime": 35,
   "description": "Husmanskost som aldrig sviker. Mjuka köttbullar, krämigt potatismos och syrliga lingon - vardagens tryggaste tallrik.",
   "dietFlags": [
    "blandkost"
@@ -15761,11 +15761,11 @@
    }
   ],
   "instructions": [
-   "Skala och riv löken fint. Blanda ströbröd med hälften av mjölken och låt svälla 10 minuter.",
+   "Skala potatisen, dela i jämnstora bitar och sätt den att koka i saltat vatten, cirka 20 minuter. Skala och riv löken fint. Blanda ströbröd med hälften av mjölken och låt svälla 10 minuter.",
    "Rör ihop färs, blötlagt ströbröd, ägg och riven lök. Salta och peppra ordentligt.",
    "Rulla bollar stora som valnötter med fuktade händer.",
-   "Skala potatisen, koka den mjuk i saltat vatten, cirka 20 minuter.",
-   "Stek köttbullarna i smör på medelvärme tills de fått fin färg runt om och är genomstekta, cirka 8 minuter.",
+   "Låt potatisen koka vidare tills den är mjuk.",
+   "Stek köttbullarna i smör i omgångar på medelvärme tills de fått fin färg runt om och är genomstekta, cirka 8 minuter per omgång.",
    "Häll av potatisvattnet, mosa potatisen och rör ner resten av mjölken och smöret. Smaka av med salt.",
    "Servera köttbullarna med moset och lingonsylt."
   ],
@@ -15815,7 +15815,7 @@
    "proteinrikt",
    "vardagsmat"
   ],
-  "totalTime": 45
+  "totalTime": 55
  },
  {
   "aliases": [],
@@ -16192,7 +16192,7 @@
    "Mealprep",
    "Vardagsmat"
   ],
-  "cookTime": 35,
+  "cookTime": 45,
   "description": "Lasagne med köttfärssås och krämig ostsås mellan pastaplattorna. Görs gärna i dubbel sats - den blir bara bättre dagen efter.",
   "dietFlags": [
    "blandkost"
@@ -16331,7 +16331,7 @@
   "instructions": [
    "Sätt ugnen på 200 grader. Bryn färsen med hackad lök och vitlök.",
    "Tillsätt tomatpuré och krossade tomater och låt köttfärssåsen sjuda 15 minuter. Smaka av.",
-   "Smält smör, vispa i mjöl och späd med mjölk till en slät vit sås. Rör i hälften av osten.",
+   "Smält smör, vispa i mjöl och späd med mjölk till en slät vit sås. Låt sjuda några minuter under omrörning och smaka av med salt och peppar. Rör i hälften av osten.",
    "Varva köttfärssås, lasagneplattor och ostsås i en form. Avsluta med ostsås och resten av osten.",
    "Grädda cirka 35 minuter tills ytan är gyllene och plattorna mjuka. Låt vila 10 minuter före servering."
   ],
@@ -16381,7 +16381,7 @@
    "mealprep",
    "vardagsmat"
   ],
-  "totalTime": 65
+  "totalTime": 75
  },
  {
   "aliases": [],
@@ -16856,8 +16856,8 @@
    "Skär potatis och morötter i tärningar och skiva purjolöken. Lägg i kastrullen.",
    "Häll på 1 liter vatten, krossade tomater och buljongtärningarna.",
    "Sjud i 20 minuter tills rotfrukterna är mjuka.",
-   "Smaka av med timjan, salt och peppar.",
-   "Servera med en bit bröd till."
+   "Smaka av med timjan och salt.",
+   "Servera soppan varm."
   ],
   "labels": [
    {
@@ -17029,7 +17029,7 @@
    "Tärna högreven och lägg den i en stor gryta med buljongen. Koka upp och skumma av.",
    "Tillsätt hela kryddpepparkorn och låt köttet sjuda under lock cirka 1 timme.",
    "Tärna rotfrukterna och löken, lägg i dem och sjud ytterligare 20-30 minuter tills allt är mjukt.",
-   "Smaka av med salt och toppa med hackad persilja. Servera med bröd."
+   "Smaka av med salt och toppa med hackad persilja."
   ],
   "labels": [
    {
@@ -17372,10 +17372,10 @@
    }
   ],
   "instructions": [
-   "Koka riset. Tärna kycklingen och skär morötterna i slantar.",
+   "Koka riset. Tärna kycklingen, skär morötterna i slantar och hacka löken.",
    "Bryn kycklingen i smör tills den fått fin färg. Lägg åt sidan.",
    "Fräs lök och morötter några minuter i samma gryta.",
-   "Häll på buljong och grädde, lägg tillbaka kycklingen och låt sjuda 10 minuter.",
+   "Häll på buljong och grädde, lägg tillbaka kycklingen och låt sjuda cirka 10 minuter tills kycklingen är helt genomstekt och morötterna mjuka.",
    "Rör i ärtorna sista minuterna, smaka av med salt och peppar och servera med riset."
   ],
   "labels": [
@@ -17545,9 +17545,9 @@
   "instructions": [
    "Koka pastan al dente. Spara en kopp pastavatten.",
    "Strimla kycklingen, salta och peppra och stek den gyllene i olja.",
-   "Tillsätt pressad vitlök och grädde och låt sjuda några minuter.",
-   "Vänd ner pasta, spenat och riven parmesan. Späd med pastavatten till krämig konsistens.",
-   "Smaka av och servera direkt med extra parmesan."
+   "Tillsätt pressad vitlök och grädde och låt sjuda tills kycklingen är helt genomstekt.",
+   "Vänd ner pasta, spenat och det mesta av den rivna parmesanen. Späd med pastavatten till krämig konsistens.",
+   "Smaka av och servera direkt med resten av parmesanen."
   ],
   "labels": [
    {
@@ -19067,7 +19067,7 @@
    "Koka riset. Strimla kycklingen och hacka löken.",
    "Bryn kycklingen i smör och lägg åt sidan.",
    "Fräs lök och curry i smöret så kryddan får blomma ut.",
-   "Tillsätt tärnat äpple, grädde och buljong. Lägg tillbaka kycklingen och sjud 8-10 minuter.",
+   "Tillsätt tärnat äpple, grädde och buljong. Lägg tillbaka kycklingen och sjud 8–10 minuter eller tills kycklingen är helt genomstekt.",
    "Smaka av med salt och peppar och servera med riset."
   ],
   "labels": [
@@ -20427,7 +20427,7 @@
    "Skär kycklingen i bitar. Hacka lök och strimla paprikan.",
    "Bryn kycklingen i olja tills den fått färg runt om. Salta.",
    "Tillsätt lök och paprika och fräs ett par minuter.",
-   "Häll i buljong och grädde och låt sjuda 15 minuter tills såsen tjocknat.",
+   "Häll i buljong och grädde och låt sjuda 15 minuter tills såsen tjocknat och kycklingen är helt genomstekt.",
    "Koka riset enligt anvisningen på paketet under tiden.",
    "Smaka av grytan med salt och servera med riset."
   ],
@@ -21158,7 +21158,7 @@
   ],
   "instructions": [
    "Tärna brödet, vänd med olja och salt och rosta det gyllene i ugn eller panna.",
-   "Krydda och stek kycklingen genomstekt, låt vila och skiva den.",
+   "Salta, peppra och stek kycklingen i olja tills den är genomstekt. Låt vila och skiva den.",
    "Rör ihop majonnäs, pressad vitlök, citronsaft och hälften av parmesanen till dressing.",
    "Blanda grovt skuren romansallad med dressingen.",
    "Toppa med kyckling, krutonger och resten av parmesanen."
@@ -21657,10 +21657,10 @@
   ],
   "instructions": [
    "Sätt ugnen på 200 grader. Koka riset och dela broccolin i buketter.",
-   "Tärna kycklingen, krydda och bryn den i smör.",
+   "Tärna kycklingen, salta, peppra och bryn den i smör.",
    "Blanda crème fraiche, grädde och curry till en sås.",
    "Varva ris, kyckling och broccoli i en smord form. Häll över såsen och toppa med ost.",
-   "Gratinera cirka 20 minuter tills osten fått gyllene färg."
+   "Gratinera cirka 20 minuter tills osten fått gyllene färg och kycklingen är helt genomstekt."
   ],
   "labels": [
    {
@@ -22170,7 +22170,7 @@
    "Lägg i hackad lök, vitlök och paprika i bitar och fräs några minuter.",
    "Pudra över paprikapulvret, häll i krossade tomater och sjud under lock i 20 minuter.",
    "Koka riset under tiden.",
-   "Rör ner crème fraiche, låt grytan puttra ihop fem minuter och smaka av.",
+   "Rör ner crème fraiche och låt grytan puttra ihop fem minuter. Kontrollera att kycklingen är helt genomstekt och smaka av.",
    "Servera grytan över riset."
   ],
   "labels": [
@@ -23315,7 +23315,7 @@
    "Tärna kycklingen och skär morötter och purjolök i skivor.",
    "Fräs grönsakerna mjuka i olja i en stor kastrull.",
    "Häll på buljongen, tillsätt riset och koka 10 minuter.",
-   "Lägg i kycklingen och sjud ytterligare 8-10 minuter tills allt är klart.",
+   "Lägg i kycklingen och sjud ytterligare 8-10 minuter tills riset är mjukt och kycklingen är helt genomstekt.",
    "Smaka av med salt och peppar och toppa med hackad persilja."
   ],
   "labels": [
@@ -24242,7 +24242,7 @@
    "Mealprep",
    "Proteinrikt"
   ],
-  "cookTime": 40,
+  "cookTime": 50,
   "description": "Lager på lager av köttfärssås, bechamel och pasta. Tar sin tid i ugnen och är värd varenda minut.",
   "dietFlags": [
    "blandkost"
@@ -24418,7 +24418,7 @@
    "mealprep",
    "proteinrikt"
   ],
-  "totalTime": 65
+  "totalTime": 75
  },
  {
   "aliases": [],
@@ -25383,10 +25383,10 @@
   ],
   "instructions": [
    "Sätt ugnen på 200 grader. Koka potatisen nästan mjuk, låt svalna och skiva den.",
-   "Skiva löken och fräs den mjuk. Skär laxen i bitar.",
-   "Varva potatis, lax, lök och rikligt med dill i en smord form. Salta och peppra mellan varven.",
+   "Skiva löken och fräs den mjuk i smör. Skär laxen i bitar.",
+   "Varva potatis, lax, lök och det mesta av dillen i en smord form. Salta och peppra mellan varven.",
    "Vispa ihop ägg och mjölk och häll över.",
-   "Grädda cirka 40 minuter tills stanningen stannat. Servera med smält smör och mer dill."
+   "Grädda cirka 40 minuter tills äggstanningen har stelnat och laxen är genomstekt. Servera med smält smör och resten av dillen."
   ],
   "labels": [
    {
@@ -26545,7 +26545,7 @@
   ],
   "instructions": [
    "Sätt ugnen på 200 grader. Koka makaronerna knappt klara och häll av.",
-   "Tärna falukorven och stek den lätt.",
+   "Tärna falukorven och stek den lätt i lite av smöret.",
    "Vispa ihop ägg och mjölk med salt och peppar.",
    "Blanda makaroner och korv i en smord ugnsform, häll över äggstanningen och strö osten på toppen.",
    "Grädda cirka 30 minuter tills puddingen stannat och fått gyllene yta."
@@ -27711,8 +27711,8 @@
   ],
   "instructions": [
    "Koka potatisen mjuk. Mosa med smör och varm mjölk och smaka av med salt.",
-   "Torka av torskbitarna och salta lätt. Vänd dem i mjöl, sedan uppvispat ägg och sist ströbröd.",
-   "Stek fisken gyllene i rikligt med smör, cirka 3 minuter per sida beroende på tjocklek.",
+   "Torka av torskbitarna och salta och peppra lätt. Vänd dem i mjöl, sedan uppvispat ägg och sist ströbröd.",
+   "Stek fisken gyllene i rikligt med smör, cirka 3 minuter per sida beroende på tjocklek, tills fisken är genomstekt och lätt går att dela med en gaffel.",
    "Koka upp ärtorna i lättsaltat vatten.",
    "Servera den panerade torsken med mos, ärtor och en citronklyfta."
   ],
@@ -27882,7 +27882,7 @@
    "Koka potatisen mjuk i saltat vatten.",
    "Låt ströbröd svälla i mjölken. Blanda med färs, salt och peppar och forma fyra platta biffar.",
    "Skiva löken och stek den gyllene och mjuk i smör. Lägg åt sidan.",
-   "Stek biffarna 3-4 minuter per sida i samma panna.",
+   "Stek biffarna i samma panna, 3–4 minuter per sida som riktmärke. Fortsätt tills biffarna är helt genomstekta.",
    "Häll grädden i pannan runt biffarna och låt puttra en minut till en enkel sky.",
    "Servera biffarna med potatis, stekt lök och skyn över."
   ],
@@ -27942,8 +27942,8 @@
    "Vardagsmat",
    "Vegetariskt"
   ],
-  "cookTime": 20,
-  "description": "Tunna, gyllene pannkakor som steks i smör. Servera med sylt och en klick grädde - eller bara som de är.",
+  "cookTime": 30,
+  "description": "Tunna, gyllene pannkakor som får svälla 15 minuter före stekning i smör. Servera med lingonsylt. Stektiden är ungefärlig.",
   "dietFlags": [
    "vegetariskt"
   ],
@@ -28023,7 +28023,7 @@
    "Vispa ner resten av mjölken och äggen. Låt smeten svälla 15 minuter.",
    "Smält lite smör i en stekpanna på medelvärme.",
    "Häll i en slev smet, fördela den tunt över pannan och stek tills ytan stannat och kanterna släpper.",
-   "Vänd och stek ytterligare en halv minut. Fortsätt tills smeten är slut.",
+   "Vänd och stek ytterligare en halv minut. Fortsätt tills smeten är slut; tiden varierar med pannans storlek.",
    "Servera pannkakorna med lingonsylt."
   ],
   "labels": [
@@ -28061,7 +28061,7 @@
    "kcal": 480.0,
    "protein": 17.0
   },
-  "prepTime": 10,
+  "prepTime": 25,
   "servings": 4,
   "slug": "pannkakor",
   "tags": [
@@ -28072,7 +28072,7 @@
    "vardagsmat",
    "vegetariskt"
   ],
-  "totalTime": 30
+  "totalTime": 55
  },
  {
   "aliases": [],
@@ -28186,11 +28186,11 @@
    }
   ],
   "instructions": [
-   "Koka spaghettin al dente i saltat vatten.",
+   "Koka spaghettin al dente i saltat vatten. Spara lite kokvatten innan du häller av.",
    "Strimla och stek baconet knaprigt. Tillsätt pressad vitlök sista minuten.",
    "Sänk värmen, häll i grädden och låt sjuda ihop någon minut.",
-   "Ta pannan från värmen. Vänd ner pastan, äggulorna och riven parmesan och rör snabbt till en krämig sås.",
-   "Toppa med rikligt av svartpeppar och mer parmesan."
+   "Ta pannan från värmen. Vänd ner pastan, äggen, det mesta av den rivna parmesanen och en skvätt kokvatten och rör snabbt till en krämig sås.",
+   "Toppa med rikligt av svartpeppar och resten av parmesanen."
   ],
   "labels": [
    {
@@ -29338,7 +29338,7 @@
    "Billigt",
    "Mealprep"
   ],
-  "cookTime": 50,
+  "cookTime": 60,
   "description": "Tunt skivad potatis som bakas i grädde tills den är gyllene, med skinka mellan lagren.",
   "dietFlags": [
    "blandkost"
@@ -29483,7 +29483,7 @@
    "billigt",
    "mealprep"
   ],
-  "totalTime": 65
+  "totalTime": 75
  },
  {
   "aliases": [],
@@ -32018,8 +32018,8 @@
    "Familjefavorit",
    "Helgmiddag"
   ],
-  "cookTime": 90,
-  "description": "Långstekt nötstek med klassisk gräddsås, kokt potatis och gelé. Tar sin tid i ugnen men sköter sig själv.",
+  "cookTime": 115,
+  "description": "Långstekt nötstek med klassisk gräddsås och kokt potatis. Räkna med att stek- och vilotiden varierar med köttbitens tjocklek.",
   "dietFlags": [
    "blandkost",
    "glutenfritt"
@@ -32139,9 +32139,9 @@
    "Sätt ugnen på 150 grader. Salta och peppra steken runt om.",
    "Bryn steken i smör i en gryta tills den fått fin yta på alla sidor.",
    "Lägg i grovt hackad lök och morot, häll på buljongen och sätt in grytan med lock i ugnen.",
-   "Stek cirka 1,5 timme tills steken är mör. Låt vila 15 minuter innan den skivas.",
+   "Börja kontrollera steken efter cirka 1,5 timme; tiden beror på stekens form och tjocklek. Kontrollera innertemperaturen med kötttermometer. Låt vila 15 minuter innan den skivas.",
    "Sila skyn, koka upp med grädde och soja och låt såsen tjockna några minuter.",
-   "Koka potatisen och servera med tunt skivad stek, sås och gärna gelé."
+   "Koka potatisen mot slutet av stektiden. Servera den tunt skivade steken med potatis och sås."
   ],
   "labels": [
    {
@@ -32174,7 +32174,7 @@
    "familjefavorit",
    "helgmiddag"
   ],
-  "totalTime": 110
+  "totalTime": 135
  },
  {
   "aliases": [],
@@ -33183,7 +33183,7 @@
   "instructions": [
    "Koka potatisen mjuk i saltat vatten.",
    "Skiva fläsket och stek det knaprigt i omgångar. Låt rinna av på papper.",
-   "Skiva löken och stek den mjuk och gyllene i lite av fläskfettet.",
+   "Skiva löken och stek den mjuk och gyllene i lite av fläskfettet och en klick smör.",
    "Pudra mjölet över löken, späd med mjölken under omrörning och låt såsen sjuda tills den tjocknat.",
    "Smaka av löksåsen med salt och peppar och servera med fläsket och potatisen."
   ],

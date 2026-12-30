@@ -6,7 +6,7 @@
     "servings": 4,
     "mealType": "middag",
     "prepTime": 20,
-    "cookTime": 25,
+    "cookTime": 35,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 640,
@@ -65,11 +65,11 @@
       }
     ],
     "instructions": [
-      "Skala och riv löken fint. Blanda ströbröd med hälften av mjölken och låt svälla 10 minuter.",
+      "Skala potatisen, dela i jämnstora bitar och sätt den att koka i saltat vatten, cirka 20 minuter. Skala och riv löken fint. Blanda ströbröd med hälften av mjölken och låt svälla 10 minuter.",
       "Rör ihop färs, blötlagt ströbröd, ägg och riven lök. Salta och peppra ordentligt.",
       "Rulla bollar stora som valnötter med fuktade händer.",
-      "Skala potatisen, koka den mjuk i saltat vatten, cirka 20 minuter.",
-      "Stek köttbullarna i smör på medelvärme tills de fått fin färg runt om och är genomstekta, cirka 8 minuter.",
+      "Låt potatisen koka vidare tills den är mjuk.",
+      "Stek köttbullarna i smör i omgångar på medelvärme tills de fått fin färg runt om och är genomstekta, cirka 8 minuter per omgång.",
       "Häll av potatisvattnet, mosa potatisen och rör ner resten av mjölken och smöret. Smaka av med salt.",
       "Servera köttbullarna med moset och lingonsylt."
     ],
@@ -303,11 +303,11 @@
       "pannkakor-klassiska"
     ],
     "name": "Pannkakor",
-    "description": "Tunna, gyllene pannkakor som steks i smör. Servera med sylt och en klick grädde - eller bara som de är.",
+    "description": "Tunna, gyllene pannkakor som får svälla 15 minuter före stekning i smör. Servera med lingonsylt. Stektiden är ungefärlig.",
     "servings": 4,
     "mealType": "middag",
-    "prepTime": 10,
-    "cookTime": 20,
+    "prepTime": 25,
+    "cookTime": 30,
     "difficulty": "lätt",
     "nutrition": {
       "kcal": 480,
@@ -351,7 +351,7 @@
       "Vispa ner resten av mjölken och äggen. Låt smeten svälla 15 minuter.",
       "Smält lite smör i en stekpanna på medelvärme.",
       "Häll i en slev smet, fördela den tunt över pannan och stek tills ytan stannat och kanterna släpper.",
-      "Vänd och stek ytterligare en halv minut. Fortsätt tills smeten är slut.",
+      "Vänd och stek ytterligare en halv minut. Fortsätt tills smeten är slut; tiden varierar med pannans storlek.",
       "Servera pannkakorna med lingonsylt."
     ],
     "allergens": [
@@ -478,7 +478,7 @@
     "servings": 4,
     "mealType": "middag",
     "prepTime": 25,
-    "cookTime": 40,
+    "cookTime": 50,
     "difficulty": "medel",
     "nutrition": {
       "kcal": 690,
@@ -630,7 +630,7 @@
       "Skär kycklingen i bitar. Hacka lök och strimla paprikan.",
       "Bryn kycklingen i olja tills den fått färg runt om. Salta.",
       "Tillsätt lök och paprika och fräs ett par minuter.",
-      "Häll i buljong och grädde och låt sjuda 15 minuter tills såsen tjocknat.",
+      "Häll i buljong och grädde och låt sjuda 15 minuter tills såsen tjocknat och kycklingen är helt genomstekt.",
       "Koka riset enligt anvisningen på paketet under tiden.",
       "Smaka av grytan med salt och servera med riset."
     ],

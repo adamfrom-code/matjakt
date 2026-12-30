@@ -150,7 +150,7 @@
     "instructions": [
       "Koka potatisen mjuk i saltat vatten.",
       "Skiva fläsket och stek det knaprigt i omgångar. Låt rinna av på papper.",
-      "Skiva löken och stek den mjuk och gyllene i lite av fläskfettet.",
+      "Skiva löken och stek den mjuk och gyllene i lite av fläskfettet och en klick smör.",
       "Pudra mjölet över löken, späd med mjölken under omrörning och låt såsen sjuda tills den tjocknat.",
       "Smaka av löksåsen med salt och peppar och servera med fläsket och potatisen."
     ],
@@ -224,7 +224,7 @@
     ],
     "instructions": [
       "Sätt ugnen på 200 grader. Koka makaronerna knappt klara och häll av.",
-      "Tärna falukorven och stek den lätt.",
+      "Tärna falukorven och stek den lätt i lite av smöret.",
       "Vispa ihop ägg och mjölk med salt och peppar.",
       "Blanda makaroner och korv i en smord ugnsform, häll över äggstanningen och strö osten på toppen.",
       "Grädda cirka 30 minuter tills puddingen stannat och fått gyllene yta."
@@ -392,10 +392,10 @@
       }
     ],
     "instructions": [
-      "Koka riset. Tärna kycklingen och skär morötterna i slantar.",
+      "Koka riset. Tärna kycklingen, skär morötterna i slantar och hacka löken.",
       "Bryn kycklingen i smör tills den fått fin färg. Lägg åt sidan.",
       "Fräs lök och morötter några minuter i samma gryta.",
-      "Häll på buljong och grädde, lägg tillbaka kycklingen och låt sjuda 10 minuter.",
+      "Häll på buljong och grädde, lägg tillbaka kycklingen och låt sjuda cirka 10 minuter tills kycklingen är helt genomstekt och morötterna mjuka.",
       "Rör i ärtorna sista minuterna, smaka av med salt och peppar och servera med riset."
     ],
     "allergens": [
@@ -489,7 +489,7 @@
       "Koka riset. Strimla kycklingen och hacka löken.",
       "Bryn kycklingen i smör och lägg åt sidan.",
       "Fräs lök och curry i smöret så kryddan får blomma ut.",
-      "Tillsätt tärnat äpple, grädde och buljong. Lägg tillbaka kycklingen och sjud 8-10 minuter.",
+      "Tillsätt tärnat äpple, grädde och buljong. Lägg tillbaka kycklingen och sjud 8–10 minuter eller tills kycklingen är helt genomstekt.",
       "Smaka av med salt och peppar och servera med riset."
     ],
     "allergens": [
@@ -578,9 +578,9 @@
     "instructions": [
       "Koka pastan al dente. Spara en kopp pastavatten.",
       "Strimla kycklingen, salta och peppra och stek den gyllene i olja.",
-      "Tillsätt pressad vitlök och grädde och låt sjuda några minuter.",
-      "Vänd ner pasta, spenat och riven parmesan. Späd med pastavatten till krämig konsistens.",
-      "Smaka av och servera direkt med extra parmesan."
+      "Tillsätt pressad vitlök och grädde och låt sjuda tills kycklingen är helt genomstekt.",
+      "Vänd ner pasta, spenat och det mesta av den rivna parmesanen. Späd med pastavatten till krämig konsistens.",
+      "Smaka av och servera direkt med resten av parmesanen."
     ],
     "allergens": [
       "gluten",
@@ -672,10 +672,10 @@
     ],
     "instructions": [
       "Sätt ugnen på 200 grader. Koka riset och dela broccolin i buketter.",
-      "Tärna kycklingen, krydda och bryn den i smör.",
+      "Tärna kycklingen, salta, peppra och bryn den i smör.",
       "Blanda crème fraiche, grädde och curry till en sås.",
       "Varva ris, kyckling och broccoli i en smord form. Häll över såsen och toppa med ost.",
-      "Gratinera cirka 20 minuter tills osten fått gyllene färg."
+      "Gratinera cirka 20 minuter tills osten fått gyllene färg och kycklingen är helt genomstekt."
     ],
     "allergens": [
       "laktos"
