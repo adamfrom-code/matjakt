@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """P09a: bildstatus är genererad ur källorna och varje dom bär sitt bevis."""
+import hashlib
 import importlib.util
 import json
 import sys
@@ -61,20 +62,46 @@ class Bildstatus(unittest.TestCase):
 
     def test_de_kanda_fallen(self):
         d = {r["id"]: r for r in self.rader}
-        self.assertEqual(d["kottbullar-potatismos"]["status"], "REJECTED")   # "fried meat cutlet"
-        self.assertEqual(d["laxpoke"]["status"], "REJECTED")                 # bowl-fotot, 9 rätter
-        self.assertEqual(d["pitepalt"]["status"], "MISSING")
-        self.assertNotEqual(d["biffmatvetesallad"]["status"], "EXACT-KANDIDAT")  # "sallad" ensamt räcker inte
+        # Verkliga kvarvarande felbilder; de åtgärdade rätterna nedan får
+        # inte låsa fast sin gamla felklassificering för all framtid.
+        self.assertEqual(d["tacobonor"]["status"], "REJECTED")
+        self.assertNotEqual(d["biffmatvetesallad"]["status"], "EXACT-KANDIDAT")
+
+    def test_klassificerar_fel_motiv_och_saknad_bild(self):
+        rader = self.m.klassificera([
+            {"id": "test-kottbullar", "name": "Köttbullar med potatismos",
+             "image": "assets/recipes/test-fel.jpg", "imageSource": "Pexels",
+             "imageSourceUrl": "https://www.pexels.com/photo/fried-meat-cutlet-served-with-boiled-potatoes-and-salad-123/"},
+            {"id": "test-utan-bild", "name": "Palt", "image": None},
+        ], {})
+        self.assertEqual([r["status"] for r in rader], ["REJECTED", "MISSING"])
 
     def test_matjakts_illustrationer_ar_unika_och_markerade(self):
-        for rid in ("flaskpannkaka", "kaldolmar", "korvsoppa", "bonsoppa-tomat"):
-            row = next(r for r in self.rader if r["id"] == rid)
+        # Bildbatchens filer ska finnas kvar, visas och bära motivbeskrivning.
+        expected = {"flaskpannkaka", "kaldolmar", "korvsoppa", "bonsoppa-tomat",
+                    "dillkott", "morotsbiffar-tzatziki", "lax-i-ugn-fetaost",
+                    "torskrygg-ortstekt", "krispiga-kikartor-bowl", "stekt-flask-loksas",
+                    "bruna-bonor-flask", "flaskkotlett-artor", "kycklingklubbor-klyftpotatis",
+                    "fiskbullar-dillsas", "pitepalt", "kottbullar-potatismos",
+                    "makaroner-kottbullar", "raggmunk", "krogarens-makaroner", "laxpoke",
+                    "wallenbergare", "tacos-kottfars", "kottfarslimpa-graddsas", "korvgratang"}
+        d = {r["id"]: r for r in self.rader}
+        seen_hashes = set()
+        for rid in sorted(expected):
+            row = d[rid]
             self.assertEqual(row["status"], "EXACT-KANDIDAT", rid)
             self.assertFalse(row["delas_med"], rid)
-            self.assertTrue((ROOT / "frontend" / "app" / row["bevis"]["lokal_fil"]).is_file(), rid)
+            self.assertEqual(row["bevis"]["lokal_fil"], f"assets/recipes/{rid}-matjakt.jpg", rid)
+            path = ROOT / "frontend" / "app" / row["bevis"]["lokal_fil"]
+            data = path.read_bytes()
+            self.assertTrue(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"), rid)
+            digest = hashlib.sha256(data).hexdigest()
+            self.assertNotIn(digest, seen_hashes, rid)
+            seen_hashes.add(digest)
             alt = self.m.alt_text(row)
             self.assertIn("AI-genererad illustration: Matjakt", alt, rid)
             self.assertNotIn("(foto:", alt, rid)
+            self.assertTrue(row["bevis"]["beskrivning"], rid)
 
     def test_alt_texten_anvands_inte_som_bevis(self):
         src = SKRIPT.read_text(encoding="utf-8")
@@ -97,3 +124,4 @@ class Bildstatus(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -96,8 +96,8 @@
   "status": "NEEDS_REVIEW"
  },
  "bruna-bonor-flask": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Bruna bönor med stekt sidfläsk och kokt potatis (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "bulgur-halloumi-bulk": {
   "alt": "healthy quinoa salad with chickpeas on wooden table (foto: Pexels)",
@@ -144,8 +144,8 @@
   "status": "REJECTED"
  },
  "dillkott": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Mört nötkött och morötter i ljus dillsås med kokt potatis (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "falafel-pitabrod": {
   "alt": null,
@@ -168,8 +168,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "fiskbullar-dillsas": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Ljusa fiskbullar i dillsås med kokt potatis och gröna ärtor (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "fiskgratang-dill": {
   "alt": null,
@@ -212,8 +212,8 @@
   "status": "GOOD_VARIANT-KANDIDAT"
  },
  "flaskkotlett-artor": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Stekt fläskkotlett med kokt potatis, gröna ärtor och steksky (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "flaskpannkaka": {
   "alt": "Gyllenbrun ugnspannkaka med bitar av rimmat sidfläsk och lingonsylt (AI-genererad illustration: Matjakt)",
@@ -364,8 +364,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "korvgratang": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Pasta och falukorv i tomatsås med gratinerad ost (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "korvgryta-curry": {
   "alt": "Strimlad falukorv i mild currysås med vitt ris (AI-genererad illustration: Matjakt)",
@@ -388,8 +388,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "kottbullar-potatismos": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Stekta köttbullar med potatismos och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "kottfarsgratang-mos": {
   "alt": null,
@@ -404,8 +404,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "kottfarslimpa-graddsas": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Baconlindad köttfärslimpa med kokt potatis och gräddsås (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "kottfarssas": {
   "alt": "delicious pasta with bolognese and bell peppers (foto: Pexels)",
@@ -440,12 +440,12 @@
   "status": "NEEDS_REVIEW"
  },
  "krispiga-kikartor-bowl": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Rostade kikärtor, matvete, sötpotatis och broccoli med tahinidressing (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "krogarens-makaroner": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Mjölkstuvade makaroner med stekt falukorv och ketchup (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "kroppkakor": {
   "alt": "Kroppkaka (foto: Wikimedia Commons)",
@@ -544,8 +544,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "kycklingklubbor-klyftpotatis": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Ugnsstekta kycklingklubbor med klyftpotatis och gräslöksdipp (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "kycklinglada-sotpotatis": {
   "alt": "gourmet fried chicken with salad on elegant plate (foto: Pexels)",
@@ -592,8 +592,8 @@
   "status": "GOOD_VARIANT-KANDIDAT"
  },
  "lax-i-ugn-fetaost": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Ugnsbakad lax med fetaost, körsbärstomater, spenat, ris och citron (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "lax-pasta-bulk": {
   "alt": null,
@@ -608,8 +608,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "laxpoke": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Pokébowl med lax, ris, avokado, gurka, edamamebönor och dressing (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "laxpudding": {
   "alt": null,
@@ -636,8 +636,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "makaroner-kottbullar": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Kokta makaroner och stekta köttbullar med ketchup och gurkskivor (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "makaronipudding": {
   "alt": null,
@@ -648,8 +648,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "morotsbiffar-tzatziki": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Gyllene morots- och halloumibiffar med klyftpotatis och tzatziki (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "morotscurry": {
   "alt": null,
@@ -704,8 +704,8 @@
   "status": "REJECTED"
  },
  "pitepalt": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Pitepalt med synlig fläskfyllning, smör och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "potatis-och-bonplatar": {
   "alt": "Rostad potatis, blomkål och kikärtor på plåt med kall yoghurtsås (AI-genererad illustration: Matjakt)",
@@ -728,8 +728,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "raggmunk": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Gyllenbruna raggmunkar av riven potatis med stekt sidfläsk och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "rakcurry": {
   "alt": "close up photo of shrimp curry with green rice (foto: Pexels)",
@@ -804,8 +804,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "stekt-flask-loksas": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Stekta skivor sidfläsk med kokt potatis och krämig löksås (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "stekt-sej-remoulad": {
   "alt": "fish and potatoes on a plate (foto: Pexels)",
@@ -840,8 +840,8 @@
   "status": "REJECTED"
  },
  "tacos-kottfars": {
-  "alt": null,
-  "status": "REJECTED"
+  "alt": "Mjuka tortillas med stekt färs, gurka, tomat, paprika, majs, ost och crème fraiche (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "tandoorikyckling": {
   "alt": "delicious indian meal with chicken tikka and rice (foto: Pexels)",
@@ -908,8 +908,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "torskrygg-ortstekt": {
-  "alt": null,
-  "status": "MISSING"
+  "alt": "Örtbakad vit torsk med dill, gräslök, citron, kokt potatis och krämig sås (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "tortilla-med-potatis-och-paprika": {
   "alt": "Potatisomelett i klyftor med röd paprika och bönsallad (AI-genererad illustration: Matjakt)",
@@ -960,8 +960,8 @@
   "status": "EXACT-KANDIDAT"
  },
  "wallenbergare": {
-  "alt": "fried meat cutlet served with boiled potatoes and salad (foto: Pexels)",
-  "status": "GOOD_VARIANT-KANDIDAT"
+  "alt": "Panerad kalvfärsbiff med potatismos, gröna ärtor och lingonsylt (AI-genererad illustration: Matjakt)",
+  "status": "EXACT-KANDIDAT"
  },
  "zucchinipastafeta": {
   "alt": null,

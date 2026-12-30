@@ -251,7 +251,15 @@
       "husmanskost",
       "billigt",
       "vardagsmat"
-    ]
+    ],
+    "image": "assets/recipes/bruna-bonor-flask-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Bruna bönor med stekt sidfläsk och kokt potatis",
+    "imageStatus": "ok",
+    "imageTitle": "Bruna bönor med stekt sidfläsk och kokt potatis"
   },
   {
     "id": "flaskkotlett-artor",
@@ -328,7 +336,15 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "image": "assets/recipes/flaskkotlett-artor-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Stekt fläskkotlett med kokt potatis, gröna ärtor och steksky",
+    "imageStatus": "ok",
+    "imageTitle": "Stekt fläskkotlett med kokt potatis, gröna ärtor och steksky"
   },
   {
     "id": "kycklingklubbor-klyftpotatis",
@@ -410,7 +426,15 @@
       "barn",
       "billigt",
       "vardagsmat"
-    ]
+    ],
+    "image": "assets/recipes/kycklingklubbor-klyftpotatis-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Ugnsstekta kycklingklubbor med klyftpotatis och gräslöksdipp",
+    "imageStatus": "ok",
+    "imageTitle": "Ugnsstekta kycklingklubbor med klyftpotatis och gräslöksdipp"
   },
   {
     "id": "pasta-carbonara",
@@ -753,7 +777,15 @@
       "billigt",
       "snabbt",
       "vardagsmat"
-    ]
+    ],
+    "image": "assets/recipes/fiskbullar-dillsas-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Ljusa fiskbullar i dillsås med kokt potatis och gröna ärtor",
+    "imageStatus": "ok",
+    "imageTitle": "Ljusa fiskbullar i dillsås med kokt potatis och gröna ärtor"
   },
   {
     "id": "kycklingsoppa-ris",
@@ -844,3 +876,4 @@
     ]
   }
 ]
+

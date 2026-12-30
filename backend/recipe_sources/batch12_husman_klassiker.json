@@ -689,7 +689,15 @@
       "husmanskost",
       "billigt",
       "helgmiddag"
-    ]
+    ],
+    "image": "assets/recipes/pitepalt-matjakt.jpg",
+    "imageSource": "Matjakt (AI-genererad illustration)",
+    "imageSourceUrl": "assets/recipes/CREDITS.md",
+    "imageCredit": "Matjakt",
+    "imageLicense": "Matjakt-producerad bild",
+    "imageAlt": "Pitepalt med synlig fläskfyllning, smör och lingonsylt",
+    "imageStatus": "ok",
+    "imageTitle": "Pitepalt med synlig fläskfyllning, smör och lingonsylt"
   },
   {
     "id": "broccoligratang-skinka",
@@ -947,3 +955,4 @@
     ]
   }
 ]
+
