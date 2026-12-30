@@ -27,7 +27,7 @@ from ..accounts import features as plan_features
 from ..billing import gate as paywall
 from .notifications import PREF_ALL, PREF_WEEK, PREFERENCES
 from .store import (
-    ALREADY_HAVE, HouseholdError, HouseholdFullError, LOCATIONS, MAX_MEMBERS,
+    ALREADY_HAVE, DocumentConflictError, HouseholdError, HouseholdFullError, LOCATIONS, MAX_MEMBERS,
     NEED_TO_BUY, NotAMemberError, PURCHASED, REMOVED,
 )
 
@@ -486,7 +486,14 @@ class HouseholdRouter:
     def _doc(self, user_id, email, payload):
         household_id = self._household_id(user_id)
         doc = payload.get("doc")
-        result = self.store.set_doc(household_id, user_id, doc, payload.get("body"))
+        # Äldre klienter kan fortfarande skriva utan revisionsvillkor.
+        # När en ny klient skickar expectedRevision gäller villkoret atomiskt
+        # för just det dokumentet. Konflikt ska inte skapa en veckonotis.
+        revision = {"expected_revision": payload["expectedRevision"]} if "expectedRevision" in payload else {}
+        try:
+            result = self.store.set_doc(household_id, user_id, doc, payload.get("body"), **revision)
+        except DocumentConflictError as error:
+            return 409, {"error": str(error), "currentRevision": error.current_revision}
         if doc == "week":
             event = "household.week_ready" if payload.get("ready") else "household.week_changed"
             self._notify(household_id, user_id, event,
