@@ -481,9 +481,9 @@ test("budgetremsan säger vad den vet, och säger över budget i ORD", () => {
   // total == null betyder "priset är inte hämtat", inte "veckan kostar 0 kr".
   const hämtas = budgetremsaText({ budget: 800, använt: null, money });
   assert.equal(hämtas.belopp, "–");
-  assert.equal(hämtas.not, "hämtas…");
+  assert.equal(hämtas.not, "Pris saknas");
   assert.equal(hämtas.andel, 0);
-  assert.equal(hämtas.etikett, "", "mätaren påstår en förbrukning som inte är känd");
+  assert.equal(hämtas.etikett, "Veckan är planerad, pris saknas", "mätaren ska inte påstå att veckan är tom eller att pris hämtas");
 });
 
 test("mätaren är en 6px remsa vars markör bär betydelsen i FORM", () => {
