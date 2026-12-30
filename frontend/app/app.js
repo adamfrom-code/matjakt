@@ -47,7 +47,7 @@ import { initSettingsView, renderSettings } from "./src/views/settings.js";
 // L1: Ikväll-skärmen ritas av sin egen modul. app.js skickar in fotot,
 // dagen och pengarna; vyn bestämmer formen - och priset skrivs av
 // prisMarkup() i src/views/pris.js, aldrig av en vy.
-import { budgetremsaText, fyndradMarkup, ikvallMarkup, ikvallTomMarkup } from "./src/views/ikvall.js";
+import { budgetremsaText, fyndradMarkup, ikvallMarkup, ikvallMeta, ikvallTomMarkup } from "./src/views/ikvall.js";
 // L7: beloppen och planvalet ritas av premiumskarmen.js, som lämnar varje
 // siffra till L0:s prisMarkup(). Ingen vy formaterar sitt eget pris.
 import { ritaPlanval, synkaValet } from "./src/views/premiumskarmen.js";
@@ -2143,10 +2143,6 @@ function ikvallÖgonbryn(index) {
     ? `Ikväll · ${DAYS_LONG[index] || DAYS[index]}`
     : `På ${DAYS_LONG[index] || DAYS[index]}`;
 }
-function ikvallMeta(recipe) {
-  return [recipe.tid ? `${recipe.tid} min` : null,
-          `${recipe.servings || state.personer} portioner`].filter(Boolean).join(" · ");
-}
 function weekShoppingRowMarkup(item) {
   // SAMMA prisdisciplin som Handla-fliken: databasens riktiga pris först,
   // livepriset sedan, och när inget av dem finns - INGET pris. Den gamla
@@ -2258,7 +2254,7 @@ function renderWeekOverview(selected, shoppingItems, total) {
   $("nextMealCard").innerHTML = heroRecipe
     ? ikvallMarkup(heroRecipe, {
         ögonbryn: ikvallÖgonbryn(heroIndex),
-        meta: ikvallMeta(heroRecipe),
+        meta: ikvallMeta(heroRecipe, presenceForDay(heroIndex)),
         foto: recipePhoto(heroRecipe, { namn: false }),
       })
     : ikvallTomMarkup();

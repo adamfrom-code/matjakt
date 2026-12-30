@@ -37,6 +37,14 @@
 import { escapeHtml } from "../utils/html.js";
 import { prisMarkup, prisTillstånd } from "./pris.js";
 
+// Planens närvaro, inte grundreceptets portionsantal, beskriver middagen.
+export function ikvallMeta(recept, plannedPeople) {
+  return [recept.tid ? `${recept.tid} min` : null,
+    Number.isInteger(plannedPeople) && plannedPeople > 0
+      ? `${plannedPeople} ${plannedPeople === 1 ? "portion" : "portioner"}` : null,
+  ].filter(Boolean).join(" · ");
+}
+
 /**
  * Receptets prisfält -> den rad prisTillstånd() läser.
  *
