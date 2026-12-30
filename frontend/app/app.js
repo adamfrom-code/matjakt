@@ -59,6 +59,7 @@ import { categoryFor } from "./src/services/categories.js";
 import { SWAP_INTENTS, pantryOverlap, rankSwapOptions, recentlyEatenPenalty, swapCostText, swapReasonText, weekCostAlert } from "./src/services/swap.js";
 import { recordWeekSaving, weekKeyFor } from "./src/services/savings-log.js";
 import { budgetScopeText as budgetScopeFor } from "./src/services/budget-scope.js";
+import { shareWeek, weekShareText } from "./src/services/week-share.js";
 import { planWarning } from "./src/services/plan-warning.js";
 import { ASSUMED_STATE, assumedHomeItems, assumedState } from "./src/services/assumed-home.js";
 import { takeUrlTokens } from "./src/services/url-tokens.js";
@@ -2184,11 +2185,57 @@ function weekSummaryFacts(selected, shoppingItems, total) {
   return { dinners: planned.length, favourites, fresh: planned.length - favourites, atHome, onCampaign, total };
 }
 
+// Delningspanelen ligger utanför summeringen så att en ny pris- eller
+// hushållssynk inte förstör delningsdialogens status eller manuella text.
+function renderWeekShare(summary, selected) {
+  let panel = $("weekSharePanel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "weekSharePanel";
+    panel.innerHTML = '<button type="button" class="btn btn-ghost" id="weekShareBtn">Dela veckomenyn</button>'
+      + '<p id="weekShareStatus" role="status"></p>'
+      + '<textarea id="weekShareText" aria-label="Veckomeny att kopiera" rows="6" readonly hidden></textarea>';
+    summary.after(panel);
+    const button = $("weekShareBtn");
+    const status = $("weekShareStatus");
+    const manual = $("weekShareText");
+    button.onclick = async () => {
+      const text = weekShareText(selectedRecipes(), DAYS_LONG);
+      if (!text) return;
+      button.disabled = true;
+      status.textContent = "";
+      manual.hidden = true;
+      try {
+        const result = await shareWeek(text);
+        // En annan familjemedlem kan ha ändrat veckan under systemdialogen.
+        if (text !== weekShareText(selectedRecipes(), DAYS_LONG)) return;
+        if (result === "copied") status.textContent = "Veckomenyn är kopierad.";
+        if (result === "manual") {
+          status.textContent = "Markera och kopiera veckomenyn här.";
+          manual.value = text;
+          manual.hidden = false;
+        }
+      } finally {
+        button.disabled = false;
+      }
+    };
+  }
+  const text = weekShareText(selected, DAYS_LONG);
+  panel.hidden = !text;
+  if (panel.dataset.menu !== text) {
+    panel.dataset.menu = text;
+    $("weekShareStatus").textContent = "";
+    $("weekShareText").value = "";
+    $("weekShareText").hidden = true;
+  }
+}
+
 function renderWeekSummary(selected, shoppingItems, total) {
   const box = $("weekSummary");
   if (!box) return;
   const harRatter = selected.some(Boolean);
   box.hidden = !harRatter;
+  renderWeekShare(box, selected);
   if (!harRatter) return;
   const facts = weekSummaryFacts(selected, shoppingItems, total);
   const lines = [
