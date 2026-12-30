@@ -58,11 +58,11 @@
       }
     ],
     "instructions": [
-      "Koka potatisen mjuk i saltat vatten.",
-      "Skiva löken och stek den långsamt gyllene i smör. Lägg åt sidan.",
-      "Stek biffarna i het panna, 2-3 minuter per sida. Salta och peppra och låt vila.",
-      "Häll grädden i pannan och koka upp till en snabb sky.",
-      "Mosa potatisen med smör och en skvätt mjölk.",
+      "Skala och koka potatisen mjuk i saltat vatten. Skiva löken under tiden.",
+      "Stek löken långsamt gyllene i en del av smöret och lägg åt sidan.",
+      "Stek biffarna i resten av smöret i het panna, ungefär 2–3 minuter per sida beroende på tjocklek. Salta, peppra och låt vila.",
+      "Häll ungefär hälften av grädden i pannan och sjud ihop till en sky.",
+      "Häll av potatisen, mosa den och rör ner resten av grädden till ett krämigt mos. Smaka av med salt.",
       "Servera biffen med mos, lökröra och sky."
     ],
     "allergens": [
@@ -231,7 +231,7 @@
     "instructions": [
       "Koka riset enligt anvisningen.",
       "Strimla biffen tunt och woka den i het olja i omgångar. Lägg åt sidan.",
-      "Woka grönsakerna ett par minuter - de ska ha kvar krispighet.",
+      "Woka grönsakerna med hackad vitlök och riven ingefära ett par minuter så att grönsakerna fortfarande är krispiga.",
       "Vänd tillbaka köttet, häll i sojan och låt allt bli blankt och varmt.",
       "Servera direkt över riset."
     ],
@@ -328,7 +328,7 @@
     "instructions": [
       "Koka riset enligt anvisningen.",
       "Tärna kycklingen, salta och stek den gyllene i smör.",
-      "Rör ner curryn och låt den fräsa en halv minut.",
+      "Rör ner curry, finhackad vitlök och riven ingefära och fräs en halv minut.",
       "Häll i krossade tomater och sjud i 10 minuter.",
       "Rör ner grädden och grönsakerna och sjud tills kycklingen är genomstekt.",
       "Smaka av med salt och servera över riset."
@@ -357,7 +357,7 @@
     "id": "bonbowlmatvete",
     "slug": "bonbowl-med-matvete-och-salsa",
     "name": "Bönbowl med matvete och salsa",
-    "description": "Vegansk bowl med kidneybönor, matvete, paprika och salsa. Klar på en kvart och nästan gratis.",
+    "description": "Bönbowl med kidneybönor, matvete, paprika och salsa.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -413,10 +413,10 @@
     ],
     "instructions": [
       "Koka matvetet enligt anvisningen.",
-      "Skölj bönorna och värm dem i en kastrull med salsan.",
+      "Skölj bönorna och låt dem rinna av. Värm dem i en kastrull med lite olja, spiskummin och det mesta av salsan.",
       "Strimla paprikan.",
       "Bygg skålar med matvete, bönröra och paprika.",
-      "Toppa med mer salsa och gärna färsk koriander."
+      "Toppa med resten av salsan och smaka av med salt."
     ],
     "allergens": [
       "gluten"
@@ -670,7 +670,7 @@
     ],
     "instructions": [
       "Koka riset enligt anvisningen.",
-      "Bryn färsen i olja tills den fått färg.",
+      "Hacka löken, fräs den mjuk i olja och bryn sedan färsen i samma panna tills den är genomstekt.",
       "Rör ner curryn och låt fräsa en halv minut.",
       "Lägg i paprika i bitar och grönsakerna och stek ett par minuter.",
       "Häll i en skvätt vatten, sjud fem minuter och smaka av med salt.",
@@ -758,11 +758,11 @@
       }
     ],
     "instructions": [
-      "Fräs hackad lök i olivolja i en gryta.",
+      "Hacka vitlöken och fräs den försiktigt i oljan utan att den får färg.",
       "Häll i krossade tomater och sjud i 10 minuter.",
       "Rör ner sköljda kikärtor och värm igenom.",
       "Smula i fetaosten och låt den mjukna utan att helt smälta.",
-      "Toppa med basilika och servera med bröd eller ris."
+      "Smaka av med salt och peppar, strö över hackad basilika och servera grytan varm."
     ],
     "allergens": [
       "laktos"
@@ -933,8 +933,8 @@
     "instructions": [
       "Koka pastan al dente.",
       "Skiva fläskfilén och stek den gyllene i olja.",
-      "Häll i krossade tomater och sjud i 10 minuter.",
-      "Smaka av med salt, peppar och riven basilika.",
+      "Tillsätt hackad vitlök och låt den fräsa kort. Häll i krossade tomater och sjud tills fläskfilén är genomstekt, cirka 10 minuter.",
+      "Smaka av med salt, peppar och hackad basilika.",
       "Vänd ner pastan i såsen och servera."
     ],
     "allergens": [
@@ -961,7 +961,7 @@
     "id": "flaskkarre",
     "slug": "flaskkarre-med-appelmos-och-rodkal",
     "name": "Fläskfilé med äppelmos och rödkål",
-    "description": "Stekt karré med äppelmos, rödkål och kokt potatis. Julens smaker en helt vanlig tisdag.",
+    "description": "Stekt fläskfilé med äppelmos, rödkål och kokt potatis. Timjan sätter smak på köttet.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -1023,7 +1023,7 @@
     ],
     "instructions": [
       "Koka potatisen mjuk i saltat vatten.",
-      "Skiva karrén och stek skivorna 3-4 minuter per sida. Salta och peppra.",
+      "Putsa fläskfilén och skär i skivor. Stek i smör, cirka 3–4 minuter per sida beroende på tjocklek, tills köttet är genomstekt. Krydda med timjan, salt och peppar.",
       "Värm rödkålen i en kastrull.",
       "Servera köttet med potatis, rödkål och en rejäl klick äppelmos."
     ],
@@ -1102,9 +1102,9 @@
     ],
     "instructions": [
       "Koka matvetet enligt anvisningen.",
-      "Sätt ugnen på 225 grader och rosta paprikastrimlor med olja i 15 minuter.",
-      "Skiva och stek halloumin gyllene.",
-      "Rör ut yoghurten med salt och lite citron om du har.",
+      "Sätt ugnen på 225 grader, vänd paprikastrimlorna i lite olja och kryddor och rosta dem i cirka 15 minuter.",
+      "Skiva halloumin och stek den gyllene i resterande olja.",
+      "Rör ihop yoghurten med lite av kryddorna till en kall sås.",
       "Bygg skålar med matvete, paprika och halloumi. Toppa med yoghurten."
     ],
     "allergens": [
@@ -1130,7 +1130,7 @@
     "id": "halloumicurry",
     "slug": "halloumicurry-med-ris",
     "name": "Halloumicurry med ris",
-    "description": "Stekt halloumi i krämig curry med grönsaker och ris. Vegetarisk favorit med sting.",
+    "description": "Stekt halloumi med currykryddad paprika, wokgrönsaker och ris.",
     "servings": 4,
     "mealType": "middag",
     "prepTime": 10,
@@ -1187,7 +1187,7 @@
       "Koka riset enligt anvisningen.",
       "Tärna och stek halloumin gyllene. Lägg åt sidan.",
       "Fräs curryn i olja, lägg i paprika och grönsaker och stek ett par minuter.",
-      "Häll i en skvätt vatten eller grädde och sjud fem minuter.",
+      "Häll i lite vatten, sjud fem minuter och låt såsen koka ihop. Smaka av med salt.",
       "Vänd ner halloumin och servera över riset."
     ],
     "allergens": [
@@ -1275,9 +1275,9 @@
     ],
     "instructions": [
       "Koka pastan al dente.",
-      "Tärna och stek halloumin gyllene.",
-      "Häll krossade tomater i pannan och sjud i 10 minuter. Smaka av med salt.",
-      "Vänd ner pastan och halloumin i såsen.",
+      "Tärna och stek halloumin gyllene i lite olja. Lägg åt sidan.",
+      "Fräs hackad vitlök kort i resterande olja. Häll i krossade tomater och sjud i 10 minuter.",
+      "Smaka av såsen med salt och peppar. Vänd ner pastan och halloumin.",
       "Toppa med basilika och servera."
     ],
     "allergens": [
@@ -1358,7 +1358,7 @@
       }
     ],
     "instructions": [
-      "Sätt ugnen på 225 grader. Klyfta potatisen, vänd med olja, timjan och salt och rosta i 30-35 minuter.",
+      "Sätt ugnen på 225 grader. Klyfta potatisen och vänd med smält smör, en del av timjan och salt. Rosta i 30–35 minuter.",
       "Ta ut köttet i god tid så det är rumsvarmt.",
       "Stek biffen i het panna med smör, 2-3 minuter per sida. Låt vila fem minuter.",
       "Häll grädden i pannan, skrapa upp stekytan och sjud ihop till en sås med timjan.",
@@ -1450,11 +1450,11 @@
       }
     ],
     "instructions": [
-      "Koka potatisen mjuk i saltat vatten.",
-      "Banka schnitzlarna tunna och salta dem.",
-      "Stek dem snabbt i smör, 2 minuter per sida, tills de är gyllene.",
-      "Lägg kapris i pannan och pressa i citron. Häll det brynta smöret över schnitzlarna.",
-      "Servera med potatis och en extra citronklyfta."
+      "Koka potatisen mjuk i vatten.",
+      "Banka schnitzlarna jämnt tunna. Fördela vetemjöl, uppvispat ägg och ströbröd på tre tallrikar. Vänd köttet i mjöl, sedan ägg och till sist ströbröd.",
+      "Stek i smör i omgångar på medelvärme tills paneringen är gyllene och köttet genomstekt, ungefär 2–3 minuter per sida.",
+      "Lägg kapris och lite pressad citron i pannan. Låt smöret fräsa upp och skeda över schnitzlarna.",
+      "Servera med potatis och citronklyftor."
     ],
     "allergens": [
       "gluten",
@@ -1545,8 +1545,8 @@
     ],
     "instructions": [
       "Koka matvetet enligt anvisningen.",
-      "Strimla paprikan och blanda med matvetet, olivolja, citronsaft och salt.",
-      "Banka schnitzlarna tunna, salta och stek dem 2 minuter per sida i smör.",
+      "Strimla paprikan och blanda med matvetet och citronsaft. Rör ner lite smält smör i den ljumma salladen.",
+      "Banka schnitzlarna jämnt tunna. Vänd dem i vetemjöl, därefter uppvispat ägg och till sist ströbröd. Stek dem gyllene och genomstekta i smör, cirka 2–3 minuter per sida.",
       "Servera schnitzeln över salladen med en citronklyfta."
     ],
     "allergens": [
@@ -1718,7 +1718,7 @@
     "instructions": [
       "Koka matvetet och låt det svalna något.",
       "Skölj kikärtorna och strimla paprikan.",
-      "Blanda allt med olivolja, citronsaft och salt.",
+      "Blanda matvete, kikärtor och paprika med olja, citronsaft och spiskummin. Smaka av med salt och peppar.",
       "Låt gärna stå tio minuter så smakerna sätter sig innan servering."
     ],
     "allergens": [
@@ -2056,9 +2056,9 @@
     ],
     "instructions": [
       "Koka matvetet enligt anvisningen.",
-      "Skär kycklingen i bitar, krydda med paprikapulver och salt och stek genomstekt.",
-      "Strimla paprikan och stek den hastigt.",
-      "Rör ut yoghurten med salt.",
+      "Skär kycklingen i bitar, krydda med paprikapulver och spiskummin och stek den genomstekt i lite olja.",
+      "Strimla paprikan och stek den hastigt i resten av oljan.",
+      "Rör yoghurten slät till en kall sås.",
       "Bygg skålar med matvete, kyckling och paprika, toppa med yoghurt."
     ],
     "allergens": [
@@ -2217,11 +2217,11 @@
       }
     ],
     "instructions": [
-      "Fräs hackad lök mjuk i olivolja.",
-      "Häll i krossade tomater och 2 dl vatten och sjud i 10 minuter.",
+      "Hacka löken fint och låt den mjukna i en kastrull med en skvätt av buljongen.",
+      "Häll i krossade tomater och resten av buljongen. Sjud i 10 minuter tills löken är mjuk.",
       "Mixa soppan slät och rör ner grädden.",
-      "Smaka av med salt, peppar och en nypa socker.",
-      "Toppa med basilika och servera med bröd."
+      "Smaka av med peppar.",
+      "Toppa med hackad basilika och servera soppan varm."
     ],
     "allergens": [
       "laktos"
@@ -2736,11 +2736,11 @@
       }
     ],
     "instructions": [
-      "Sätt ugnen på 200 grader.",
-      "Skiva potatis och morötter tunt och varva i en smord form. Salta mellan lagren.",
-      "Häll över grädde eller mjölk så det nästan täcker.",
-      "Grädda i 40 minuter. Toppa med ost och grädda 10 minuter till.",
-      "Stek skivad falukorv och servera till gratängen."
+      "Sätt ugnen på 225 grader. Skala och skiva potatis och morötter tunt.",
+      "Förkoka rotfrukterna i lättsaltat vatten tills de är nästan mjuka, cirka 10 minuter. Låt rinna av.",
+      "Smörj en form och varva potatis och morötter. Krydda med salt, peppar och lite muskot. Tillsätt en skvätt av kokvattnet om formen känns torr.",
+      "Fördela den rivna osten över och gratinera i 20–25 minuter tills rotfrukterna är mjuka och ytan gyllene.",
+      "Skiva falukorven och stek i lite av smöret. Servera tillsammans med gratängen."
     ],
     "allergens": [
       "laktos"
@@ -2825,7 +2825,7 @@
       "Fräs curryn i olja en halv minut.",
       "Häll i kokosmjölken och sjud i fem minuter med grönsakerna.",
       "Lägg i räkorna och låt dem bara bli varma - inte mer, då blir de sega.",
-      "Smaka av med salt och lime om du har. Servera över riset."
+      "Smaka av med salt och servera över riset."
     ],
     "allergens": [
       "skaldjur"
@@ -2905,9 +2905,9 @@
     ],
     "instructions": [
       "Koka matvetet och låt svalna.",
-      "Blanda matvetet med olivolja, citronsaft, hackad dill och salt.",
+      "Blanda matvetet med olja, citronsaft, hackad dill, salt och peppar.",
       "Vänd ner räkorna.",
-      "Servera kylt, gärna med en klick majonnäs."
+      "Servera salladen kyld."
     ],
     "allergens": [
       "gluten",
@@ -3000,8 +3000,8 @@
     ],
     "instructions": [
       "Koka pastan al dente och spara en kopp pastavatten.",
-      "Skär sparrisen i bitar och fräs den med vitlök i smör 3-4 minuter.",
-      "Vänd ner pastan med citronskal, citronsaft och pastavatten till en blank sås.",
+      "Skär sparrisen i bitar. Fräs den med hackad vitlök i smör och lite olja 3–4 minuter.",
+      "Vänd ner pastan med citronskal, citronsaft, riven parmesan och en skvätt pastavatten till en blank sås.",
       "Smaka av med salt och rikligt med svartpeppar."
     ],
     "allergens": [
@@ -3084,9 +3084,9 @@
     ],
     "instructions": [
       "Koka matvetet enligt anvisningen.",
-      "Värm de sköljda bönorna med salsan i en kastrull.",
+      "Skölj bönorna och låt dem rinna av. Fräs dem i lite olja med spiskummin och värm med det mesta av salsan.",
       "Bygg skålar med matvete, bönor och majs.",
-      "Toppa med mer salsa och gärna lime och koriander."
+      "Toppa med resten av salsan och smaka av med salt."
     ],
     "allergens": [
       "gluten"
@@ -3244,11 +3244,11 @@
       }
     ],
     "instructions": [
-      "Blanda kycklingbitarna med yoghurt, curry och salt. Låt stå 15 minuter.",
+      "Reservera en del av yoghurten i en ren skål till servering. Blanda kycklingbitarna med resten av yoghurten, pressad vitlök, curry och salt. Låt stå 15 minuter i kylen.",
       "Koka riset enligt anvisningen.",
-      "Stek kycklingen på medelhög värme tills den är genomstekt.",
+      "Stek kycklingen på medelhög värme i olja tills den är genomstekt.",
       "Stek grönsakerna hastigt i samma panna.",
-      "Servera med riset och en klick kall yoghurt."
+      "Servera med riset, grönsakerna och yoghurten som reserverades innan kycklingen blandades i marinaden."
     ],
     "allergens": [
       "laktos"
@@ -3332,7 +3332,7 @@
     "instructions": [
       "Koka matvetet enligt anvisningen.",
       "Pressa tofun torr, tärna och stek den krispig i het olja.",
-      "Häll i sojan och låt tofun glaseras blank.",
+      "Häll i sojan, honungen och riven ingefära och rör tills tofubitarna är jämnt glaserade.",
       "Strimla paprikan och blanda med matvetet och lite olja.",
       "Servera tofun över salladen."
     ],
@@ -3505,9 +3505,9 @@
     "instructions": [
       "Koka potatisen mjuk i saltat vatten.",
       "Fräs pressad vitlök i olivolja, häll i krossade tomater och sjud i 10 minuter.",
-      "Salta såsen och lägg i torskbitarna.",
+      "Smaka av såsen med salt och peppar och lägg i de tinade torskbitarna.",
       "Sjud i 5-6 minuter tills fisken precis går isär.",
-      "Servera med potatisen och gärna persilja över."
+      "Servera med potatis och hackad basilika."
     ],
     "allergens": [
       "fisk"
@@ -3587,11 +3587,11 @@
     ],
     "instructions": [
       "Sätt ugnen på 200 grader.",
-      "Lägg fetaosten mitt i en ugnsform med krossade tomater och pressad vitlök runt om. Ringla över olivolja.",
+      "Lägg fetaosten mitt i en ugnsform med krossade tomater och pressad vitlök runt om. Ringla över olivolja och strö över chiliflakes.",
       "Baka i 25 minuter tills osten mjuknat och fått färg.",
       "Koka pastan under tiden.",
       "Mosa ihop ost och tomat till en krämig sås och vänd ner pastan.",
-      "Smaka av med svartpeppar och basilika om du har."
+      "Vänd ner hackad basilika och servera."
     ],
     "allergens": [
       "gluten",
@@ -4012,8 +4012,8 @@
     "instructions": [
       "Koka pastan al dente.",
       "Skiva zucchinin och stek den gyllene i olivolja.",
-      "Häll i krossade tomater och sjud i 10 minuter. Salta.",
-      "Vänd ner pastan i såsen.",
+      "Tillsätt hackad vitlök, fräs kort och häll sedan i krossade tomater. Sjud i 10 minuter.",
+      "Smaka av med salt och peppar.",
       "Smula över fetaosten och servera."
     ],
     "allergens": [
